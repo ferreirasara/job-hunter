@@ -256,6 +256,7 @@ export const SKILLS_REGEX = {
     /jasper/i,
     /quarkus/i,
     /netbeans/i,
+    /gradle/i,
   ],
   JAVASCRIPT: [
     /java( |-|\.)?sc(r)?ipt/i,
@@ -462,6 +463,7 @@ export const SKILLS_REGEX = {
     /playwright/i,
     /teste(s)? a( |-|.|\/|\\)?b\b/i,
     /vitest/i,
+    /testing/i,
   ],
   TOMCAT: [/tomcat(\sserver)?/i],
   TOTVS: [/totvs/i, /advpl/i, /protheus/i, /tlpp/i],
@@ -471,6 +473,7 @@ export const SKILLS_REGEX = {
   UX: [/\bux\b/i, /uiux/i, /uxui/i, /usabilidade/i, /user experience/i],
   VANILLA: [/((javascript|js) )?vanilla(( |-|\.)?(js|javascript)|\b)/i],
   VITE: [/\bvite\b/i],
+  VTEX: [/\bvtex\b/i],
   VUE: [/\bvue(( |-|\.)?js)?\b/i, /vuetify/i, /\bvuex\b/i],
   WEB_HOOKS: [/web( )?hook(s)?/i],
   WEBRTC: [/webrtc/i, /daily.co/],

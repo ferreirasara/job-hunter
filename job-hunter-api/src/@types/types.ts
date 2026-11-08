@@ -135,6 +135,7 @@ export enum JobSkill {
   UX = 'UX',
   VANILLA = 'VANILLA',
   VITE = 'VITE',
+  VTEX = 'VTEX',
   VUE = 'VUE',
   WEB_HOOKS = 'WEB_HOOKS',
   WEBRTC = 'WEBRTC',

@@ -863,22 +863,14 @@ export const getNumberFromString = (str: string): number | undefined => {
 export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
   if (job.applied || job.discarded) return { unwanted: false };
 
-  const unwantedTitleKeywords = [
-    'banco de talentos',
-    'banco de oportunidades',
-    'hub de talentos',
-    'talent pool',
-    'manager',
-    'director',
-    'designer',
-    'junior',
-    'estagio',
-    'tech lead',
-    'staff',
-    'hibrido',
-    'presencial',
-    'product owner',
-    'gerente',
+  const unwantedTitleRegex = [
+    /(banco|hub) de (talentos|oportunidades)/,
+    /talent pool/,
+    /manager|director|gerente/,
+    /junior|staff|estagi(o|ario)/,
+    /designer/,
+    /hibrido|presencial/,
+    /(product|technical|engineering|tech) (lead|owner)/,
   ];
   const unwantedCompanyKeywords = ['bairesdev', 'jobgether'];
   const unwantedDescriptionKeywords = ['telemarketing', 'us-based', 'us based'];
@@ -890,6 +882,7 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
     SKILLS_REGEX.DOT_NET,
     SKILLS_REGEX.MOBILE_DEVELOPMENT,
     SKILLS_REGEX.JAVA,
+    SKILLS_REGEX.VTEX,
   ];
 
   const title = removeAccent(job?.title?.toLowerCase());
@@ -897,7 +890,7 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
   const description = removeAccent(job?.description?.toLowerCase());
 
   const isUnwantedByTitle: UnwantedJobResponse = {
-    unwanted: unwantedTitleKeywords?.some((cur) => title?.includes(cur)),
+    unwanted: stringContainsAny(title, unwantedTitleRegex),
     reason: UnwantedReason.UNWANTED_TITLE_KEYWORD
   };
   if (isUnwantedByTitle.unwanted) return isUnwantedByTitle;
@@ -915,7 +908,7 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
   if (isUnwantedByDescription.unwanted) return isUnwantedByDescription;
 
   const isUnwantedBySkillsInTitle: UnwantedJobResponse = {
-    unwanted: unwantedSkillsInTitleKeywords?.some((cur) => stringContainsAny(job?.title, cur)),
+    unwanted: unwantedSkillsInTitleKeywords?.some((cur) => stringContainsAny(title, cur)),
     reason: UnwantedReason.UNWANTED_TITLE_KEYWORD
   };
   if (isUnwantedBySkillsInTitle.unwanted) return isUnwantedBySkillsInTitle;

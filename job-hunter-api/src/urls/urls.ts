@@ -118,6 +118,7 @@ export const INHIRE_URLS = [
   'https://jump.inhire.app/vagas/',
   'https://iconit.inhire.app/vagas/',
   'https://programmers.inhire.app/vagas/',
+  'https://nexco.inhire.app/nexco/vagas/',
 ]
 
 export const REMOTEROCKETSHIP_URLS = [
@@ -171,6 +172,7 @@ export const QUICKIN_URLS = [
   'https://jobs.quickin.io/verity/jobs',
   'https://jobs.quickin.io/whydigital/jobs',
   'https://jobs.quickin.io/wtime/jobs',
+  'https://jobs.quickin.io/tec2cloud/jobs',
 ]
 
 export const COODESH_URLS = [

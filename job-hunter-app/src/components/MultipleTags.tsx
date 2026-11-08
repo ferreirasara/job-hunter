@@ -175,6 +175,7 @@ export const SKILL_RATING = {
   UX: 5,
   VANILLA: -3,
   VITE: 5,
+  VTEX: -5,
   VUE: -5,
   WEB_HOOKS: 3,
   WEBRTC: -2,
