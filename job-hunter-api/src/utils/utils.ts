@@ -867,13 +867,14 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
     /(banco|hub) de (talentos|oportunidades)/,
     /talent pool/,
     /manager|director|gerente/,
-    /junior|staff|estagi(o|ario)/,
+    /junior|staff|estagi(o|ario)|\bjr\b|intern/,
     /designer/,
     /hibrido|presencial/,
     /(product|technical|engineering|tech) (lead|owner)/,
+    /\bqa\b/,
   ];
   const unwantedCompanyKeywords = ['bairesdev', 'jobgether'];
-  const unwantedDescriptionKeywords = ['telemarketing', 'us-based', 'us based'];
+  const unwantedDescriptionKeywords = ['telemarketing', 'us-based', 'us based', 'vaga hibrida'];
   const unwantedSkillsInTitleKeywords = [
     SKILLS_REGEX.ANGULAR,
     SKILLS_REGEX.VUE,
@@ -883,6 +884,7 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
     SKILLS_REGEX.MOBILE_DEVELOPMENT,
     SKILLS_REGEX.JAVA,
     SKILLS_REGEX.VTEX,
+    SKILLS_REGEX.FLUTTER,
   ];
 
   const title = removeAccent(job?.title?.toLowerCase());
