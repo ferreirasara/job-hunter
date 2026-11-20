@@ -46,7 +46,7 @@ const DetailsDrawer = ({
       selectedJob?.regex?.map(
         (cur) => new RegExp(cur?.replace('/', '')?.replace('/i', '')),
       ),
-    [],
+    [selectedJob?.regex],
   );
 
   return (
