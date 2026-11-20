@@ -1,6 +1,5 @@
 import { JobPlatform, SaveJobsResponse } from '../@types/types';
 import { sendMessageToTelegram } from '../utils/utils';
-import BuscoJobsScraper from './buscoJobs.scraper';
 import CoodeshScraper from './coodesh.scraper';
 import DivulgaVagasScraper from './divulgaVagas.scraper';
 import FrontendBrScraper from './frontendbr.scraper';
@@ -9,7 +8,6 @@ import GupyScraper from './gupy.scraper';
 import InhireScraper from './inhire.scraper';
 import LinkedinScraper from './linkedin.scraper';
 import ProgramathorScraper from './programathor.scraper';
-import QuickinScraper from './quickin.scraper';
 import RecruteiScraper from './recrutei.scraper';
 import RemotarScraper from './remotar.scraper';
 import RemoteOkScraper from './remoteok.scraper';
@@ -133,11 +131,11 @@ export const runScrapers = async (scrapersToRun: JobPlatform | 'all', initialUrl
     updateCounts(result);
   }
 
-  if (scrapersToRun === JobPlatform.QUICKIN || runAll) {
-    const quickinScraper = new QuickinScraper({ initialUrl: !runAll ? initialUrl : undefined });
-    result = await quickinScraper.saveJobs();
-    updateCounts(result);
-  }
+  // if (scrapersToRun === JobPlatform.QUICKIN || runAll) {
+  //   const quickinScraper = new QuickinScraper({ initialUrl: !runAll ? initialUrl : undefined });
+  //   result = await quickinScraper.saveJobs();
+  //   updateCounts(result);
+  // }
 
   if (scrapersToRun === JobPlatform.GREENHOUSE || runAll) {
     const greenhouseScraper = new GreenhouseScraper({ initialUrl: !runAll ? initialUrl : undefined });
@@ -151,11 +149,11 @@ export const runScrapers = async (scrapersToRun: JobPlatform | 'all', initialUrl
     updateCounts(result);
   }
 
-  if (scrapersToRun === JobPlatform.BUSCO_JOBS || runAll) {
-    const buscoJobsScraper = new BuscoJobsScraper({ initialUrl: !runAll ? initialUrl : undefined });
-    result = await buscoJobsScraper.saveJobs();
-    updateCounts(result);
-  }
+  // if (scrapersToRun === JobPlatform.BUSCO_JOBS || runAll) {
+  //   const buscoJobsScraper = new BuscoJobsScraper({ initialUrl: !runAll ? initialUrl : undefined });
+  //   result = await buscoJobsScraper.saveJobs();
+  //   updateCounts(result);
+  // }
 
   const end = new Date();
   const durationInMinutes = ((end.getTime() - start.getTime()) / 60000).toFixed(2);
