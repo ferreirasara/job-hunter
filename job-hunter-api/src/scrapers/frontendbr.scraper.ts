@@ -88,6 +88,7 @@ export default class FrontendBrScraper extends ScraperInterface {
           skillsRating: analyzerResponse?.skillsRating,
           hiringRegime: analyzerResponse?.hiringRegime,
           seniority: analyzerResponse?.seniority,
+          yearsOfExperience: analyzerResponse?.yearsOfExperience,
         });
       } catch (e) {
         this.log(e, { error: true, url: urls?.[i]?.url });

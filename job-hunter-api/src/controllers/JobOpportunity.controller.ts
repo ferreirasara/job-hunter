@@ -1,7 +1,10 @@
 import {
+  Between,
   FindOptionsOrder,
   FindOptionsWhere,
   ILike,
+  IsNull,
+  LessThanOrEqual,
   MoreThanOrEqual,
 } from 'typeorm';
 import { JobBenefit, JobHiringRegime, JobInput, JobPlatform, JobSeniority, JobSkill, JobType, UnwantedReason } from '../@types/types';
@@ -36,6 +39,8 @@ const getOrderBy = (
     return { totalRating: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
   if (orderByField === 'seniority')
     return { seniority: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
+  if (orderByField === 'yearsOfExperience')
+    return { yearsOfExperience: { direction: orderByOrder === 'ascend' ? 'ASC' : 'DESC', nulls: 'LAST' }, ...tiebreaker };
 
   return { createdAt: 'DESC', ...tiebreaker };
 };
@@ -75,6 +80,7 @@ export default class JobOpportunityController {
       newJob.discarded = jobInput.discarded || false;
       newJob.unwanted = jobInput.unwanted || false;
       newJob.seniority = jobInput.seniority;
+      newJob.yearsOfExperience = jobInput.yearsOfExperience;
       newJob.unwantedReason = jobInput.unwantedReason;
 
       try {
@@ -100,6 +106,8 @@ export default class JobOpportunityController {
     titleFilter?: string;
     companyFilter?: string;
     seniorityFilter?: JobSeniority;
+    minYearsOfExperienceFilter?: number;
+    maxYearsOfExperienceFilter?: number;
     orderByField?: string;
     orderByOrder?: string;
     showOnlyDiscarded?: string;
@@ -130,6 +138,12 @@ export default class JobOpportunityController {
     if (args?.titleFilter) where.title = ILike(`%${args?.titleFilter}%`);
     if (args?.companyFilter) where.company = ILike(`%${args?.companyFilter}%`);
     if (args?.seniorityFilter) where.seniority = ILike<JobSeniority>(args?.seniorityFilter);
+    const minYears = args?.minYearsOfExperienceFilter;
+    const maxYears = args?.maxYearsOfExperienceFilter;
+    // jobs without years of experience are left out when any of these filters is set
+    if (minYears !== undefined && maxYears !== undefined) where.yearsOfExperience = Between(minYears, maxYears);
+    else if (minYears !== undefined) where.yearsOfExperience = MoreThanOrEqual(minYears);
+    else if (maxYears !== undefined) where.yearsOfExperience = LessThanOrEqual(maxYears);
     if (args?.lastDaysFilter) {
       const date = new Date();
       date.setDate(date.getDate() - args?.lastDaysFilter);
@@ -277,6 +291,13 @@ export default class JobOpportunityController {
   public static async updateSeniority(uuid: string, seniority: JobSeniority) {
     const response = await AppDataSource.manager.update(JobOpportunity, uuid, {
       seniority,
+    });
+    return response?.affected && response?.affected > 0;
+  }
+
+  public static async updateYearsOfExperience(uuid: string, yearsOfExperience: number | null) {
+    const response = await AppDataSource.manager.update(JobOpportunity, uuid, {
+      yearsOfExperience,
     });
     return response?.affected && response?.affected > 0;
   }

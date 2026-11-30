@@ -36,6 +36,8 @@ const FiltersDrawer = ({
     titleFilter: state.titleFilter,
     typeFilter: state.typeFilter,
     seniorityFilter: state.seniorityFilter,
+    minYearsOfExperienceFilter: state.minYearsOfExperienceFilter,
+    maxYearsOfExperienceFilter: state.maxYearsOfExperienceFilter,
     showOnlyApplied: state.showOnlyApplied,
     showOnlyDiscarded: state.showOnlyDiscarded,
     showOnlyRecused: state.showOnlyRecused,
@@ -59,6 +61,8 @@ const FiltersDrawer = ({
       { name: 'titleFilter', value: INITIAL_FILTERS_STATE.titleFilter },
       { name: 'typeFilter', value: INITIAL_FILTERS_STATE.typeFilter },
       { name: 'seniorityFilter', value: INITIAL_FILTERS_STATE.seniorityFilter },
+      { name: 'minYearsOfExperienceFilter', value: INITIAL_FILTERS_STATE.minYearsOfExperienceFilter },
+      { name: 'maxYearsOfExperienceFilter', value: INITIAL_FILTERS_STATE.maxYearsOfExperienceFilter },
       { name: 'showOnlyApplied', value: INITIAL_FILTERS_STATE.showOnlyApplied },
       { name: 'showOnlyDiscarded', value: INITIAL_FILTERS_STATE.showOnlyDiscarded },
       { name: 'showOnlyRecused', value: INITIAL_FILTERS_STATE.showOnlyRecused },
@@ -77,6 +81,8 @@ const FiltersDrawer = ({
       titleFilter: INITIAL_FILTERS_STATE.titleFilter,
       typeFilter: INITIAL_FILTERS_STATE.typeFilter,
       seniorityFilter: INITIAL_FILTERS_STATE.seniorityFilter,
+      minYearsOfExperienceFilter: INITIAL_FILTERS_STATE.minYearsOfExperienceFilter,
+      maxYearsOfExperienceFilter: INITIAL_FILTERS_STATE.maxYearsOfExperienceFilter,
       showOnlyApplied: INITIAL_FILTERS_STATE.showOnlyApplied,
       showOnlyDiscarded: INITIAL_FILTERS_STATE.showOnlyDiscarded,
       showOnlyRecused: INITIAL_FILTERS_STATE.showOnlyRecused,
@@ -158,6 +164,12 @@ const FiltersDrawer = ({
             }))}
           />
         </Form.Item>
+        <Form.Item label="Experiência mín. (anos)" name="minYearsOfExperienceFilter" style={formItemStyle}>
+          <Input type="number" min={0} allowClear />
+        </Form.Item>
+        <Form.Item label="Experiência máx. (anos)" name="maxYearsOfExperienceFilter" style={formItemStyle}>
+          <Input type="number" min={0} allowClear />
+        </Form.Item>
         <Form.Item label="Skill" name="skillFilter" style={formItemStyle}>
           <Select
             allowClear
@@ -191,6 +203,7 @@ const FiltersDrawer = ({
               { label: 'Tipo', value: 'type' },
               { label: 'Contratação', value: 'hiringRegime' },
               { label: 'Senioridade', value: 'seniority' },
+              { label: 'Experiência', value: 'yearsOfExperience' },
               { label: 'Rating', value: 'totalRating' }
             ]}
           />

@@ -2,7 +2,7 @@ import { ZoomInOutlined } from '@ant-design/icons';
 import { Button, Grid, Table, Typography } from 'antd';
 import { ColumnsType } from 'antd/es/table';
 import { memo, useMemo } from 'react';
-import { formatDateHour } from '../utils/utils';
+import { formatDateHour, formatYearsOfExperience } from '../utils/utils';
 import MultipleTags from './MultipleTags';
 import Rating from './Rating';
 import WaitingBadge from './WaitingBadge';
@@ -107,6 +107,16 @@ const JobsTable = ({
         align: 'center',
         showSorterTooltip: false,
         render: (type: string) => <MultipleTags field={type} />,
+        responsive: ['xxl'],
+      },
+      {
+        title: 'Experiência',
+        dataIndex: 'yearsOfExperience',
+        key: 'yearsOfExperience',
+        width: screens?.xxl ? 110 : undefined,
+        align: 'center',
+        showSorterTooltip: false,
+        render: (years: number | null) => formatYearsOfExperience(years),
         responsive: ['xxl'],
       },
       {

@@ -14,6 +14,8 @@ export const useFilters = create<FiltersState>()(persist((set) => ({
   titleFilter: INITIAL_FILTERS_STATE.titleFilter,
   typeFilter: INITIAL_FILTERS_STATE.typeFilter,
   seniorityFilter: INITIAL_FILTERS_STATE.seniorityFilter,
+  minYearsOfExperienceFilter: INITIAL_FILTERS_STATE.minYearsOfExperienceFilter,
+  maxYearsOfExperienceFilter: INITIAL_FILTERS_STATE.maxYearsOfExperienceFilter,
   orderByField: INITIAL_FILTERS_STATE.orderByField,
   orderByOrder: INITIAL_FILTERS_STATE.orderByOrder,
   showOnlyDiscarded: INITIAL_FILTERS_STATE.showOnlyDiscarded,

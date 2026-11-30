@@ -9,6 +9,7 @@ import NumberOfTestsInput from './NumberOfTestsInput';
 import RecusedButton from './RecusedButton';
 import UnwantedButton from './UnwantedButton';
 import { useGetJobs } from '../hooks/useGetJobs';
+import { formatYearsOfExperience } from '../utils/utils';
 
 interface DetailsDrawerProps {
   open: boolean;
@@ -101,6 +102,11 @@ const DetailsDrawer = ({
             <ListItemInner title="Senioridade">
               <MultipleTags field={selectedJob?.seniority} />
             </ListItemInner>
+            {selectedJob?.yearsOfExperience ? (
+              <ListItemInner title="Experiência">
+                {formatYearsOfExperience(selectedJob?.yearsOfExperience)}
+              </ListItemInner>
+            ) : null}
           </div>
         </List.Item>
         {selectedJob?.skills?.length ? (

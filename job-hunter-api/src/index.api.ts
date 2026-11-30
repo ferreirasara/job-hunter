@@ -36,6 +36,8 @@ AppDataSource.initialize()
       const titleFilter = params.get('titleFilter');
       const companyFilter = params.get('companyFilter');
       const seniorityFilter = params.get('seniorityFilter');
+      const minYearsOfExperienceFilter = params.get('minYearsOfExperienceFilter');
+      const maxYearsOfExperienceFilter = params.get('maxYearsOfExperienceFilter');
       const showOnlyDiscarded = params.get('showOnlyDiscarded');
       const showOnlyRecused = params.get('showOnlyRecused');
       const showOnlyApplied = params.get('showOnlyApplied');
@@ -66,6 +68,12 @@ AppDataSource.initialize()
         companyFilter: companyFilter ? decodeURI(companyFilter) : undefined,
         seniorityFilter: seniorityFilter
           ? decodeURI(seniorityFilter) as JobSeniority
+          : undefined,
+        minYearsOfExperienceFilter: minYearsOfExperienceFilter
+          ? parseInt(minYearsOfExperienceFilter)
+          : undefined,
+        maxYearsOfExperienceFilter: maxYearsOfExperienceFilter
+          ? parseInt(maxYearsOfExperienceFilter)
           : undefined,
         showOnlyDiscarded: showOnlyDiscarded
           ? decodeURI(showOnlyDiscarded)

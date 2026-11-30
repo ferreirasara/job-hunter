@@ -6,6 +6,8 @@ export const INITIAL_FILTERS_STATE: Partial<GetJobsFromAPIArgs> = {
   titleFilter: undefined,
   typeFilter: undefined,
   seniorityFilter: undefined,
+  minYearsOfExperienceFilter: undefined,
+  maxYearsOfExperienceFilter: undefined,
   showOnlyApplied: false,
   showOnlyDiscarded: false,
   showOnlyRecused: false,

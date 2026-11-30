@@ -39,6 +39,9 @@ export class JobOpportunity {
   @Column({ enum: Object.values(JobSeniority), nullable: true })
   seniority?: JobSeniority;
 
+  @Column({ type: 'int', nullable: true })
+  yearsOfExperience?: number | null;
+
   @Column({ nullable: true })
   country?: string;
 

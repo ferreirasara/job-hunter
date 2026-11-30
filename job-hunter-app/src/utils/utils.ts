@@ -14,6 +14,11 @@ export const formatDateHour = (date: string | Date): string => {
   });
 };
 
+export const formatYearsOfExperience = (years?: number | null): string | null => {
+  if (!years) return null;
+  return years === 1 ? '1 ano' : `${years} anos`;
+};
+
 export const calcLimit = () => {
   const height = window.innerHeight;
   return Math.floor((height - 213) / 43);

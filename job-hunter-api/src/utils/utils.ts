@@ -3,6 +3,7 @@ import { HTTPRequest } from 'puppeteer';
 import { JobInput, JobSkill, UnwantedJobResponse, UnwantedReason } from '../@types/types';
 import {
   BENEFITS_REGEX,
+  EXPERIENCE_REGEX,
   HIRING_REGIMES_REGEX,
   SENIORITY_REGEX,
   SKILLS_REGEX,
@@ -868,7 +869,7 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
     /talent pool/,
     /manager|director|gerente/,
     /junior|staff|estagi(o|ario)|\bjr\b|intern/,
-    /designer/,
+    /design(er)?/,
     /hibrido|presencial/,
     /(product|technical|engineering|tech) (lead|owner)/,
     /\bqa\b/,
@@ -946,6 +947,7 @@ export const getJobRegex = (job: JobOpportunity): string[] => {
     ...hiringRegimeRegex,
     ...seniorityRegex,
     ...typeRegex,
+    ...(job?.yearsOfExperience ? EXPERIENCE_REGEX : []),
   ]);
   return allRegex?.map((cur) => String(cur));
 };

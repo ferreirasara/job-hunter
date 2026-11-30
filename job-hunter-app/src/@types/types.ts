@@ -10,6 +10,8 @@ export interface GetJobsFromAPIArgs {
   titleFilter?: string;
   companyFilter?: string;
   seniorityFilter?: string;
+  minYearsOfExperienceFilter?: number;
+  maxYearsOfExperienceFilter?: number;
   orderByOrder?: 'ascend' | 'descend';
   orderByField?: string;
   showOnlyDiscarded?: boolean;
@@ -92,6 +94,7 @@ export interface JobsTableData {
   numberOfInterviews: number;
   numberOfTests: number;
   seniority: JobSeniority;
+  yearsOfExperience?: number | null;
   regex: string[];
   unwantedReason?: string;
 }

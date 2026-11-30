@@ -259,6 +259,7 @@ export type JobInput = {
   discarded?: boolean;
   unwanted?: boolean;
   seniority?: JobSeniority;
+  yearsOfExperience?: number | null;
   unwantedReason?: UnwantedReason;
 };
 

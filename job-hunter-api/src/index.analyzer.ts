@@ -68,6 +68,10 @@ AppDataSource.initialize()
           job.uuid,
           analyzerResponse?.seniority,
         );
+        await JobOpportunityController.updateYearsOfExperience(
+          job.uuid,
+          analyzerResponse?.yearsOfExperience,
+        );
         await JobOpportunityController.updateRatings(job.uuid, {
           skillsRating: analyzerResponse?.skillsRating,
           benefitsRating: analyzerResponse?.benefitsRating,

@@ -1,6 +1,7 @@
 import { describe, it, expect } from '@jest/globals';
 import { difference, uniq } from 'lodash';
 import { stringContainsAny } from '../utils/utils';
+import { getYearsOfExperienceBasedOnDescription } from './analyzer';
 import {
   BENEFITS_REGEX,
   HIRING_REGIMES_REGEX,
@@ -1815,4 +1816,55 @@ describe('test SENIORITY_REGEX cases', () => {
   const senioritiesNotTested = difference(allSeniorities, senioritiesTested);
   if (senioritiesNotTested?.length)
     console.log(`Seniorities not tested: ${senioritiesNotTested?.join(', ')}`);
+});
+
+describe('test EXPERIENCE_REGEX cases', () => {
+  const getYears = (description: string) =>
+    getYearsOfExperienceBasedOnDescription({ title: 'developer', description });
+
+  it.each([
+    ['5+ anos de experiencia com react', 5],
+    ['experiencia minima de 5 (cinco) anos em desenvolvimento', 5],
+    ['experiencia: +3 anos en desarrollo', 3],
+    ['pelo menos dois anos com react', 2],
+    ['profissional com mais de 5 anos de experiencia', 5],
+    ['at least three years of professional experience', 3],
+    ['the ideal candidate has 4+ years of experience', 4],
+    ['experience: \n6-9 years', 6],
+    ['2+ years public sector (sled) experience', 2],
+    ['7+ years in engineering', 7],
+  ])('should get years of experience from "%s"', (description, expected) => {
+    expect(getYears(description)).toBe(expected);
+  });
+
+  it.each([
+    ['experiencia entre 1 e 3 anos', 1],
+    ['3 a 5 anos de experiencia', 3],
+    ['5 - 10+ years of experience', 5],
+    ['degree desired3-5 years of experience', 3],
+  ])('should use the minimum of the range in "%s"', (description, expected) => {
+    expect(getYears(description)).toBe(expected);
+  });
+
+  it('should use the highest requirement when there are many', () => {
+    expect(getYears('2+ years of experience with node.\n5+ years of software development experience')).toBe(5);
+  });
+
+  it('should get years of experience from the title', () => {
+    expect(getYearsOfExperienceBasedOnDescription({ title: 'developer (5+ years of experience)', description: '' })).toBe(5);
+  });
+
+  it.each([
+    'atuamos ha mais de 8 anos no mercado',
+    'com mais de 12 anos de experiencia no mercado de tecnologia',
+    'somos una empresa con mas de 14 anos de experiencia',
+    'with over 12 years of experience, we deliver solutions',
+    'our teams average 15+ years of experience',
+    'com 30 anos de experiencia em transformacao tecnologica',
+    'auxilio creche para filhos de ate 6 anos de idade',
+    'sabbatical after at least 3 years of service',
+    'experiencia com react',
+  ])('should not get years of experience from "%s"', (description) => {
+    expect(getYears(description)).toBeNull();
+  });
 });

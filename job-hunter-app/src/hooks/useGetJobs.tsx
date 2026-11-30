@@ -16,6 +16,8 @@ export const useGetJobs = () => {
     titleFilter,
     companyFilter,
     seniorityFilter,
+    minYearsOfExperienceFilter,
+    maxYearsOfExperienceFilter,
     orderByOrder,
     orderByField,
     showOnlyDiscarded,
@@ -40,6 +42,8 @@ export const useGetJobs = () => {
       titleFilter,
       companyFilter,
       seniorityFilter,
+      minYearsOfExperienceFilter,
+      maxYearsOfExperienceFilter,
       orderByField,
       orderByOrder,
       showOnlyDiscarded,
@@ -63,6 +67,8 @@ export const useGetJobs = () => {
       if (titleFilter) searchParams.titleFilter = titleFilter;
       if (companyFilter) searchParams.companyFilter = companyFilter;
       if (seniorityFilter) searchParams.seniorityFilter = seniorityFilter;
+      if (minYearsOfExperienceFilter) searchParams.minYearsOfExperienceFilter = minYearsOfExperienceFilter;
+      if (maxYearsOfExperienceFilter) searchParams.maxYearsOfExperienceFilter = maxYearsOfExperienceFilter;
       if (showOnlyDiscarded) searchParams.showOnlyDiscarded = showOnlyDiscarded;
       if (showOnlyRecused) searchParams.showOnlyRecused = showOnlyRecused;
       if (showOnlyApplied) searchParams.showOnlyApplied = showOnlyApplied;

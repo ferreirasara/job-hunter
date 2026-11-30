@@ -7,6 +7,7 @@ import {
   JobType,
 } from '../@types/types';
 import {
+  getNumberFromString,
   normalizeDescription,
   removeAccent,
   stringContainsAny,
@@ -14,6 +15,7 @@ import {
 import { BENEFITS_RATING, SKILL_RATING } from './ratings';
 import {
   BENEFITS_REGEX,
+  EXPERIENCE_REGEX,
   HIRING_REGIMES_REGEX,
   SENIORITY_REGEX,
   SKILLS_REGEX,
@@ -360,6 +362,28 @@ export const getSeniorityBasedOnDescription = (job: {
   return JobSeniority.SENIOR;
 };
 
+// higher values are almost always about the company or the candidate's age
+const MAX_YEARS_OF_EXPERIENCE = 15;
+
+// Returns the highest requirement found (usually the overall one), using the minimum of ranges
+export const getYearsOfExperienceBasedOnDescription = (job: {
+  title: string;
+  description: string;
+}): number | null => {
+  const text = `${job.title}\n${job.description}`;
+  const allYears: number[] = [];
+
+  for (const regex of EXPERIENCE_REGEX) {
+    for (const match of text.matchAll(new RegExp(regex, 'gi'))) {
+      const value = match.groups?.years?.toLowerCase() || '';
+      const years = Number(value) || getNumberFromString(value);
+      if (years && years <= MAX_YEARS_OF_EXPERIENCE) allYears.push(years);
+    }
+  }
+
+  return allYears.length ? Math.max(...allYears) : null;
+};
+
 export const analyzeDescription = (job: {
   title: string;
   description: string;
@@ -391,6 +415,10 @@ export const analyzeDescription = (job: {
     description,
   });
   const seniority = getSeniorityBasedOnDescription({ title, description });
+  const yearsOfExperience = getYearsOfExperienceBasedOnDescription({
+    title,
+    description,
+  });
 
   const { skillsRating, benefitsRating } = getRatingsBasedOnSkillsAndBenefits({
     skills,
@@ -405,6 +433,7 @@ export const analyzeDescription = (job: {
     type,
     hiringRegime,
     seniority,
+    yearsOfExperience,
     description,
   };
 };

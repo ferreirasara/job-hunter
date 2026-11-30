@@ -653,3 +653,34 @@ export const SENIORITY_REGEX = {
   MID_LEVEL: [/pleno(?! conhecimento)/i, /\bmid\b/i, /\bpl\b/i],
   SENIOR: [/senior(?!(idade|ity))/i, /\bsr\b/, /\bespecialista\b/],
 };
+
+// Building blocks for EXPERIENCE_REGEX (descriptions are lowercase and without accents)
+const NUMBER = String.raw`(?:\d{1,2}|\b(?:um|dois|tres|quatro|cinco|seis|sete|oito|nove|dez|one|two|three|four|five|six|seven|eight|nine|ten))`;
+// "5 (cinco)" or "three (3)"
+const NUMBER_DETAIL = String.raw`(?: ?\([^()\n]{1,10}\))?`;
+// captures the minimum of ranges such as "3 a 5", "3-5+" or "3 to 5"
+const AMOUNT = String.raw`(?<![\d.,])(?<years>${NUMBER})(?:[.,]\d)?\b${NUMBER_DETAIL}(?: ?\+)?(?: ?(?:-|–|—|a|ate|e|ou|to|or) ?${NUMBER}\b${NUMBER_DETAIL}(?: ?\+)?)?`;
+const YEARS = String.raw`\b(?:anos?|years?|yrs?)\b(?:['’])?(?: ou mais| or more| ?\+)?`;
+// company history, such as "ha mais de 10 anos" or "for over 25 years".
+// Only applied to two-digit numbers, so "a developer with over 5 years" still counts
+const NOT_COMPANY_HISTORY = String.raw`(?!(?<=(?:\b(?:ha|has|for|nearly|quase|average)|\b(?:com|with|con) (?:mais de|mas de|over|more than)|\b(?:ha|has|for) (?:mais de|quase|cerca de|over|more than|nearly|almost)|\+(?: ?de)?) ?)\d{2})`;
+// age or time at the company, such as "ate 6 anos de idade" or "after 3 years of service"
+const NOT_AGE_OR_TENURE = String.raw`(?<!\b(?:ate|apos|after|every|a cada|ultimos|last|past) (?:(?:at least|pelo menos) )?)`;
+const NOT_TENURE_SUFFIX = String.raw`(?! (?:de (?:idade|empresa|casa|contrato|historia|mercado|estrada)|of (?:age|service|employment|tenure)|old\b|no mercado|in the market|in business|with (?:us|the company)))`;
+const WORD = String.raw`[^\s.;:|!?]+(?:\.[a-z]+)*`;
+
+const buildExperienceRegex = (pattern: string) => new RegExp(NOT_COMPANY_HISTORY + NOT_AGE_OR_TENURE + pattern, 'i');
+
+export const EXPERIENCE_REGEX = [
+  // "5+ anos de experiencia", "3-5 years of professional experience", "4 anos atuando"
+  buildExperienceRegex(String.raw`${AMOUNT} ?${YEARS}${NOT_TENURE_SUFFIX},?(?: ${WORD}){0,5}? (?:experiencia|experience|vivencia|atuacao|atuando|trabalhando)\b(?! (?:no mercado|de mercado|in the market))`),
+  // "experiencia minima de 3 anos", "experience: 7+ years"
+  buildExperienceRegex(String.raw`\b(?:experiencia|experience|vivencia)\b[^.;\n]{0,30}?(?:\bde\b|\bminim[ao]\b|\bminimum\b|\bmenos\b|\bleast\b|\bentre\b|\bof\b|:|-|–|\()\s*(?:\+ ?)?${AMOUNT} ?${YEARS}${NOT_TENURE_SUFFIX}`),
+  // "minimo de 3 anos", "pelo menos dois anos", "at least 5 years"
+  buildExperienceRegex(String.raw`\b(?:minimo(?: de)?|minimum(?: of)?|pelo menos|ao menos|at least),?:? ${AMOUNT} ?${YEARS}${NOT_TENURE_SUFFIX}`),
+  // "5+ years in software development", "3+ anos com react"
+  // (the first lookbehind skips the end of ranges such as "5 - 10+ years")
+  buildExperienceRegex(String.raw`(?<!\d ?\+? ?(?:-|–|—|a|to) ?)(?<![\d.,])(?<years>\d{1,2}) ?\+ ?\b(?:anos?|years?|yrs?)\b${NOT_TENURE_SUFFIX} (?:(?:de|com|em|como|na|no|of|in|as|with)\b|[a-z]+ing\b)`),
+  // "3 a 5 anos em desenvolvimento", "5-7 years of hands-on development"
+  buildExperienceRegex(String.raw`(?<![\d.,])(?<years>\d{1,2}) ?(?:-|–|—|a|to) ?\d{1,2} ?\+? ?\b(?:anos|years|yrs)\b${NOT_TENURE_SUFFIX} (?:de|com|em|como|na|no|of|in|as|with)\b`),
+];
