@@ -3,7 +3,6 @@ import {
   FindOptionsOrder,
   FindOptionsWhere,
   ILike,
-  IsNull,
   LessThanOrEqual,
   MoreThanOrEqual,
 } from 'typeorm';
