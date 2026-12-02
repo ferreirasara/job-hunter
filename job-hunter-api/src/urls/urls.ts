@@ -256,6 +256,7 @@ export const GREENHOUSE_URLS = [
   'https://job-boards.greenhouse.io/icapitalnetwork?keyword=',
   'https://job-boards.greenhouse.io/connectwise?keyword=',
   'https://job-boards.greenhouse.io/avochato?keyword=',
+  'https://job-boards.greenhouse.io/artefactlinkedin?keyword='
 ];
 
 export const RECRUTEI_URLS = [
