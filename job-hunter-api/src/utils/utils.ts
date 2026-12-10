@@ -867,7 +867,7 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
   const unwantedTitleRegex = [
     /(banco|hub) de (talentos|oportunidades)/,
     /talent pool/,
-    /manager|director|gerente/,
+    /manager|director|gerente|\bcto\b/,
     /junior|staff|estagi(o|ario)|\bjr\b|intern/,
     /design(er)?/,
     /hibrido|presencial/,
