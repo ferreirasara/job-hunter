@@ -20,7 +20,7 @@ AppDataSource.initialize()
     app.get('/jobs', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
@@ -98,7 +98,7 @@ AppDataSource.initialize()
     app.post('/job/:uuid/discarded', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
@@ -112,7 +112,7 @@ AppDataSource.initialize()
     app.post('/job/:uuid/recused', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
@@ -126,7 +126,7 @@ AppDataSource.initialize()
     app.post('/job/:uuid/unwanted', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
@@ -140,7 +140,7 @@ AppDataSource.initialize()
     app.post('/job/:uuid/applied', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
@@ -154,7 +154,7 @@ AppDataSource.initialize()
     app.post('/job/:uuid/number-of-interviews', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
@@ -168,7 +168,7 @@ AppDataSource.initialize()
     app.post('/job/:uuid/number-of-tests', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
@@ -182,7 +182,7 @@ AppDataSource.initialize()
     app.get('/stats', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
@@ -193,7 +193,7 @@ AppDataSource.initialize()
     app.post('/validate', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token', success: false });
+        res.status(401).send({ message: 'Invalid Token', success: false });
         return;
       } else {
         res.send({ success: true });
@@ -204,7 +204,7 @@ AppDataSource.initialize()
     app.post('/run-scrapers', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
@@ -215,7 +215,7 @@ AppDataSource.initialize()
     app.post('/import-job', async (req, res) => {
       const secretToken = req?.get('authorization');
       if (secretToken !== process.env.SECRET_TOKEN) {
-        res.send({ message: 'Invalid Token' });
+        res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 

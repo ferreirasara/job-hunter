@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { API_URL } from '../utils/utils';
-import message from 'antd/es/message';
 
 export const useValidateSecretToken = () => {
   const queryClient = useQueryClient();
@@ -21,9 +20,6 @@ export const useValidateSecretToken = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries();
-    },
-    onError: (error: any) => {
-      message.error(`Falha ao validar o token: ${error instanceof Error ? error.message : 'Unknown error'}`);
     },
   })
 };

@@ -15,12 +15,12 @@ const Login = () => {
 
   const { mutateAsync, isPending } = useValidateSecretToken();
   const handleLogin = useCallback(async () => {
-    const response = await mutateAsync({ token });
-    if (response?.success) {
+    try {
+      await mutateAsync({ token });
       localStorage.setItem(LOCAL_STORAGE_SECRET_TOKEN_KEY, token);
       setLoggedIn(true);
-    } else {
-      setErrorMessage(response?.message);
+    } catch (error) {
+      setErrorMessage(error instanceof Error ? error.message : 'Unknown error');
     }
   }, [token]);
 

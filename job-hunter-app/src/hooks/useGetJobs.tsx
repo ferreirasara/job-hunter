@@ -86,7 +86,13 @@ export const useGetJobs = () => {
         { headers: { Authorization: secretToken } },
       );
 
-      return await response.json()
+      const responseJson = await response.json();
+
+      if (!response.ok) {
+        throw new Error(responseJson?.message || 'Failed to get jobs');
+      }
+
+      return responseJson;
     },
   })
 }
