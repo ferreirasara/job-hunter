@@ -11,7 +11,7 @@ The repository is split into two TypeScript projects:
 
 - Scrapes job opportunities from multiple job boards.
 - Detects skills, benefits, job type, hiring regime, seniority, and ratings from job descriptions.
-- Stores opportunities in PostgreSQL and avoids duplicates by company/title.
+- Stores opportunities in PostgreSQL and avoids saving duplicates.
 - Filters and sorts jobs by platform, type, hiring regime, skills, benefits, title, company, seniority, rating, and status.
 - Tracks applied, discarded, and recused jobs.
 - Tracks number of interviews and tests for applied jobs.
@@ -68,7 +68,10 @@ DB_USERNAME=postgres
 DB_PASSWORD=your_password
 DB_DATABASE=job_hunter
 SECRET_TOKEN=your_secret_token
+DB_SYNCHRONIZE=true
 ```
+
+The project has no migrations, so `DB_SYNCHRONIZE=true` is what creates the tables on an empty database and applies entity changes. Schema synchronization can drop data, so remove the variable once the schema is up to date.
 
 Optional Telegram notifications can be enabled with:
 
@@ -112,7 +115,7 @@ npm start
 Vite will print the local URL, usually:
 
 ```text
-http://localhost:5173
+http://localhost:3000
 ```
 
 When you open the app, sign in with the same value configured as `SECRET_TOKEN` in the API `.env` file.
@@ -125,8 +128,9 @@ When you open the app, sign in with the same value configured as `SECRET_TOKEN` 
 cd job-hunter-api
 
 npm run start:api        # Start the API in development mode
-npm run start:scrapers   # Run the job scrapers
-npm run start:analyzer   # Re-run job analysis
+npm run start:scrapers   # Run all job scrapers
+npm run start:scrapers -- GREENHOUSE   # Run a single platform
+npm run start:analyzer -- update-jobs  # Re-run job analysis on stored jobs
 npm run build            # Compile TypeScript
 npm test                 # Run Jest tests
 npm run eslint:check     # Check linting
@@ -145,17 +149,25 @@ npm run preview  # Preview the production build locally
 
 ## API Routes
 
-All routes expect the secret token in the `Authorization` header.
+All routes expect the secret token in the `Authorization` header and respond with `401` when it is missing or wrong.
 
 ```text
-GET  /jobs          List jobs with pagination, filters, sorting, skills, benefits, and ratings
-POST /job/:uuid     Update a job status or counters
-GET  /stats         Get dashboard statistics
-POST /validate      Validate the secret token
-POST /run-scrapers  Trigger all scrapers
+GET  /jobs                           List jobs with pagination, filters, sorting, skills, benefits, and ratings
+POST /job/:uuid/applied              Set the applied status
+POST /job/:uuid/discarded            Set the discarded status
+POST /job/:uuid/recused              Set the recused status
+POST /job/:uuid/unwanted             Set the unwanted status
+POST /job/:uuid/number-of-interviews Set the number of interviews
+POST /job/:uuid/number-of-tests      Set the number of tests
+GET  /stats                          Get dashboard statistics
+POST /validate                       Validate the secret token
+POST /run-scrapers                   Trigger all scrapers
+POST /import-job                     Import a job from a platform and URL
 ```
 
 `GET /jobs` requires `limit` and `page` query parameters.
+
+`POST /import-job` expects `platform` and `url` in the body. For Gupy and Sólides the URL is not used: by design, the import runs that platform's full scrape.
 
 Example:
 
