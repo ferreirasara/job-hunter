@@ -1,0 +1,88 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Job Hunter is a personal job-search dashboard: scrapers collect listings from many job boards, a regex analyzer tags and scores them, they are stored in PostgreSQL, and a React UI is used to review and track them. There are two independent npm projects (no root `package.json`): `job-hunter-api` and `job-hunter-app`. Run commands from inside the corresponding folder; the API loads `.env` from its working directory.
+
+## Commands
+
+### API (`job-hunter-api`)
+
+```bash
+npm run start:api                      # Express on http://localhost:8080 (ts-node, no watch)
+npm run start:scrapers                 # all scrapers
+npm run start:scrapers -- GREENHOUSE   # one platform (JobPlatform value)
+npm run start:analyzer -- update-jobs  # a maintenance task is required (see index.analyzer.ts)
+npm run build                          # tsc
+npm test                               # Jest
+npx jest src/analyzer/regex.test.ts    # single file
+npx jest -t "isUnwantedJob"            # tests matching a name
+```
+
+### App (`job-hunter-app`)
+
+```bash
+npm start        # Vite on http://localhost:3000
+npm run build    # tsc && vite build
+```
+
+The app has no test script, and Vitest is not installed despite the `test` block in `vite.config.ts`.
+
+CI (`.github/workflows/main.yml`) only runs `npm install && npm test` for the API, on Node 20.
+
+### Lint is currently broken
+
+`npm run eslint:check` in the API fails with parsing errors (`.eslintrc.json` has no TypeScript parser), and ESLint in the app crashes while loading its config (`plugin:vitest/recommended`). Use `npm run build` to validate changes.
+
+## Environment
+
+- `job-hunter-api/.env`: `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE`, `SECRET_TOKEN`, optional `TELEGRAM_BOT_TOKEN`, and `DB_SYNCHRONIZE`. There are no migrations: the schema only follows entity changes when `DB_SYNCHRONIZE=true`.
+- `job-hunter-app/.env`: `VITE_APP_API_BASE_URL`.
+
+## Architecture
+
+### Scraping pipeline
+
+`index.scrapers.ts` / `POST /run-scrapers` / `POST /import-job` → `scrapers/run.scrapers.ts` → one subclass of `ScraperInterface` per platform → `analyzeDescription` → `JobOpportunityController.insert`.
+
+- Each subclass implements `getJobs()` (Puppeteer with stealth, or `fetch` for platforms with a JSON API), calling the analyzer itself. The base class `saveJobs()` handles in-batch dedupe by title+company, `isUnwantedJob`, and insertion.
+- `insert` treats a job as duplicate when company, title and `idInPlatform` match one created in the last 30 days.
+- Unwanted jobs are still saved, flagged with `unwanted` and `unwantedReason`.
+- Search targets are in `urls/urls.ts` and `constants/keywords.ts`.
+- Scrapers run sequentially, wired by hand as one `if` block each in `run.scrapers.ts`. `QUICKIN` and `BUSCO_JOBS` are commented out.
+- `initialUrl` is how `/import-job` scrapes a single listing. `GupyScraper` and `SolidesScraper` intentionally ignore it and run their normal full scrape; this is expected behavior, not a bug.
+
+### Analyzer
+
+- `analyzer/regex.ts` maps each `JobSkill`, `JobBenefit`, type, hiring regime and seniority to a list of regexes; `analyzer/ratings.ts` gives each skill and benefit its score.
+- Text is passed through `removeAccent` before matching, and descriptions are also lowercased (titles are not). Write regexes without accents and with the `i` flag.
+- Defaults when nothing matches: `REMOTE`, `PJ`, `SENIOR`.
+- The unwanted rules are personal preferences hardcoded in `isUnwantedJob` (`utils/utils.ts`), including requiring the `REACT` skill. Applied or discarded jobs are never flagged.
+- Changing regexes, ratings or unwanted rules does not affect stored rows until `start:analyzer -- update-jobs` (or `update-unwanted-jobs`) is run.
+
+### API
+
+All routes are defined inline in `index.api.ts`, each comparing the `Authorization` header to `SECRET_TOKEN`. An invalid token returns 401, and every app hook must throw on `!response.ok`. Missing params still return HTTP 200 with only a `message` field. All database access goes through the static methods of `JobOpportunityController`; there is a single entity, `JobOpportunity`. `skills` and `benefits` are comma-separated strings.
+
+`GET /jobs` also returns, per job, the regexes that matched (as strings), which the app uses to highlight the description.
+
+### App
+
+React Router pages (`/`, `/stats`, `/login`), one TanStack Query hook per API call in `hooks/`, and filters in a Zustand store persisted to localStorage (`filters-storage`). The secret token is kept in localStorage as `secret_token`. UI text is in Portuguese; Ant Design provides the components.
+
+A new filter touches: `FiltersState`/`INITIAL_FILTERS_STATE`, the store, `useGetJobs` (query key and query string), `FiltersDrawer`, the param parsing in `index.api.ts`, and `getAllJobsWithFilter`.
+
+### Duplicated definitions to keep in sync
+
+The two projects share no code:
+
+- Enums (`JobPlatform`, `JobType`, etc.) exist in both `src/@types/types.ts` files. The app builds its filter options from its own copy.
+- Skill and benefit ratings in the API's `analyzer/ratings.ts` are copied in the app's `components/MultipleTags.tsx` for tag colors and ordering.
+
+Adding a platform means: both enums, a scraper class, its block in `run.scrapers.ts`, and its URLs in `urls/urls.ts`.
+
+## Docs
+
+Keep the root `README.md` in step with routes, commands and environment variables. The READMEs inside each project are unedited templates.
