@@ -14,12 +14,12 @@ export const SKILLS_REGEX = {
     /(metodo(logia(s)?)?(s)?|desenvolvimento|cultura|framework(s)?|design) ag(eis|il)/i,
   ],
   AI_AGENTS: [
-    /\bgemini\b/,
-    /\bgpt\b/,
-    /\bopenai\b/,
-    /\banthropic\b/,
-    /\bprompt\b/,
-    /\b(ferramenta(s)?|recurso(s)?) de (ia|inteligencia artificial)\b/,
+    /\bgemini\b/i,
+    /\bgpt\b/i,
+    /\bopenai\b/i,
+    /\banthropic\b/i,
+    /\bprompt\b/i,
+    /\b(ferramenta(s)?|recurso(s)?) de (ia|inteligencia artificial)\b/i,
     /ai agents/i,
     /\bn8n\b/i,
     /claude( code)?/i,
@@ -67,7 +67,7 @@ export const SKILLS_REGEX = {
   BOOTSTRAP: [/boo(t)?strap/i, /biblioteca(s)? de ui/i],
   C: [/\bc\b(?!-)/i],
   CERTIFICATIONS: [
-    /\b(?<!reembolso por )certificações\b/i,
+    /\b(?<!reembolso por )certificacoes\b/i,
     /certification(s)?/i,
     /certificac(oes|ao) relevante(s)?/i,
     /certificac(oes|ao) em/i,
@@ -201,18 +201,18 @@ export const SKILLS_REGEX = {
   ELECTRON: [/\belectron\b/i],
   ELIXIR: [/elixir/i],
   EMBER: [/\bember\b/i],
-  ENGLISH: [/\bingles\b/i, /english/i, /lingua inglesa/],
+  ENGLISH: [/\bingles\b/i, /english/i, /lingua inglesa/i],
   FEATURE_FLAG: [/feature flag(s)?/i, /posthog/i, /growthbook/i, /launchdarkly/i, /unleash/i],
   FLASK: [/flask/i],
   FLUTTER: [/f(l)?utter/i, /widgetbook/i],
-  FRONTEND_BUILD_TOOLS: [/webpack/i, /babel/i, /\vite/i, /\bparcel\b/i, /front( |-|\.)?end build/i, /ferramentas de build/i],
+  FRONTEND_BUILD_TOOLS: [/webpack/i, /babel/i, /\bvite\b/i, /\bparcel\b/i, /front( |-|\.)?end build/i, /ferramentas de build/i],
   FULL_STACK: [
     /full( |-|\.)?stack/i,
     /(back|front)( |-|\.)?(end)?( (e|ao|quanto o) |, )(back|front)( |-|\.)?(end)?/i,
     /(back|front)( |-|\.)?end & (front|back)( |-|\.)?end/i,
   ],
   GAME_ENGINE: [/\bunity\b/i],
-  GATSBY: [/gatsby/],
+  GATSBY: [/gatsby/i],
   GOOD_PRACTICES: [
     /clean(\s)?(code|architecture)/i,
     /\bdry\b/i,
@@ -347,7 +347,7 @@ export const SKILLS_REGEX = {
     /event loop/i,
     /performance (profiling|web)/i,
   ],
-  PERL: [/\bperl\b/],
+  PERL: [/\bperl\b/i],
   PHONEGAP: [/phonegap/i],
   PHP: [
     /\bphp\b/i,
@@ -368,7 +368,7 @@ export const SKILLS_REGEX = {
     /figma/i,
     /adobe( |-|\.)?xd/i,
     /photo( |-|\.)?shop/i,
-    /prototipo(s)?/,
+    /prototipo(s)?/i,
   ],
   PYTHON: [/python/i, /phyton/i, /\bpandas\b/i],
   PWA: [/\bpwa\b/i, /progressive web app(s)?/i],
@@ -407,7 +407,7 @@ export const SKILLS_REGEX = {
     /\bcsr\b/i,
     /client( |-|\.)?side( |-|\.)?rendering/i,
   ],
-  SPA: [/\bspa\b/, /single page applications/i],
+  SPA: [/\bspa\b/i, /single page applications/i],
   SPANISH: [/espanhol(?!a)/i, /spanish/i],
   STATE_MANAGEMENT: [
     /redux/i,
@@ -437,7 +437,7 @@ export const SKILLS_REGEX = {
     /engineering manager/i,
     /head de tecnologia/i,
   ],
-  TELECOMMUNICATIONS: [/vonage/i, /voip/i, /chime/],
+  TELECOMMUNICATIONS: [/vonage/i, /voip/i, /chime/i],
   TEST: [
     /jest/i,
     /selenium/i,
@@ -476,7 +476,7 @@ export const SKILLS_REGEX = {
   VTEX: [/\bvtex\b/i],
   VUE: [/\bvue(( |-|\.)?js)?\b/i, /vuetify/i, /\bvuex\b/i],
   WEB_HOOKS: [/web( )?hook(s)?/i],
-  WEBRTC: [/webrtc/i, /daily.co/],
+  WEBRTC: [/webrtc/i, /daily.co/i],
   WINDOWS_FORMS: [/(windows|web)( |-|\.)?forms/i],
   WORDPRESS: [/wo(r)?d( |-|\.)?press/i, /elementor/i],
 };
@@ -491,7 +491,7 @@ export const BENEFITS_REGEX = {
     /(day( |-|\.)?off|(dia de )?folga)(( no| de| n(a|o) (semana|mes) do seu) aniversario)?/i,
   ],
   COURSE_HELP: [
-    /curso de aperfeiçoamento profissional/i,
+    /curso de aperfeicoamento profissional/i,
     /learning and development support/i,
     /programa de capacitacao/i,
     /alura/i,
@@ -507,7 +507,7 @@ export const BENEFITS_REGEX = {
     /fg academy/i,
     /universidade corporativa/i,
     /parceria com (instituicoes de ensino|universidades)/i,
-    /programa(s)? de incentivo a aprendizado(s)?/,
+    /programa(s)? de incentivo a aprendizado(s)?/i,
     /cursos para seu desenvolvimento/i,
     /reembolso para certificacoes/i,
     /educational allowance/i,
@@ -627,7 +627,7 @@ export const TYPES_REGEX = {
     /residir (no|na|em)/i,
   ],
   HYBRID: [
-    /(?<!(perfil|ambiente(s)?)\s)\bhibrid(o|a)\b/,
+    /(?<!(perfil|ambiente(s)?)\s)\bhibrid(o|a)\b/i,
     /hybrid(?! app)/i,
   ],
   FACE_TO_FACE: [
@@ -651,7 +651,7 @@ export const SENIORITY_REGEX = {
     /internship/i,
   ],
   MID_LEVEL: [/pleno(?! conhecimento)/i, /\bmid\b/i, /\bpl\b/i],
-  SENIOR: [/senior(?!(idade|ity))/i, /\bsr\b/, /\bespecialista\b/],
+  SENIOR: [/senior(?!(idade|ity))/i, /\bsr\b/i, /\bespecialista\b/i],
 };
 
 // Building blocks for EXPERIENCE_REGEX (descriptions are lowercase and without accents)

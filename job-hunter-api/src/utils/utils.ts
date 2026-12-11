@@ -285,8 +285,6 @@ export const removeAccent = (str: string) => {
     ḥ: 'h',
     Ḫ: 'h',
     ḫ: 'h',
-    H: 'h',
-    '̱': 'h',
     ẖ: 'h',
     Ħ: 'h',
     ħ: 'h',
@@ -309,7 +307,6 @@ export const removeAccent = (str: string) => {
     Ĩ: 'i',
     ĩ: 'i',
     İ: 'i',
-    i: 'i',
     Į: 'i',
     į: 'i',
     Ī: 'i',
@@ -324,14 +321,11 @@ export const removeAccent = (str: string) => {
     ị: 'i',
     Ḭ: 'i',
     ḭ: 'i',
-    I: 'i',
     ı: 'i',
     Ɨ: 'i',
     ɨ: 'i',
     Ĵ: 'j',
     ĵ: 'j',
-    J: 'j',
-    '̌': 'j',
     ǰ: 'j',
     ȷ: 'j',
     Ɉ: 'j',
@@ -353,7 +347,7 @@ export const removeAccent = (str: string) => {
     ƙ: 'k',
     Ⱪ: 'k',
     ⱪ: 'k',
-    Ĺ: 'a',
+    Ĺ: 'l',
     ĺ: 'l',
     Ľ: 'l',
     ľ: 'l',
@@ -369,7 +363,6 @@ export const removeAccent = (str: string) => {
     ḻ: 'l',
     Ł: 'l',
     ł: 'l',
-    '̣': 'l',
     Ŀ: 'l',
     ŀ: 'l',
     Ƚ: 'l',
@@ -412,9 +405,6 @@ export const removeAccent = (str: string) => {
     ƞ: 'n',
     ɳ: 'n',
     ȵ: 'n',
-    N: 'n',
-    '̈': 'n',
-    n: 'n',
     Ó: 'o',
     ó: 'o',
     Ò: 'o',
@@ -496,9 +486,6 @@ export const removeAccent = (str: string) => {
     Ᵽ: 'p',
     Ƥ: 'p',
     ƥ: 'p',
-    P: 'p',
-    '̃': 'p',
-    p: 'p',
     ʠ: 'q',
     Ɋ: 'q',
     ɋ: 'q',
@@ -551,14 +538,10 @@ export const removeAccent = (str: string) => {
     Ș: 's',
     ș: 's',
     ʂ: 's',
-    S: 's',
-    '̩': 's',
-    s: 's',
     Þ: 't',
     þ: 't',
     Ť: 't',
     ť: 't',
-    T: 't',
     ẗ: 't',
     Ṫ: 't',
     ṫ: 't',
@@ -657,8 +640,6 @@ export const removeAccent = (str: string) => {
     ẁ: 'w',
     Ŵ: 'w',
     ŵ: 'w',
-    W: 'w',
-    '̊': 'w',
     ẘ: 'w',
     Ẅ: 'w',
     ẅ: 'w',
@@ -676,7 +657,6 @@ export const removeAccent = (str: string) => {
     ỳ: 'y',
     Ŷ: 'y',
     ŷ: 'y',
-    Y: 'y',
     ẙ: 'y',
     Ÿ: 'y',
     ÿ: 'y',
@@ -784,10 +764,13 @@ export const removeAccent = (str: string) => {
     ｗ: 'w',
   };
 
+  // composes first, so decomposed accents ("a" followed by "~") are found in the map
+  const composed = str.normalize('NFC');
   let finalStr = '';
-  for (let i = 0; i < str.length; i++)
-    finalStr += accentMap[str.charAt(i)] || str.charAt(i);
-  return finalStr;
+  for (let i = 0; i < composed.length; i++)
+    finalStr += accentMap[composed.charAt(i)] || composed.charAt(i);
+  // drops the marks that have no composed form
+  return finalStr.replace(/[\u0300-\u036f]/g, '');
 };
 
 export const addMarkdown = (str: string, toMark: RegExp[]) => {
@@ -872,7 +855,7 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
     /(banco|hub) de (talentos|oportunidades)/,
     /talent pool/,
     /manager|director|gerente|\bcto\b/,
-    /junior|staff|estagi(o|ario)|\bjr\b|intern/,
+    /junior|staff|estagi(o|ario)|\bjr\b|\bintern(s|ship)?\b/,
     /design(er)?/,
     /hibrido|presencial/,
     /(product|technical|engineering|tech) (lead|owner)/,
@@ -967,8 +950,11 @@ export const formatDateHour = (date: string): string => {
   });
 };
 
+// removing these without a line break would glue the surrounding words together
+const BLOCK_TAGS_REGEX = /<\/?(address|article|aside|blockquote|br|dd|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>/gi;
+
 export const removeHtmlTags = (html: string): string => {
-  return html.replace(/<[^>]*>/g, '');
+  return html.replace(BLOCK_TAGS_REGEX, '\n').replace(/<[^>]*>/g, '');
 }
 
 export const formSolidesUrl = (id: number | string, title: string) => {

@@ -280,11 +280,11 @@ export const getRatingsBasedOnSkillsAndBenefits = (job: {
   let benefitsRating = 0;
 
   for (const skill of (job?.skills || []) as Array<keyof typeof SKILL_RATING>)
-    skillsRating += SKILL_RATING[skill];
+    skillsRating += SKILL_RATING[skill] || 0;
   for (const benefit of (job?.benefits || []) as Array<
     keyof typeof BENEFITS_RATING
   >)
-    benefitsRating += BENEFITS_RATING[benefit];
+    benefitsRating += BENEFITS_RATING[benefit] || 0;
 
   return {
     skillsRating: skillsRating || 0,
