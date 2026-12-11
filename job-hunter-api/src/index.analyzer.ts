@@ -1,11 +1,9 @@
 import { JobPlatform } from './@types/types';
-import {
-  analyzeDescription,
-  getProgramathorNormalizedSkill,
-} from './analyzer/analyzer';
+import { getProgramathorNormalizedSkill } from './analyzer/analyzer';
+import { reanalyzeJob } from './analyzer/reanalyze';
 import JobOpportunityController from './controllers/JobOpportunity.controller';
 import { AppDataSource } from './data-source';
-import { capitalize, convertStrToArray, formSolidesUrl, isUnwantedJob, normalizeDescription } from './utils/utils';
+import { capitalize, convertStrToArray, formSolidesUrl, isUnwantedJob, isUnwantedSetByHand, normalizeDescription } from './utils/utils';
 
 const AVAILABLE_FUNCTIONS = [
   'update-jobs',
@@ -37,12 +35,7 @@ AppDataSource.initialize()
           console.log(
             `[update-jobs] Updating job ${i + 1} of ${allJobsLength}`,
           );
-        const newDescription = normalizeDescription(job?.description || '');
-        const analyzerResponse = analyzeDescription({
-          title: job?.title,
-          description: newDescription,
-        });
-        const unwantedResponse = isUnwantedJob(job);
+        const analyzerResponse = reanalyzeJob(job);
 
         await JobOpportunityController.updateSkills(
           job.uuid,
@@ -76,13 +69,9 @@ AppDataSource.initialize()
           skillsRating: analyzerResponse?.skillsRating,
           benefitsRating: analyzerResponse?.benefitsRating,
         });
-        await JobOpportunityController.updateUnwanted(
+        if (analyzerResponse.unwanted) await JobOpportunityController.updateUnwantedByRules(
           job.uuid,
-          unwantedResponse?.unwanted,
-        );
-        if (unwantedResponse?.reason) await JobOpportunityController.updateUnwantedReason(
-          job.uuid,
-          unwantedResponse?.reason,
+          analyzerResponse.unwanted,
         );
       }
       console.log(`[update-jobs] End`);
@@ -158,14 +147,10 @@ AppDataSource.initialize()
           );
         const unwantedResponse = isUnwantedJob(job);
 
-        if (unwantedResponse?.unwanted !== job?.unwanted) {
-          await JobOpportunityController.updateUnwanted(
+        if (!isUnwantedSetByHand(job) && unwantedResponse?.unwanted !== job?.unwanted) {
+          await JobOpportunityController.updateUnwantedByRules(
             job.uuid,
-            unwantedResponse?.unwanted,
-          );
-          if (unwantedResponse.reason) await JobOpportunityController.updateUnwantedReason(
-            job.uuid,
-            unwantedResponse.reason,
+            unwantedResponse,
           );
           updatedCount++;
         } else {

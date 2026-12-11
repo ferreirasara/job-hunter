@@ -848,6 +848,10 @@ export const getNumberFromString = (str: string): number | undefined => {
   return undefined;
 };
 
+// the rules always write the flag together with its reason, so a mismatch means someone toggled it by hand
+export const isUnwantedSetByHand = (job: { unwanted?: boolean; unwantedReason?: UnwantedReason | null }): boolean =>
+  job.unwantedReason === UnwantedReason.MANUAL || !!job.unwanted !== !!job.unwantedReason;
+
 export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
   if (job.applied || job.discarded) return { unwanted: false };
 

@@ -6,7 +6,7 @@ import {
   LessThanOrEqual,
   MoreThanOrEqual,
 } from 'typeorm';
-import { JobBenefit, JobHiringRegime, JobInput, JobPlatform, JobSeniority, JobSkill, JobType, UnwantedReason } from '../@types/types';
+import { JobBenefit, JobHiringRegime, JobInput, JobPlatform, JobSeniority, JobSkill, JobType, UnwantedJobResponse, UnwantedReason } from '../@types/types';
 import { AppDataSource } from '../data-source';
 import { JobOpportunity } from '../entity/JobOpportunity';
 import { getJobRegex } from '../utils/utils';
@@ -218,9 +218,11 @@ export default class JobOpportunityController {
     return response?.affected && response?.affected > 0;
   }
 
+  // choice made by hand in the app, which the reason protects from the maintenance tasks
   public static async updateUnwanted(uuid: string, unwanted: boolean) {
     const response = await AppDataSource.manager.update(JobOpportunity, uuid, {
       unwanted,
+      unwantedReason: UnwantedReason.MANUAL,
     });
     return response?.affected && response?.affected > 0;
   }
@@ -317,9 +319,11 @@ export default class JobOpportunityController {
     return response?.affected && response?.affected > 0;
   }
 
-  public static async updateUnwantedReason(uuid: string, unwantedReason?: UnwantedReason) {
+  public static async updateUnwantedByRules(uuid: string, { unwanted, reason }: UnwantedJobResponse) {
     const response = await AppDataSource.manager.update(JobOpportunity, uuid, {
-      unwantedReason,
+      unwanted,
+      // null clears the reason of a job that is no longer unwanted, undefined would keep it
+      unwantedReason: reason ?? (null as unknown as UnwantedReason),
     });
     return response?.affected && response?.affected > 0;
   }

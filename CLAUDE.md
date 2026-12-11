@@ -59,7 +59,7 @@ CI (`.github/workflows/main.yml`) only runs `npm install && npm test` for the AP
 - `analyzer/regex.ts` maps each `JobSkill`, `JobBenefit`, type, hiring regime and seniority to a list of regexes; `analyzer/ratings.ts` gives each skill and benefit its score.
 - Text is passed through `removeAccent` before matching, and descriptions are also lowercased (titles are not). Write regexes without accents and with the `i` flag.
 - Defaults when nothing matches: `REMOTE`, `PJ`, `SENIOR`.
-- The unwanted rules are personal preferences hardcoded in `isUnwantedJob` (`utils/utils.ts`), including requiring the `REACT` skill. Applied or discarded jobs are never flagged.
+- The unwanted rules are personal preferences hardcoded in `isUnwantedJob` (`utils/utils.ts`), including requiring the `REACT` skill. Applied or discarded jobs are never flagged. The maintenance tasks keep flags toggled by hand: the app's button stores `unwantedReason` as `MANUAL`, and a flag without a reason (or the opposite) counts as manual too (`isUnwantedSetByHand`).
 - Changing regexes, ratings or unwanted rules does not affect stored rows until `start:analyzer -- update-jobs` (or `update-unwanted-jobs`) is run.
 
 ### API
