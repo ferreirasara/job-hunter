@@ -1,5 +1,5 @@
 import { afterEach, describe, it, expect } from '@jest/globals';
-import { addMarkdown, convertStrToArray, getNumberFromString, isUnwantedJob, isValidToken, orderObjectsByField, removeAccent, sleep, stringContainsAny } from './utils';
+import { addMarkdown, convertStrToArray, getNumberFromString, isUnwantedJob, isValidToken, normalizeDescription, orderObjectsByField, removeAccent, sleep, stringContainsAny } from './utils';
 import { JobInput, UnwantedReason } from '../@types/types';
 
 const BASE_JOB: JobInput = {
@@ -175,5 +175,38 @@ describe('test isValidToken function', () => {
     expect(isValidToken(undefined)).toBe(false);
     process.env.SECRET_TOKEN = '';
     expect(isValidToken('')).toBe(false);
+  });
+});
+
+describe('test intern rule of isUnwantedJob', () => {
+  it('should not flag titles that only contain "intern" inside another word', () => {
+    for (const title of ['Frontend Developer International', 'Internal Tools Developer', 'Developer Internet Banking'])
+      expect(isUnwantedJob({ ...BASE_JOB, title }).unwanted).toBe(false);
+  });
+
+  it('should flag internships', () => {
+    for (const title of ['Frontend Intern', 'Software Internship', 'Developer Interns'])
+      expect(isUnwantedJob({ ...BASE_JOB, title }).unwanted).toBe(true);
+  });
+});
+
+describe('test normalizeDescription function', () => {
+  it('should keep words of different HTML blocks apart', () => {
+    expect(normalizeDescription('<ul><li>React</li><li>TypeScript</li></ul>')).toBe('react\ntypescript');
+    expect(normalizeDescription('CSS<br/>HTML<p class="a">Node</p>')).toBe('css\nhtml\nnode');
+  });
+
+  it('should not split a word around inline tags', () => {
+    expect(normalizeDescription('Type<strong>Script</strong>')).toBe('typescript');
+  });
+});
+
+describe('test removeAccent with decomposed text and plain letters', () => {
+  it('should handle decomposed accents', () => {
+    expect(removeAccent('remoção são híbrido'.normalize('NFD'))).toBe('remocao sao hibrido');
+  });
+
+  it('should not change the case of plain letters', () => {
+    expect(removeAccent('SR HIJ NPS TWY')).toBe('SR HIJ NPS TWY');
   });
 });
