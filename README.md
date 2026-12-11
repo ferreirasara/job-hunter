@@ -149,7 +149,7 @@ npm run preview  # Preview the production build locally
 
 ## API Routes
 
-All routes expect the secret token in the `Authorization` header and respond with `401` when it is missing or wrong.
+All routes expect the secret token in the `Authorization` header and respond with `401` when it is missing or wrong. If `SECRET_TOKEN` is not set, every request is rejected.
 
 ```text
 GET  /jobs                           List jobs with pagination, filters, sorting, skills, benefits, and ratings

@@ -1,4 +1,4 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
 import { JobHiringRegime, JobType, JobSeniority, UnwantedReason, JobPlatform } from '../@types/types';
 
 @Entity()
@@ -78,7 +78,7 @@ export class JobOpportunity {
   @Column({ default: false })
   unwanted!: boolean;
 
-  @Column({ default: new Date() })
+  @CreateDateColumn()
   createdAt!: Date;
 
   @Column({ enum: Object.values(UnwantedReason), nullable: true })

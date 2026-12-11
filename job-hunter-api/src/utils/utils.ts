@@ -63,6 +63,10 @@ export function orderObjectsByField<T extends Record<string, any>>(
   });
 }
 
+// an unset or empty SECRET_TOKEN must never authorize a request
+export const isValidToken = (token?: string): boolean =>
+  !!process.env.SECRET_TOKEN && token === process.env.SECRET_TOKEN;
+
 export const sleep = (ms: number) => {
   return new Promise((resolve) => setTimeout(resolve, ms));
 };

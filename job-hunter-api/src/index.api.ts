@@ -5,12 +5,15 @@ import { AppDataSource } from './data-source';
 import JobOpportunityController from './controllers/JobOpportunity.controller';
 import { runScrapers } from './scrapers/run.scrapers';
 import { JobHiringRegime, JobPlatform, JobSeniority, JobType } from './@types/types';
+import { isValidToken } from './utils/utils';
 
 AppDataSource.initialize()
   .then(async () => {
     const PORT = 8080;
     const HOSTNAME = 'http://localhost';
     const app = express();
+
+    if (!process.env.SECRET_TOKEN) console.log('SECRET_TOKEN is not set: every request will be rejected');
 
     app.use(morgan('short'));
     app.use(cors());
@@ -19,7 +22,7 @@ AppDataSource.initialize()
 
     app.get('/jobs', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
@@ -97,7 +100,7 @@ AppDataSource.initialize()
 
     app.post('/job/:uuid/discarded', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
@@ -111,7 +114,7 @@ AppDataSource.initialize()
 
     app.post('/job/:uuid/recused', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
@@ -125,7 +128,7 @@ AppDataSource.initialize()
 
     app.post('/job/:uuid/unwanted', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
@@ -139,7 +142,7 @@ AppDataSource.initialize()
 
     app.post('/job/:uuid/applied', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
@@ -153,7 +156,7 @@ AppDataSource.initialize()
 
     app.post('/job/:uuid/number-of-interviews', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
@@ -167,7 +170,7 @@ AppDataSource.initialize()
 
     app.post('/job/:uuid/number-of-tests', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
@@ -181,7 +184,7 @@ AppDataSource.initialize()
 
     app.get('/stats', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
@@ -192,7 +195,7 @@ AppDataSource.initialize()
 
     app.post('/validate', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token', success: false });
         return;
       } else {
@@ -203,18 +206,19 @@ AppDataSource.initialize()
 
     app.post('/run-scrapers', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
 
-      runScrapers('all');
+      // not awaited: an unhandled rejection would take the whole API down
+      runScrapers('all').catch((error) => console.log(error));
       res.send({ message: 'Scrapers executed successfully' });
     });
 
     app.post('/import-job', async (req, res) => {
       const secretToken = req?.get('authorization');
-      if (secretToken !== process.env.SECRET_TOKEN) {
+      if (!isValidToken(secretToken)) {
         res.status(401).send({ message: 'Invalid Token' });
         return;
       }
