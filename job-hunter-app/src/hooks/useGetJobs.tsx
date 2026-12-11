@@ -82,7 +82,7 @@ export const useGetJobs = () => {
 
       const secretToken = localStorage?.getItem(LOCAL_STORAGE_SECRET_TOKEN_KEY) || '';
       const response = await fetch(
-        encodeURI(`${API_URL}/jobs?${qs.toString()}`),
+        `${API_URL}/jobs?${qs.toString()}`,
         { headers: { Authorization: secretToken } },
       );
 

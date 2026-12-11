@@ -38,6 +38,9 @@ export default class RemotifyEuropeScraper extends ScraperInterface {
       await page.goto('https://remotifyeurope.com/remote-jobs');
 
       for (const keyword of KEYWORDS) {
+        // typing appends to the field, so the previous keyword has to be removed first
+        await page.$eval('input#title', (el) => el.select());
+        await page.keyboard.press('Backspace');
         await page.type('input#title', keyword);
         await sleep(1000);
         const urls: string[] = await page?.$$eval(

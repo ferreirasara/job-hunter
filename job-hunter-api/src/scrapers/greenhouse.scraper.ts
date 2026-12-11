@@ -6,6 +6,7 @@ import { GREENHOUSE_URLS } from '../urls/urls';
 import { KEYWORDS } from '../constants/keywords';
 
 const platform: JobPlatform = JobPlatform.GREENHOUSE;
+const GREENHOUSE_JOB_URL = /greenhouse\.io\/[^/]+\/jobs\/\d+/;
 export default class GreenhouseScraper extends ScraperInterface {
   constructor({ initialUrl }: { initialUrl?: string }) {
     super({ platform, initialUrl });
@@ -37,16 +38,12 @@ export default class GreenhouseScraper extends ScraperInterface {
     for (const url of GREENHOUSE_URLS) {
       for (const keyword of KEYWORDS) {
         try {
-          await page.goto(url + keyword);
+          // some boards only fill the list after the page has loaded
+          await page.goto(url + keyword, { waitUntil: 'networkidle2' });
 
-          let urls: string[] = [];
-
-          try {
-            urls = await page?.$$eval('div.col-12 > a', (el) => el?.map((cur) => cur?.href));
-          } catch (e) { }
-          try {
-            urls = await page?.$$eval('td.cell > a', (el) => el?.map((cur) => cur?.href));
-          } catch (e) { }
+          // each board uses one of the two layouts, which also have links that aren't jobs
+          const links = await page.$$eval('div.col-12 > a, td.cell > a', (el) => el.map((cur) => cur.href));
+          const urls = links.filter((link) => GREENHOUSE_JOB_URL.test(link));
 
           result?.push(...urls?.map((url) => this.convertUrlToJobInitialData(url)));
         } catch (e) {
@@ -73,7 +70,7 @@ export default class GreenhouseScraper extends ScraperInterface {
           'h1',
           (el) => el?.innerText,
         );
-        const company = obj?.url?.split('greenhouse.io/')?.[1]?.split('/')?.[0];
+        const company = obj?.url?.split('greenhouse.io/')?.[1]?.split('/')?.[0] || 'Empresa não informada';
         const description = await page?.$eval('div.job__description.body', (el) => el?.innerText);
         const analyzerResponse = analyzeDescription({ title, description });
 

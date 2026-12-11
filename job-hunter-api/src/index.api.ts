@@ -60,39 +60,27 @@ AppDataSource.initialize()
       const result = await JobOpportunityController.getAllJobsWithFilter({
         limit: parseInt(limit),
         page: parseInt(page),
-        platformFilter: platformFilter ? decodeURI(platformFilter) as JobPlatform : undefined,
-        typeFilter: typeFilter ? decodeURI(typeFilter) as JobType : undefined,
-        hiringRegimeFilter: hiringRegimeFilter
-          ? decodeURI(hiringRegimeFilter) as JobHiringRegime
-          : undefined,
-        skillFilter: skillFilter ? decodeURI(skillFilter) : undefined,
-        benefitFilter: benefitFilter ? decodeURI(benefitFilter) : undefined,
-        titleFilter: titleFilter ? decodeURI(titleFilter) : undefined,
-        companyFilter: companyFilter ? decodeURI(companyFilter) : undefined,
-        seniorityFilter: seniorityFilter
-          ? decodeURI(seniorityFilter) as JobSeniority
-          : undefined,
+        platformFilter: (platformFilter || undefined) as JobPlatform | undefined,
+        typeFilter: (typeFilter || undefined) as JobType | undefined,
+        hiringRegimeFilter: (hiringRegimeFilter || undefined) as JobHiringRegime | undefined,
+        skillFilter: skillFilter || undefined,
+        benefitFilter: benefitFilter || undefined,
+        titleFilter: titleFilter || undefined,
+        companyFilter: companyFilter || undefined,
+        seniorityFilter: (seniorityFilter || undefined) as JobSeniority | undefined,
         minYearsOfExperienceFilter: minYearsOfExperienceFilter
           ? parseInt(minYearsOfExperienceFilter)
           : undefined,
         maxYearsOfExperienceFilter: maxYearsOfExperienceFilter
           ? parseInt(maxYearsOfExperienceFilter)
           : undefined,
-        showOnlyDiscarded: showOnlyDiscarded
-          ? decodeURI(showOnlyDiscarded)
-          : undefined,
-        showOnlyRecused: showOnlyRecused
-          ? decodeURI(showOnlyRecused)
-          : undefined,
-        showOnlyApplied: showOnlyApplied
-          ? decodeURI(showOnlyApplied)
-          : undefined,
-        showOnlyUnwanted: showOnlyUnwanted
-          ? decodeURI(showOnlyUnwanted)
-          : undefined,
-        orderByField: orderByField ? decodeURI(orderByField) : undefined,
-        orderByOrder: orderByOrder ? decodeURI(orderByOrder) : undefined,
-        showAllJobs: showAllJobs ? decodeURI(showAllJobs) : undefined,
+        showOnlyDiscarded: showOnlyDiscarded || undefined,
+        showOnlyRecused: showOnlyRecused || undefined,
+        showOnlyApplied: showOnlyApplied || undefined,
+        showOnlyUnwanted: showOnlyUnwanted || undefined,
+        orderByField: orderByField || undefined,
+        orderByOrder: orderByOrder || undefined,
+        showAllJobs: showAllJobs || undefined,
         lastDaysFilter: lastDaysFilter ? parseInt(lastDaysFilter) : undefined,
       });
       res.send(result);

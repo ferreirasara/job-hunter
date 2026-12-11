@@ -19,7 +19,7 @@ export default class FrontendBrScraper extends ScraperInterface {
     const filteredUrls = await this.filterJobs(urls);
     this.log(`Filtered jobs: ${filteredUrls?.length}`);
 
-    const jobs: JobInput[] = await this.getDetails(page, filteredUrls.slice(0, 1));
+    const jobs: JobInput[] = await this.getDetails(page, filteredUrls);
     await browser.close();
 
     this.log('End');
@@ -60,7 +60,8 @@ export default class FrontendBrScraper extends ScraperInterface {
 
         let company = '';
         try {
-          company = await page?.$eval('span.font-medium.flex.gap-2.items-center', (el) => el?.innerText);
+          // the last node is the name, the one before it is an avatar with its initial
+          company = await page.$eval('span.font-medium.flex.gap-2.items-center', (el) => el.lastChild?.textContent?.trim() || 'Empresa não informada');
         } catch (e) {
           company = 'Empresa não informada';
         }
