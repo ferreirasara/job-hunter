@@ -81,6 +81,8 @@ export default class JobOpportunityController {
       newJob.seniority = jobInput.seniority;
       newJob.yearsOfExperience = jobInput.yearsOfExperience;
       newJob.unwantedReason = jobInput.unwantedReason;
+      // set here so it doesn't depend on the column default of an unsynchronized schema
+      newJob.createdAt = new Date();
 
       try {
         const res = await AppDataSource.manager.save(newJob);

@@ -1,5 +1,5 @@
-import { describe, it, expect } from '@jest/globals';
-import { addMarkdown, convertStrToArray, getNumberFromString, isUnwantedJob, orderObjectsByField, removeAccent, sleep, stringContainsAny } from './utils';
+import { afterEach, describe, it, expect } from '@jest/globals';
+import { addMarkdown, convertStrToArray, getNumberFromString, isUnwantedJob, isValidToken, orderObjectsByField, removeAccent, sleep, stringContainsAny } from './utils';
 import { JobInput, UnwantedReason } from '../@types/types';
 
 const BASE_JOB: JobInput = {
@@ -153,5 +153,27 @@ describe('test getNumberFromString function', () => {
     expect(getNumberFromString('dez')).toBe(10);
     expect(getNumberFromString('ten')).toBe(10);
     expect(getNumberFromString('zero')).toBe(undefined);
+  });
+});
+
+describe('test isValidToken function', () => {
+  const originalToken = process.env.SECRET_TOKEN;
+  afterEach(() => {
+    if (originalToken === undefined) delete process.env.SECRET_TOKEN;
+    else process.env.SECRET_TOKEN = originalToken;
+  });
+
+  it('should accept only the configured token', () => {
+    process.env.SECRET_TOKEN = 'test-token';
+    expect(isValidToken('test-token')).toBe(true);
+    expect(isValidToken('other-token')).toBe(false);
+    expect(isValidToken(undefined)).toBe(false);
+  });
+
+  it('should reject every request when the token is not configured', () => {
+    delete process.env.SECRET_TOKEN;
+    expect(isValidToken(undefined)).toBe(false);
+    process.env.SECRET_TOKEN = '';
+    expect(isValidToken('')).toBe(false);
   });
 });

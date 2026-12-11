@@ -1,4 +1,5 @@
 import puppeteer from 'puppeteer-extra';
+import type { Browser } from 'puppeteer';
 import { JobInitialData, JobInput, JobPlatform, SaveJobsResponse } from '../@types/types';
 import JobOpportunityController from '../controllers/JobOpportunity.controller';
 import { capitalize, formatDateHour, interceptRequest, isUnwantedJob } from '../utils/utils';
@@ -16,6 +17,7 @@ type LogOptions = {
 export default abstract class ScraperInterface {
   protected platform: JobPlatform;
   protected initialUrl?: string;
+  private browser?: Browser;
 
   constructor({
     platform,
@@ -40,6 +42,7 @@ export default abstract class ScraperInterface {
     headless?: boolean;
   }) {
     const browser = await puppeteer.launch({ headless, args: ['--no-sandbox'] });
+    this.browser = browser;
     const page = await browser.newPage();
     const ua =
       'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
@@ -66,7 +69,13 @@ export default abstract class ScraperInterface {
   }
 
   public async saveJobs(): Promise<SaveJobsResponse> {
-    const allJobs = await this.getJobs();
+    let allJobs: JobInput[];
+    try {
+      allJobs = await this.getJobs();
+    } finally {
+      // scrapers close their browser on success, this covers the ones that threw
+      if (this.browser?.connected) await this.browser.close();
+    }
     const uniqJobs = uniqWith(allJobs, (a, b) => a.title.toLowerCase() === b.title.toLowerCase() && a.company.toLowerCase() === b.company.toLowerCase());
     const jobsLength = uniqJobs?.length;
     let jobsSavedCount = 0;
