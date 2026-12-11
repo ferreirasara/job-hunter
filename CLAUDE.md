@@ -30,7 +30,7 @@ npm run build    # tsc && vite build
 
 The app has no test script, and Vitest is not installed despite the `test` block in `vite.config.ts`.
 
-CI (`.github/workflows/main.yml`) only runs `npm install && npm test` for the API, on Node 20.
+CI (`.github/workflows/main.yml`) runs `npm install`, `npm run build` and `npm test` for the API, on Node 24. The API needs Node 22.12 or newer, since `puppeteer` is ESM-only.
 
 ### Lint is currently broken
 

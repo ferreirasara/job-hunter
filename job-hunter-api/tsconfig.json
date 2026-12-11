@@ -7,8 +7,8 @@
     "types": [
       "node"
     ],
-    "module": "node16", // Ou "CommonJS" se seu package.json não usa "type": "module"
-    "moduleResolution": "node16",
+    "module": "nodenext", // permite require() de pacotes ESM, como o puppeteer
+    "moduleResolution": "nodenext",
     "rootDir": "./src",
     "outDir": "./build",
     "esModuleInterop": true,
