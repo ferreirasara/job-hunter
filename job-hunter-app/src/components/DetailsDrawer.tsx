@@ -125,7 +125,7 @@ const DetailsDrawer = ({
             </ListItemInner>
           </List.Item>
         ) : null}
-        {selectedJob?.unwantedReason ? (
+        {selectedJob?.unwanted && selectedJob?.unwantedReason ? (
           <List.Item key="unwantedReason">
             <ListItemInner title="Indesejada por">
               {selectedJob?.unwantedReason}

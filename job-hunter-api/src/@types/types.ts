@@ -328,6 +328,7 @@ export enum UnwantedReason {
   UNWANTED_COMPANY_KEYWORD = 'Unwanted company keyword',
   UNWANTED_DESCRIPTION_KEYWORD = 'Unwanted description keyword',
   MISSING_REACT_SKILL = 'Missing React skill',
+  MANUAL = 'Set manually',
 }
 export interface UnwantedJobResponse {
   unwanted: boolean;
