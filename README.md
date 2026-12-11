@@ -46,7 +46,7 @@ The repository is split into two TypeScript projects:
 
 ## Prerequisites
 
-- Node.js and npm
+- Node.js 22.12 or newer and npm
 - PostgreSQL
 - A PostgreSQL database created for the app
 
