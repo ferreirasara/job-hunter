@@ -1,12 +1,4 @@
-import {
-  Alert,
-  Button,
-  Card,
-  Empty,
-  Spin,
-  Statistic,
-  Typography,
-} from 'antd';
+import { Alert, Button, Card, Empty, Spin, Statistic, Typography } from 'antd';
 import {
   ArrowLeftOutlined,
   CheckCircleOutlined,
@@ -105,11 +97,18 @@ function HorizontalBarChart({
   total?: number;
   color?: string;
 }) {
-  if (!data.length) return <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Sem dados" />;
+  if (!data.length)
+    return (
+      <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Sem dados" />
+    );
 
   return (
     <ResponsiveContainer width="100%" height={Math.max(260, data.length * 36)}>
-      <BarChart data={data} layout="vertical" margin={{ top: 4, right: 24, bottom: 4, left: 18 }}>
+      <BarChart
+        data={data}
+        layout="vertical"
+        margin={{ top: 4, right: 24, bottom: 4, left: 18 }}
+      >
         <CartesianGrid stroke="#f0f0f0" horizontal={false} />
         <XAxis type="number" allowDecimals={false} />
         <YAxis
@@ -120,7 +119,10 @@ function HorizontalBarChart({
           tickLine={false}
           axisLine={false}
         />
-        <Tooltip content={<DashboardTooltip total={total} />} cursor={{ fill: '#f5f8ff' }} />
+        <Tooltip
+          content={<DashboardTooltip total={total} />}
+          cursor={{ fill: '#f5f8ff' }}
+        />
         <Bar dataKey="count" fill={color} radius={[0, 6, 6, 0]} />
       </BarChart>
     </ResponsiveContainer>
@@ -136,8 +138,16 @@ export default function Stats() {
   const applicationPipeline = useMemo(
     () => [
       { name: 'Total de vagas', count: totalOfJobs, color: '#1677ff' },
-      { name: 'Vagas aplicadas', count: data?.totalOfAppliedJobs || 0, color: '#36cfc9' },
-      { name: 'Vagas recusadas', count: data?.totalOfRecusedJobs || 0, color: '#ff7875' },
+      {
+        name: 'Vagas aplicadas',
+        count: data?.totalOfAppliedJobs || 0,
+        color: '#36cfc9',
+      },
+      {
+        name: 'Vagas recusadas',
+        count: data?.totalOfRecusedJobs || 0,
+        color: '#ff7875',
+      },
       {
         name: 'Recusadas sem entrevista',
         count: data?.totalOfRecusedJobsWithoutEnterview || 0,
@@ -148,21 +158,34 @@ export default function Stats() {
   );
 
   const typeData = useMemo(
-    () => data?.jobsPerType?.map((item) => ({ name: item.type, count: item.count })) || [],
+    () =>
+      data?.jobsPerType?.map((item) => ({
+        name: item.type,
+        count: item.count,
+      })) || [],
     [data?.jobsPerType],
   );
   const hiringRegimeData = useMemo(
-    () => data?.jobsPerHiringRegime?.map((item) => ({ name: item.hiringRegime, count: item.count })) || [],
+    () =>
+      data?.jobsPerHiringRegime?.map((item) => ({
+        name: item.hiringRegime,
+        count: item.count,
+      })) || [],
     [data?.jobsPerHiringRegime],
   );
   const platformData = useMemo(
-    () => (data?.jobsPerPlatform?.map((item) => ({ name: item.platform, count: item.count }))) || [],
+    () =>
+      data?.jobsPerPlatform?.map((item) => ({
+        name: item.platform,
+        count: item.count,
+      })) || [],
     [data?.jobsPerPlatform],
   );
   const ratingData = useMemo(
-    () => [...(data?.jobsPerRating || [])]
-      .sort((a, b) => Number(a.totalRating) - Number(b.totalRating))
-      .map((item) => ({ name: item.totalRating, count: item.count })),
+    () =>
+      [...(data?.jobsPerRating || [])]
+        .sort((a, b) => Number(a.totalRating) - Number(b.totalRating))
+        .map((item) => ({ name: item.totalRating, count: item.count })),
     [data?.jobsPerRating],
   );
 
@@ -196,65 +219,176 @@ export default function Stats() {
         </Button>
       </div>
 
-      {error ? <Alert type="error" showIcon message={error.message} style={{ marginBottom: 20 }} /> : null}
+      {error ? (
+        <Alert
+          type="error"
+          showIcon
+          message={error.message}
+          style={{ marginBottom: 20 }}
+        />
+      ) : null}
 
       {isLoading ? (
         <div style={{ display: 'grid', minHeight: 360, placeItems: 'center' }}>
           <Spin size="large" />
         </div>
       ) : (
-          <>
-            <section
-              style={{
-                display: 'grid',
-                gap: 16,
-                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-                marginBottom: 24,
-              }}
-            >
-              <Card style={{ borderRadius: 12 }}><Statistic title="Total de vagas" value={totalOfJobs} prefix={<FileSearchOutlined />} /></Card>
-              <Card style={{ borderRadius: 12 }}><Statistic title="Média de rating" value={data?.medianOfRatings || 0} precision={2} prefix={<StarOutlined />} /></Card>
-              <Card style={{ borderRadius: 12 }}><Statistic title="Média de entrevistas" value={data?.medianOfInterviews || 0} precision={2} prefix={<CheckCircleOutlined />} /></Card>
-              <Card style={{ borderRadius: 12 }}><Statistic title="Média de testes" value={data?.medianOfTests || 0} precision={2} /></Card>
-              <Card style={{ borderRadius: 12 }}><Statistic title="Vagas descartadas" value={data?.totalOfDiscardedJobs || 0} prefix={<CloseCircleOutlined />} valueStyle={{ color: '#cf1322' }} /></Card>
-              <Card style={{ borderRadius: 12 }}><Statistic title="Vagas indesejadas" value={data?.totalOfUnwantedJobs || 0} prefix={<CloseCircleOutlined />} valueStyle={{ color: '#cf1322' }} /></Card>
-            </section>
+        <>
+          <section
+            style={{
+              display: 'grid',
+              gap: 16,
+              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+              marginBottom: 24,
+            }}
+          >
+            <Card style={{ borderRadius: 12 }}>
+              <Statistic
+                title="Total de vagas"
+                value={totalOfJobs}
+                prefix={<FileSearchOutlined />}
+              />
+            </Card>
+            <Card style={{ borderRadius: 12 }}>
+              <Statistic
+                title="Média de rating"
+                value={data?.medianOfRatings || 0}
+                precision={2}
+                prefix={<StarOutlined />}
+              />
+            </Card>
+            <Card style={{ borderRadius: 12 }}>
+              <Statistic
+                title="Média de entrevistas"
+                value={data?.medianOfInterviews || 0}
+                precision={2}
+                prefix={<CheckCircleOutlined />}
+              />
+            </Card>
+            <Card style={{ borderRadius: 12 }}>
+              <Statistic
+                title="Média de testes"
+                value={data?.medianOfTests || 0}
+                precision={2}
+              />
+            </Card>
+            <Card style={{ borderRadius: 12 }}>
+              <Statistic
+                title="Vagas descartadas"
+                value={data?.totalOfDiscardedJobs || 0}
+                prefix={<CloseCircleOutlined />}
+                valueStyle={{ color: '#cf1322' }}
+              />
+            </Card>
+            <Card style={{ borderRadius: 12 }}>
+              <Statistic
+                title="Vagas indesejadas"
+                value={data?.totalOfUnwantedJobs || 0}
+                prefix={<CloseCircleOutlined />}
+                valueStyle={{ color: '#cf1322' }}
+              />
+            </Card>
+          </section>
 
-            <section style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', marginBottom: 16 }}>
-              <ChartCard title="Funil de candidatura">
+          <section
+            style={{
+              display: 'grid',
+              gap: 16,
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              marginBottom: 16,
+            }}
+          >
+            <ChartCard title="Funil de candidatura">
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart
+                  data={applicationPipeline}
+                  margin={{ top: 12, right: 20, bottom: 4, left: 0 }}
+                >
+                  <CartesianGrid stroke="#f0f0f0" vertical={false} />
+                  <XAxis dataKey="name" tick={{ fontSize: 12 }} interval={0} />
+                  <YAxis allowDecimals={false} />
+                  <Tooltip
+                    content={<DashboardTooltip total={totalOfJobs} />}
+                    cursor={{ fill: '#f5f8ff' }}
+                  />
+                  <Bar dataKey="count" radius={[6, 6, 0, 0]}>
+                    {applicationPipeline.map((item) => (
+                      <Cell key={item.name} fill={item.color} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </ChartCard>
+            <ChartCard title="Distribuição de ratings">
+              {ratingData.length ? (
                 <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={applicationPipeline} margin={{ top: 12, right: 20, bottom: 4, left: 0 }}>
-                    <CartesianGrid stroke="#f0f0f0" vertical={false} />
-                    <XAxis dataKey="name" tick={{ fontSize: 12 }} interval={0} />
+                  <LineChart
+                    data={ratingData}
+                    margin={{ top: 16, right: 20, bottom: 4, left: 0 }}
+                  >
+                    <CartesianGrid stroke="#f0f0f0" />
+                    <XAxis dataKey="name" tickLine={false} />
                     <YAxis allowDecimals={false} />
-                    <Tooltip content={<DashboardTooltip total={totalOfJobs} />} cursor={{ fill: '#f5f8ff' }} />
-                    <Bar dataKey="count" radius={[6, 6, 0, 0]}>
-                      {applicationPipeline.map((item) => <Cell key={item.name} fill={item.color} />)}
-                    </Bar>
-                  </BarChart>
+                    <Tooltip
+                      content={<DashboardTooltip total={totalOfJobs} />}
+                    />
+                    <Line
+                      type="monotone"
+                      dataKey="count"
+                      stroke="#722ed1"
+                      strokeWidth={3}
+                      dot={{ r: 3 }}
+                      activeDot={{ r: 5 }}
+                    />
+                  </LineChart>
                 </ResponsiveContainer>
-              </ChartCard>
-              <ChartCard title="Distribuição de ratings">
-                {ratingData.length ? (
-                  <ResponsiveContainer width="100%" height={300}>
-                    <LineChart data={ratingData} margin={{ top: 16, right: 20, bottom: 4, left: 0 }}>
-                      <CartesianGrid stroke="#f0f0f0" />
-                      <XAxis dataKey="name" tickLine={false} />
-                      <YAxis allowDecimals={false} />
-                      <Tooltip content={<DashboardTooltip total={totalOfJobs} />} />
-                      <Line type="monotone" dataKey="count" stroke="#722ed1" strokeWidth={3} dot={{ r: 3 }} activeDot={{ r: 5 }} />
-                    </LineChart>
-                  </ResponsiveContainer>
-              ) : <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="Sem dados" />}
+              ) : (
+                <Empty
+                  image={Empty.PRESENTED_IMAGE_SIMPLE}
+                  description="Sem dados"
+                />
+              )}
             </ChartCard>
           </section>
 
-          <section style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', marginBottom: 16 }}>
-            <ChartCard title="Vagas por modalidade"><HorizontalBarChart data={typeData} total={totalOfJobs} color="#36cfc9" /></ChartCard>
-            <ChartCard title="Vagas por regime de contratação"><HorizontalBarChart data={hiringRegimeData} total={totalOfJobs} color="#52c41a" /></ChartCard>
+          <section
+            style={{
+              display: 'grid',
+              gap: 16,
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              marginBottom: 16,
+            }}
+          >
+            <ChartCard title="Vagas por modalidade">
+              <HorizontalBarChart
+                data={typeData}
+                total={totalOfJobs}
+                color="#36cfc9"
+              />
+            </ChartCard>
+            <ChartCard title="Vagas por regime de contratação">
+              <HorizontalBarChart
+                data={hiringRegimeData}
+                total={totalOfJobs}
+                color="#52c41a"
+              />
+            </ChartCard>
           </section>
-          <section style={{ display: 'grid', gap: 16, gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', marginBottom: 16 }}>
-            <ChartCard title="Vagas por plataforma"><HorizontalBarChart data={platformData} total={totalOfJobs} color="#1677ff" /></ChartCard>
+          <section
+            style={{
+              display: 'grid',
+              gap: 16,
+              gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+              marginBottom: 16,
+            }}
+          >
+            <ChartCard title="Vagas por plataforma">
+              <HorizontalBarChart
+                data={platformData}
+                total={totalOfJobs}
+                color="#1677ff"
+              />
+            </ChartCard>
           </section>
         </>
       )}

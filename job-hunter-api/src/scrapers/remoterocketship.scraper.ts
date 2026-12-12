@@ -28,7 +28,7 @@ export default class RemoteRocketshipScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -40,7 +40,9 @@ export default class RemoteRocketshipScraper extends ScraperInterface {
         const urls: string[] = await page?.$$eval('h3 > a', (el) =>
           el?.map((cur) => cur?.href),
         );
-        result?.push(...urls?.map((url) => this.convertUrlToJobInitialData(url)));
+        result?.push(
+          ...urls.map((url) => this.convertUrlToJobInitialData(url)),
+        );
       } catch (e) {
         this.log(e, { error: true });
         continue;
@@ -60,10 +62,7 @@ export default class RemoteRocketshipScraper extends ScraperInterface {
         const obj = urls[i];
         await page.goto(obj?.url);
 
-        const title = await page?.$eval(
-          'h1',
-          (el) => el?.innerText,
-        );
+        const title = await page?.$eval('h1', (el) => el?.innerText);
         const company = await page.$eval(
           'h2.text-lg.font-semibold.text-center.text-primary.mb-1.mt-2',
           (el) => el?.innerText,

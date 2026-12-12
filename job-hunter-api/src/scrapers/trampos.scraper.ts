@@ -27,7 +27,7 @@ export default class TramposScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -50,7 +50,9 @@ export default class TramposScraper extends ScraperInterface {
       const urls: string[] = await page?.$$eval('a.ember-view', (el) =>
         el?.map((cur) => cur?.href),
       );
-      const result: JobInitialData[] = urls?.map((url) => this.convertUrlToJobInitialData(url));
+      const result: JobInitialData[] = urls?.map((url) =>
+        this.convertUrlToJobInitialData(url),
+      );
 
       return result;
     } catch (e) {

@@ -6,7 +6,13 @@ export const useUpdateDiscarded = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ uuid, discarded }: { uuid: string, discarded: boolean }) => {
+    mutationFn: async ({
+      uuid,
+      discarded,
+    }: {
+      uuid: string;
+      discarded: boolean;
+    }) => {
       const secretToken = localStorage?.getItem(LOCAL_STORAGE_SECRET_TOKEN_KEY);
 
       const response = await fetch(`${API_URL}/job/` + uuid + '/discarded', {
@@ -30,7 +36,9 @@ export const useUpdateDiscarded = () => {
       queryClient.invalidateQueries({ queryKey: ['jobs'] });
     },
     onError: (error) => {
-      message.error(`Erro ao atualizar o status de descartado: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      message.error(
+        `Erro ao atualizar o status de descartado: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      );
     },
-  })
+  });
 };

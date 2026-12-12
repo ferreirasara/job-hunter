@@ -9,17 +9,13 @@ interface AppliedButtonProps {
   job?: JobsTableData;
   onFinish: () => void;
 }
-const AppliedButton = ({
-  uuid,
-  job,
-  onFinish,
-}: AppliedButtonProps) => {
+const AppliedButton = ({ uuid, job, onFinish }: AppliedButtonProps) => {
   const { mutateAsync, isPending } = useUpdateApplied();
   const handleSetAsApplied = useCallback(async () => {
     if (!uuid) return;
     await mutateAsync({ uuid, applied: !job?.applied });
     onFinish?.();
-  }, [onFinish, uuid]);
+  }, [job?.applied, mutateAsync, onFinish, uuid]);
 
   return (
     <Button

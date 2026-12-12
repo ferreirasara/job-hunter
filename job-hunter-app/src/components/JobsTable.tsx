@@ -15,12 +15,12 @@ interface JobsTableProps {
   handleSelectJob: (uuid: string) => void;
 }
 
-const JobsTable = ({
-  handleSelectJob,
-}: JobsTableProps) => {
+const JobsTable = ({ handleSelectJob }: JobsTableProps) => {
   const { useBreakpoint } = Grid;
   const screens = useBreakpoint();
-  const { limit, page, setLimit, setPage, showOnlyApplied } = useFilters((state) => state);
+  const { limit, page, setLimit, setPage, showOnlyApplied } = useFilters(
+    (state) => state,
+  );
   const { data, isLoading, isFetching } = useGetJobs();
 
   const columns: ColumnsType<JobsTableData> = useMemo(
@@ -157,15 +157,19 @@ const JobsTable = ({
               icon={<ZoomInOutlined />}
               type="text"
             />
-            <DiscardedButton
-              uuid={uuid}
-              onlyIcon
-            />
+            <DiscardedButton uuid={uuid} onlyIcon />
           </div>
         ),
       },
     ],
-    [data?.minRating, data?.maxRating, handleSelectJob, screens?.xl, screens?.xxl],
+    [
+      data?.minRating,
+      data?.maxRating,
+      handleSelectJob,
+      screens?.xl,
+      screens?.xxl,
+      showOnlyApplied,
+    ],
   );
 
   return (
@@ -191,7 +195,9 @@ const JobsTable = ({
         current: page + 1,
         pageSize: limit,
       }}
-      footer={() => `Total de vagas com os filtros atuais: ${data?.totalOfJobs || 0} | Vagas nessa página: ${data?.data?.length || 0}`}
+      footer={() =>
+        `Total de vagas com os filtros atuais: ${data?.totalOfJobs || 0} | Vagas nessa página: ${data?.data?.length || 0}`
+      }
     />
   );
 };

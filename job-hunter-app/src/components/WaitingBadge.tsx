@@ -2,7 +2,11 @@ import { yellow, orange, red } from '@ant-design/colors';
 import { ExclamationCircleOutlined } from '@ant-design/icons';
 import { Tooltip } from 'antd';
 import { memo } from 'react';
-import { formatDateHour, calcDaysSince, getWaitingAlertType } from '../utils/utils';
+import {
+  formatDateHour,
+  calcDaysSince,
+  getWaitingAlertType,
+} from '../utils/utils';
 
 interface WaitingBadgeProps {
   createdAt: string | Date;

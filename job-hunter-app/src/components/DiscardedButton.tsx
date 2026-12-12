@@ -16,13 +16,12 @@ const DiscardedButton = ({
   onFinish,
   onlyIcon,
 }: DiscardedButtonProps) => {
-
   const { mutateAsync, isPending } = useUpdateDiscarded();
   const handleSetAsDiscarded = useCallback(async () => {
     if (!uuid) return;
     await mutateAsync({ uuid, discarded: !job?.discarded });
     onFinish?.();
-  }, [onFinish, uuid]);
+  }, [job?.discarded, mutateAsync, onFinish, uuid]);
 
   return (
     <Button

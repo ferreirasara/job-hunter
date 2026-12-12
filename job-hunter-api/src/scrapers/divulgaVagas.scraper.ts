@@ -30,7 +30,7 @@ export default class DivulgaVagasScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page) {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -39,8 +39,9 @@ export default class DivulgaVagasScraper extends ScraperInterface {
       try {
         await page.goto(url);
         await page.waitForSelector('a.dv-vaga__link');
-        const localUrls: string[] = await page?.$$eval('a.dv-vaga__link', (el) =>
-          el?.map((cur) => cur?.href),
+        const localUrls: string[] = await page?.$$eval(
+          'a.dv-vaga__link',
+          (el) => el?.map((cur) => cur?.href),
         );
         allUrls.push(...localUrls);
       } catch (e) {
@@ -49,7 +50,9 @@ export default class DivulgaVagasScraper extends ScraperInterface {
     }
 
     const urls = allUrls;
-    const result: JobInitialData[] = urls?.map((url) => this.convertUrlToJobInitialData(url));
+    const result: JobInitialData[] = urls?.map((url) =>
+      this.convertUrlToJobInitialData(url),
+    );
 
     return result;
   }

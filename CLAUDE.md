@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Job Hunter is a personal job-search dashboard: scrapers collect listings from many job boards, a regex analyzer tags and scores them, they are stored in PostgreSQL, and a React UI is used to review and track them. There are two independent npm projects (no root `package.json`): `job-hunter-api` and `job-hunter-app`. Run commands from inside the corresponding folder; the API loads `.env` from its working directory.
+Job Hunter is a personal job-search dashboard: scrapers collect listings from many job boards, a regex analyzer tags and scores them, they are stored in PostgreSQL, and a React UI is used to review and track them. There are two independent npm projects, `job-hunter-api` and `job-hunter-app`; the root `package.json` only holds Prettier and the pre-commit hook, and is not a workspace. Run commands from inside the corresponding folder; the API loads `.env` from its working directory.
 
 ## Commands
 
@@ -30,11 +30,16 @@ npm run build    # tsc && vite build
 
 The app has no test script, and Vitest is not installed despite the `test` block in `vite.config.ts`.
 
-CI (`.github/workflows/main.yml`) runs `npm install`, `npm run build` and `npm test` for the API, on Node 24. The API needs Node 22.12 or newer, since `puppeteer` is ESM-only.
+CI (`.github/workflows/main.yml`) runs the format check, lint for both projects, and `npm run build` and `npm test` for the API, on Node 24. The API needs Node 22.12 or newer, since `puppeteer` is ESM-only.
 
-### Lint is currently broken
+### Lint and formatting
 
-`npm run eslint:check` in the API fails with parsing errors (`.eslintrc.json` has no TypeScript parser), and ESLint in the app crashes while loading its config (`plugin:vitest/recommended`). Use `npm run build` to validate changes.
+```bash
+npm run format    # from the root: Prettier on the whole repository (format:check only verifies)
+npm run lint      # from the API or the app: ESLint, where warnings also fail (lint:fix to fix)
+```
+
+Prettier has a single version and config (`.prettierrc.json`), both in the root. ESLint has one flat config per project. `--fix` (and so the hook) removes unused imports; other unused code only fails the lint. The Husky pre-commit hook runs lint-staged, which uses the `.lintstagedrc.json` closest to each staged file.
 
 ## Environment
 

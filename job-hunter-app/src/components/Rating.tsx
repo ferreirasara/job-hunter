@@ -14,12 +14,18 @@ interface RatingProps {
 const Rating = ({ minRating, maxRating, rating }: RatingProps) => {
   const classifyRating = useCallback(
     (minRating?: number, maxRating?: number): 'low' | 'median' | 'high' => {
-      if (rating === undefined || minRating === undefined || maxRating === undefined) return 'low';
-      if (rating < (minRating + (maxRating - minRating) / 3)) return 'low';
-      if (rating < (minRating + (2 * (maxRating - minRating)) / 3)) return 'median';
+      if (
+        rating === undefined ||
+        minRating === undefined ||
+        maxRating === undefined
+      )
+        return 'low';
+      if (rating < minRating + (maxRating - minRating) / 3) return 'low';
+      if (rating < minRating + (2 * (maxRating - minRating)) / 3)
+        return 'median';
       return 'high';
     },
-    [],
+    [rating],
   );
 
   const classification = classifyRating(minRating, maxRating);

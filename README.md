@@ -40,6 +40,7 @@ The repository is split into two TypeScript projects:
 .
 |-- job-hunter-api/     # Backend API, scrapers, analyzer, database entities
 |-- job-hunter-app/     # Frontend React application
+|-- package.json       # Prettier and the pre-commit hook
 |-- LICENSE
 `-- README.md
 ```
@@ -49,6 +50,16 @@ The repository is split into two TypeScript projects:
 - Node.js 22.12 or newer and npm
 - PostgreSQL
 - A PostgreSQL database created for the app
+
+## Commit Hook Setup
+
+From the repository root, once per clone:
+
+```bash
+npm install
+```
+
+This installs Prettier and a pre-commit hook that runs ESLint (with `--fix`) and Prettier on the staged files. The commit is blocked if a lint error remains. The hook uses each project's own ESLint, so install the dependencies of both projects too.
 
 ## Backend Setup
 
@@ -133,7 +144,7 @@ npm run start:scrapers -- GREENHOUSE   # Run a single platform
 npm run start:analyzer -- update-jobs  # Re-run job analysis on stored jobs
 npm run build            # Compile TypeScript
 npm test                 # Run Jest tests
-npm run eslint:check     # Check linting
+npm run lint             # Check linting
 npm run lint:fix         # Fix linting issues
 ```
 
@@ -145,6 +156,15 @@ cd job-hunter-app
 npm start        # Start Vite dev server
 npm run build    # Type-check and build for production
 npm run preview  # Preview the production build locally
+npm run lint     # Check linting
+npm run lint:fix # Fix linting issues
+```
+
+### Formatting (repository root)
+
+```bash
+npm run format        # Format the whole repository with Prettier
+npm run format:check  # Check formatting without changing files
 ```
 
 ## API Routes

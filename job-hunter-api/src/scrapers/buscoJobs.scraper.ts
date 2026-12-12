@@ -12,7 +12,10 @@ export default class BuscoJobsScraper extends ScraperInterface {
   }
 
   public async getJobs(): Promise<JobInput[]> {
-    const { browser, page } = await this.getBrowser({ abortScript: false, abortStyle: true });
+    const { browser, page } = await this.getBrowser({
+      abortScript: false,
+      abortStyle: true,
+    });
     this.log('Start');
 
     const urls = await this.getUrls(page);
@@ -29,18 +32,23 @@ export default class BuscoJobsScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
     const result: JobInitialData[] = [];
     for (const url of BUSCO_JOBS_URLS) {
-      for (let pageNumber = 1; pageNumber <= 5; pageNumber++) { // Assuming you want to scrape the first 5 pages
+      for (let pageNumber = 1; pageNumber <= 5; pageNumber++) {
+        // Assuming you want to scrape the first 5 pages
         try {
           await page.goto(url + pageNumber);
           await sleep(100);
-          const urls: string[] = await page?.$$eval('h3 > a', (el) => el?.map((cur) => cur?.href));
-          result?.push(...urls?.map((url) => this.convertUrlToJobInitialData(url)));
+          const urls: string[] = await page?.$$eval('h3 > a', (el) =>
+            el?.map((cur) => cur?.href),
+          );
+          result?.push(
+            ...urls.map((url) => this.convertUrlToJobInitialData(url)),
+          );
         } catch (e) {
           this.log(e, { error: true, url });
           continue;
@@ -63,12 +71,21 @@ export default class BuscoJobsScraper extends ScraperInterface {
         await sleep(100);
 
         const title = await page?.$eval('h1', (el) => el?.innerText);
-        const company = await page?.$eval('div.OfertaDetalle_jobItem__zVLsZ', (el) => el?.innerText);
-        const location = await page?.$eval('div.OfertaDetalle_jobItem__zVLsZ > a', (el) => el?.innerText);
+        const company = await page?.$eval(
+          'div.OfertaDetalle_jobItem__zVLsZ',
+          (el) => el?.innerText,
+        );
+        const location = await page?.$eval(
+          'div.OfertaDetalle_jobItem__zVLsZ > a',
+          (el) => el?.innerText,
+        );
         const city = location?.split(',')?.[0];
         const state = location?.split(',')?.[1]?.trim();
 
-        const description = await page?.$eval('div.OfertaDetalle_descripcion_texto__F8kjv', (el) => el?.innerText);
+        const description = await page?.$eval(
+          'div.OfertaDetalle_descripcion_texto__F8kjv',
+          (el) => el?.innerText,
+        );
         const analyzerResponse = analyzeDescription({
           title,
           description,
@@ -91,7 +108,6 @@ export default class BuscoJobsScraper extends ScraperInterface {
           yearsOfExperience: analyzerResponse?.yearsOfExperience,
           city,
           state,
-
         });
       } catch (e) {
         this.log(e, { error: true, url: urls?.[i]?.url });

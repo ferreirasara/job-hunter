@@ -6,7 +6,13 @@ export const useUpdateUnwanted = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ uuid, unwanted }: { uuid: string, unwanted: boolean }) => {
+    mutationFn: async ({
+      uuid,
+      unwanted,
+    }: {
+      uuid: string;
+      unwanted: boolean;
+    }) => {
       const secretToken = localStorage?.getItem(LOCAL_STORAGE_SECRET_TOKEN_KEY);
 
       const response = await fetch(`${API_URL}/job/` + uuid + '/unwanted', {
@@ -30,7 +36,9 @@ export const useUpdateUnwanted = () => {
       queryClient.invalidateQueries({ queryKey: ['jobs'] });
     },
     onError: (error) => {
-      message.error(`Erro ao atualizar o status de indesejado: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      message.error(
+        `Erro ao atualizar o status de indesejado: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      );
     },
-  })
+  });
 };

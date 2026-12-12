@@ -28,7 +28,7 @@ export default class LinkedinScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -41,7 +41,9 @@ export default class LinkedinScraper extends ScraperInterface {
           'a.base-card__full-link',
           (el) => el?.map((cur) => cur?.href),
         );
-        result?.push(...urls?.map((url) => this.convertUrlToJobInitialData(url)));
+        result?.push(
+          ...urls.map((url) => this.convertUrlToJobInitialData(url)),
+        );
       } catch (e) {
         this.log(e, { error: true });
         continue;
@@ -81,8 +83,11 @@ export default class LinkedinScraper extends ScraperInterface {
 
         let jobCriteria: string;
         try {
-          jobCriteria = await page?.$eval('div.description__job-criteria-list', (el) => el?.innerText);
-        } catch (e) {
+          jobCriteria = await page?.$eval(
+            'div.description__job-criteria-list',
+            (el) => el?.innerText,
+          );
+        } catch {
           jobCriteria = '';
         }
 

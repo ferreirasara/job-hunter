@@ -27,17 +27,20 @@ export default class FrontendBrScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page) {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
     try {
       await page.goto('https://frontendbr.com/');
-      const urls: string[] = await page?.$$eval('a.text-sm.font-medium.text-primary.underline-offset-4', (el) =>
-        el?.map((cur) => cur?.href),
+      const urls: string[] = await page?.$$eval(
+        'a.text-sm.font-medium.text-primary.underline-offset-4',
+        (el) => el?.map((cur) => cur?.href),
       );
 
-      const result: JobInitialData[] = urls?.map((url) => this.convertUrlToJobInitialData(url));
+      const result: JobInitialData[] = urls?.map((url) =>
+        this.convertUrlToJobInitialData(url),
+      );
 
       return result;
     } catch (e) {
@@ -61,14 +64,17 @@ export default class FrontendBrScraper extends ScraperInterface {
         let company = '';
         try {
           // the last node is the name, the one before it is an avatar with its initial
-          company = await page.$eval('span.font-medium.flex.gap-2.items-center', (el) => el.lastChild?.textContent?.trim() || 'Empresa não informada');
-        } catch (e) {
+          company = await page.$eval(
+            'span.font-medium.flex.gap-2.items-center',
+            (el) =>
+              el.lastChild?.textContent?.trim() || 'Empresa não informada',
+          );
+        } catch {
           company = 'Empresa não informada';
         }
 
-        const description = await page?.$$eval(
-          'div.markdown-body',
-          (el) => el?.map((cur) => cur?.innerText)?.join('\n\n'),
+        const description = await page?.$$eval('div.markdown-body', (el) =>
+          el?.map((cur) => cur?.innerText)?.join('\n\n'),
         );
         const analyzerResponse = analyzeDescription({
           title,

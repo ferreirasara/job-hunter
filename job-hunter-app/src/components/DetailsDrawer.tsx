@@ -21,7 +21,10 @@ interface ListItemInnerProps {
   children: React.ReactNode;
   title: string;
 }
-const ListItemInner = memo(({ children, title }: ListItemInnerProps) => {
+const ListItemInner = memo(function ListItemInner({
+  children,
+  title,
+}: ListItemInnerProps) {
   return (
     <div>
       <strong>{title}:</strong> {children}
@@ -183,14 +186,18 @@ const DetailsDrawer = ({
                 uuid={selectedJob?.uuid}
                 job={selectedJob}
               />
-              {selectedJob?.applied ? (<NumberOfInterviewsInput
-                numberOfInterviews={selectedJob?.numberOfInterviews}
-                uuid={selectedJob?.uuid}
-              />) : null}
-              {selectedJob?.applied ? (<NumberOfTestsInput
-                uuid={selectedJob?.uuid}
-                numberOfTests={selectedJob?.numberOfTests}
-              />) : null}
+              {selectedJob?.applied ? (
+                <NumberOfInterviewsInput
+                  numberOfInterviews={selectedJob?.numberOfInterviews}
+                  uuid={selectedJob?.uuid}
+                />
+              ) : null}
+              {selectedJob?.applied ? (
+                <NumberOfTestsInput
+                  uuid={selectedJob?.uuid}
+                  numberOfTests={selectedJob?.numberOfTests}
+                />
+              ) : null}
             </div>
           </ListItemInner>
         </List.Item>

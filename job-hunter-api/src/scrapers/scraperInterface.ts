@@ -1,8 +1,18 @@
 import puppeteer from 'puppeteer-extra';
 import type { Browser } from 'puppeteer';
-import { JobInitialData, JobInput, JobPlatform, SaveJobsResponse } from '../@types/types';
+import {
+  JobInitialData,
+  JobInput,
+  JobPlatform,
+  SaveJobsResponse,
+} from '../@types/types';
 import JobOpportunityController from '../controllers/JobOpportunity.controller';
-import { capitalize, formatDateHour, interceptRequest, isUnwantedJob } from '../utils/utils';
+import {
+  capitalize,
+  formatDateHour,
+  interceptRequest,
+  isUnwantedJob,
+} from '../utils/utils';
 import StealthPlugin from 'puppeteer-extra-plugin-stealth';
 import { uniqBy, uniqWith } from 'lodash';
 
@@ -41,7 +51,10 @@ export default abstract class ScraperInterface {
     abortStyle?: boolean;
     headless?: boolean;
   }) {
-    const browser = await puppeteer.launch({ headless, args: ['--no-sandbox'] });
+    const browser = await puppeteer.launch({
+      headless,
+      args: ['--no-sandbox'],
+    });
     this.browser = browser;
     const page = await browser.newPage();
     const ua =
@@ -76,7 +89,12 @@ export default abstract class ScraperInterface {
       // scrapers close their browser on success, this covers the ones that threw
       if (this.browser?.connected) await this.browser.close();
     }
-    const uniqJobs = uniqWith(allJobs, (a, b) => a.title.toLowerCase() === b.title.toLowerCase() && a.company.toLowerCase() === b.company.toLowerCase());
+    const uniqJobs = uniqWith(
+      allJobs,
+      (a, b) =>
+        a.title.toLowerCase() === b.title.toLowerCase() &&
+        a.company.toLowerCase() === b.company.toLowerCase(),
+    );
     const jobsLength = uniqJobs?.length;
     let jobsSavedCount = 0;
     let unwantedJobsCount = 0;
@@ -97,14 +115,20 @@ export default abstract class ScraperInterface {
       if (response?.success) {
         if (!unwanted) jobsSavedCount++;
       } else {
-        this.log(`Error while saving job: ${job.title} (${job.company}). ${response?.message || ''}`, { error: true });
+        this.log(
+          `Error while saving job: ${job.title} (${job.company}). ${response?.message || ''}`,
+          { error: true },
+        );
       }
 
       if (unwanted) {
         unwantedJobsCount++;
-        this.log(`Unwanted job: ${job.title} (${job.company}). Reason: ${unwantedResponse?.reason || 'N/A'}`, {
-          color: '\x1b[34m',
-        });
+        this.log(
+          `Unwanted job: ${job.title} (${job.company}). Reason: ${unwantedResponse?.reason || 'N/A'}`,
+          {
+            color: '\x1b[34m',
+          },
+        );
       }
     }
 
@@ -119,12 +143,16 @@ export default abstract class ScraperInterface {
 
   protected abstract convertUrlToJobInitialData(url: string): JobInitialData;
 
-  protected async filterJobs(jobs: JobInitialData[]): Promise<JobInitialData[]> {
+  protected async filterJobs(
+    jobs: JobInitialData[],
+  ): Promise<JobInitialData[]> {
     const existentJobs = await JobOpportunityController.getAllJobsFromPlatform(
       this.platform,
     );
     const existentJobsIds = existentJobs?.map((cur) => cur?.idInPlatform);
 
-    return uniqBy(jobs, 'idInPlatform')?.filter((cur) => !existentJobsIds?.includes(cur?.idInPlatform));
+    return uniqBy(jobs, 'idInPlatform')?.filter(
+      (cur) => !existentJobsIds?.includes(cur?.idInPlatform),
+    );
   }
 }

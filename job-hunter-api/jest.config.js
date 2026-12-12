@@ -6,7 +6,7 @@ export default defineConfig({
   preset: 'ts-jest',
   testEnvironment: 'node',
   moduleNameMapper: {
-    "^src/(.*)": "<rootDir>/src/$1",
+    '^src/(.*)': '<rootDir>/src/$1',
   },
-  testPathIgnorePatterns: ["/node_modules/", "/dist/", "/build/"],
+  testPathIgnorePatterns: ['/node_modules/', '/dist/', '/build/'],
 });

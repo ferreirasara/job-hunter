@@ -22,7 +22,7 @@ const Login = () => {
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : 'Unknown error');
     }
-  }, [token]);
+  }, [mutateAsync, token]);
 
   return loggedIn ? (
     <Navigate to="/" replace={true} />

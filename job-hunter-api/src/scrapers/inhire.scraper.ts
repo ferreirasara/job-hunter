@@ -12,7 +12,10 @@ export default class InhireScraper extends ScraperInterface {
   }
 
   public async getJobs(): Promise<JobInput[]> {
-    const { browser, page } = await this.getBrowser({ abortScript: false, abortStyle: true });
+    const { browser, page } = await this.getBrowser({
+      abortScript: false,
+      abortStyle: true,
+    });
     this.log('Start');
 
     const urls = await this.getUrls(page);
@@ -29,7 +32,7 @@ export default class InhireScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -37,12 +40,17 @@ export default class InhireScraper extends ScraperInterface {
     for (const url of INHIRE_URLS) {
       try {
         await page.goto(url);
-        await page.waitForSelector('a[data-component-name="job-position-link"]');
-        await sleep(100);
-        const urls: string[] = await page?.$$eval('a[data-component-name="job-position-link"]', (el) =>
-          el?.map((cur) => cur?.href),
+        await page.waitForSelector(
+          'a[data-component-name="job-position-link"]',
         );
-        result?.push(...urls?.map((url) => this.convertUrlToJobInitialData(url)));
+        await sleep(100);
+        const urls: string[] = await page?.$$eval(
+          'a[data-component-name="job-position-link"]',
+          (el) => el?.map((cur) => cur?.href),
+        );
+        result?.push(
+          ...urls.map((url) => this.convertUrlToJobInitialData(url)),
+        );
       } catch (e) {
         this.log(e, { error: true, url });
         continue;
@@ -64,10 +72,7 @@ export default class InhireScraper extends ScraperInterface {
         await page.waitForSelector('div[data-component-name="HtmlParser"]');
         await sleep(100);
 
-        const title = await page?.$eval(
-          'h1',
-          (el) => el?.innerText,
-        );
+        const title = await page?.$eval('h1', (el) => el?.innerText);
         const company = obj?.url?.split('https://')?.[1]?.split('.')?.[0];
         const description = await page?.$eval(
           'div[data-component-name="HtmlParser"]',

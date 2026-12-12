@@ -1,10 +1,26 @@
-import { INITIAL_FILTERS_STATE, PLATFORM_OPTIONS, TYPE_OPTIONS, HIRING_REGIME_OPTIONS, SENIORITY_OPTIONS } from '../utils/constants';
+import {
+  INITIAL_FILTERS_STATE,
+  PLATFORM_OPTIONS,
+  TYPE_OPTIONS,
+  HIRING_REGIME_OPTIONS,
+  SENIORITY_OPTIONS,
+} from '../utils/constants';
 import { memo } from 'react';
 import { GetJobsFromAPIArgs } from '../@types/types';
 import { useFilters } from '../store/filters.store';
 import { useGetJobs } from '../hooks/useGetJobs';
 import { ClearOutlined, FilterOutlined } from '@ant-design/icons';
-import { Grid, Form, Drawer, Select, Input, Switch, Radio, Space, Button } from 'antd';
+import {
+  Grid,
+  Form,
+  Drawer,
+  Select,
+  Input,
+  Switch,
+  Radio,
+  Space,
+  Button,
+} from 'antd';
 
 interface FiltersDrawerProps {
   open: boolean;
@@ -16,10 +32,7 @@ interface FiltersDrawerProps {
 
 const formItemStyle: React.CSSProperties = { marginBottom: 8 };
 
-const FiltersDrawer = ({
-  onClose,
-  open,
-}: FiltersDrawerProps) => {
+const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
   const { useBreakpoint } = Grid;
   const screens = useBreakpoint();
   const [form] = Form.useForm<GetJobsFromAPIArgs>();
@@ -55,18 +68,33 @@ const FiltersDrawer = ({
     form.setFields([
       { name: 'benefitFilter', value: INITIAL_FILTERS_STATE.benefitFilter },
       { name: 'companyFilter', value: INITIAL_FILTERS_STATE.companyFilter },
-      { name: 'hiringRegimeFilter', value: INITIAL_FILTERS_STATE.hiringRegimeFilter },
+      {
+        name: 'hiringRegimeFilter',
+        value: INITIAL_FILTERS_STATE.hiringRegimeFilter,
+      },
       { name: 'platformFilter', value: INITIAL_FILTERS_STATE.platformFilter },
       { name: 'skillFilter', value: INITIAL_FILTERS_STATE.skillFilter },
       { name: 'titleFilter', value: INITIAL_FILTERS_STATE.titleFilter },
       { name: 'typeFilter', value: INITIAL_FILTERS_STATE.typeFilter },
       { name: 'seniorityFilter', value: INITIAL_FILTERS_STATE.seniorityFilter },
-      { name: 'minYearsOfExperienceFilter', value: INITIAL_FILTERS_STATE.minYearsOfExperienceFilter },
-      { name: 'maxYearsOfExperienceFilter', value: INITIAL_FILTERS_STATE.maxYearsOfExperienceFilter },
+      {
+        name: 'minYearsOfExperienceFilter',
+        value: INITIAL_FILTERS_STATE.minYearsOfExperienceFilter,
+      },
+      {
+        name: 'maxYearsOfExperienceFilter',
+        value: INITIAL_FILTERS_STATE.maxYearsOfExperienceFilter,
+      },
       { name: 'showOnlyApplied', value: INITIAL_FILTERS_STATE.showOnlyApplied },
-      { name: 'showOnlyDiscarded', value: INITIAL_FILTERS_STATE.showOnlyDiscarded },
+      {
+        name: 'showOnlyDiscarded',
+        value: INITIAL_FILTERS_STATE.showOnlyDiscarded,
+      },
       { name: 'showOnlyRecused', value: INITIAL_FILTERS_STATE.showOnlyRecused },
-      { name: 'showOnlyUnwanted', value: INITIAL_FILTERS_STATE.showOnlyUnwanted },
+      {
+        name: 'showOnlyUnwanted',
+        value: INITIAL_FILTERS_STATE.showOnlyUnwanted,
+      },
       { name: 'orderByOrder', value: INITIAL_FILTERS_STATE.orderByOrder },
       { name: 'orderByField', value: INITIAL_FILTERS_STATE.orderByField },
       { name: 'showAllJobs', value: INITIAL_FILTERS_STATE.showAllJobs },
@@ -81,8 +109,10 @@ const FiltersDrawer = ({
       titleFilter: INITIAL_FILTERS_STATE.titleFilter,
       typeFilter: INITIAL_FILTERS_STATE.typeFilter,
       seniorityFilter: INITIAL_FILTERS_STATE.seniorityFilter,
-      minYearsOfExperienceFilter: INITIAL_FILTERS_STATE.minYearsOfExperienceFilter,
-      maxYearsOfExperienceFilter: INITIAL_FILTERS_STATE.maxYearsOfExperienceFilter,
+      minYearsOfExperienceFilter:
+        INITIAL_FILTERS_STATE.minYearsOfExperienceFilter,
+      maxYearsOfExperienceFilter:
+        INITIAL_FILTERS_STATE.maxYearsOfExperienceFilter,
       showOnlyApplied: INITIAL_FILTERS_STATE.showOnlyApplied,
       showOnlyDiscarded: INITIAL_FILTERS_STATE.showOnlyDiscarded,
       showOnlyRecused: INITIAL_FILTERS_STATE.showOnlyRecused,
@@ -164,27 +194,45 @@ const FiltersDrawer = ({
             }))}
           />
         </Form.Item>
-        <Form.Item label="Experiência mín. (anos)" name="minYearsOfExperienceFilter" style={formItemStyle}>
+        <Form.Item
+          label="Experiência mín. (anos)"
+          name="minYearsOfExperienceFilter"
+          style={formItemStyle}
+        >
           <Input type="number" min={0} allowClear />
         </Form.Item>
-        <Form.Item label="Experiência máx. (anos)" name="maxYearsOfExperienceFilter" style={formItemStyle}>
+        <Form.Item
+          label="Experiência máx. (anos)"
+          name="maxYearsOfExperienceFilter"
+          style={formItemStyle}
+        >
           <Input type="number" min={0} allowClear />
         </Form.Item>
         <Form.Item label="Skill" name="skillFilter" style={formItemStyle}>
           <Select
             allowClear
             showSearch
-            options={data?.allSkills?.map((cur) => ({ label: cur, value: cur }))}
+            options={data?.allSkills?.map((cur) => ({
+              label: cur,
+              value: cur,
+            }))}
           />
         </Form.Item>
         <Form.Item label="Benefício" name="benefitFilter" style={formItemStyle}>
           <Select
             allowClear
             showSearch
-            options={data?.allBenefits?.map((cur) => ({ label: cur, value: cur }))}
+            options={data?.allBenefits?.map((cur) => ({
+              label: cur,
+              value: cur,
+            }))}
           />
         </Form.Item>
-        <Form.Item name="lastDaysFilter" style={formItemStyle} label="Últimos dias">
+        <Form.Item
+          name="lastDaysFilter"
+          style={formItemStyle}
+          label="Últimos dias"
+        >
           <Input type="number" min={0} />
         </Form.Item>
         <Form.Item
@@ -204,7 +252,7 @@ const FiltersDrawer = ({
               { label: 'Contratação', value: 'hiringRegime' },
               { label: 'Senioridade', value: 'seniority' },
               { label: 'Experiência', value: 'yearsOfExperience' },
-              { label: 'Rating', value: 'totalRating' }
+              { label: 'Rating', value: 'totalRating' },
             ]}
           />
         </Form.Item>
@@ -223,19 +271,43 @@ const FiltersDrawer = ({
           />
         </Form.Item>
         <Form.Item name="showAllJobs" style={formItemStyle} label="Todas">
-          <Switch size='small' />
+          <Switch size="small" />
         </Form.Item>
         <Form.Item name="showOnlyApplied" style={formItemStyle}>
-          <Radio.Group options={[{ value: true, label: 'Aplicadas' }, { value: false, label: 'Não aplicadas' }]} disabled={showAllJobs} />
+          <Radio.Group
+            options={[
+              { value: true, label: 'Aplicadas' },
+              { value: false, label: 'Não aplicadas' },
+            ]}
+            disabled={showAllJobs}
+          />
         </Form.Item>
         <Form.Item name="showOnlyRecused" style={formItemStyle}>
-          <Radio.Group options={[{ value: true, label: 'Recusadas' }, { value: false, label: 'Não recusadas' }]} disabled={showAllJobs} />
+          <Radio.Group
+            options={[
+              { value: true, label: 'Recusadas' },
+              { value: false, label: 'Não recusadas' },
+            ]}
+            disabled={showAllJobs}
+          />
         </Form.Item>
         <Form.Item name="showOnlyDiscarded" style={formItemStyle}>
-          <Radio.Group options={[{ value: true, label: 'Descartadas' }, { value: false, label: 'Não descartadas' }]} disabled={showAllJobs} />
+          <Radio.Group
+            options={[
+              { value: true, label: 'Descartadas' },
+              { value: false, label: 'Não descartadas' },
+            ]}
+            disabled={showAllJobs}
+          />
         </Form.Item>
         <Form.Item name="showOnlyUnwanted" style={formItemStyle}>
-          <Radio.Group options={[{ value: true, label: 'Indesejadas' }, { value: false, label: 'Não indesejadas' }]} disabled={showAllJobs} />
+          <Radio.Group
+            options={[
+              { value: true, label: 'Indesejadas' },
+              { value: false, label: 'Não indesejadas' },
+            ]}
+            disabled={showAllJobs}
+          />
         </Form.Item>
         <Space>
           <Button

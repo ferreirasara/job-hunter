@@ -13,7 +13,10 @@ export default class RecruteiScraper extends ScraperInterface {
   }
 
   public async getJobs(): Promise<JobInput[]> {
-    const { browser, page } = await this.getBrowser({ abortScript: false, abortStyle: true });
+    const { browser, page } = await this.getBrowser({
+      abortScript: false,
+      abortStyle: true,
+    });
     this.log('Start');
 
     const urls = await this.getUrls(page);
@@ -30,7 +33,7 @@ export default class RecruteiScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -41,9 +44,14 @@ export default class RecruteiScraper extends ScraperInterface {
           await page.goto(url + keyword);
           await sleep(500);
 
-          const urls = await page?.$$eval('#vacancies > div > div > div > div > a', (el) => el?.map((cur) => cur?.href));
+          const urls = await page?.$$eval(
+            '#vacancies > div > div > div > div > a',
+            (el) => el?.map((cur) => cur?.href),
+          );
 
-          result?.push(...urls?.map((url) => this.convertUrlToJobInitialData(url)));
+          result?.push(
+            ...urls.map((url) => this.convertUrlToJobInitialData(url)),
+          );
         } catch (e) {
           this.log(e, { error: true, url });
           continue;
@@ -64,15 +72,23 @@ export default class RecruteiScraper extends ScraperInterface {
         const obj = urls[i];
         await page.goto(obj?.url);
 
-        const title = await page?.$eval(
-          'h2',
+        const title = await page?.$eval('h2', (el) => el?.innerText);
+        const company = obj?.url
+          ?.split('jobs.recrutei.com.br/')?.[1]
+          ?.split('/')?.[0];
+
+        const description1 = await page?.$eval(
+          'div.container-left',
           (el) => el?.innerText,
         );
-        const company = obj?.url?.split('jobs.recrutei.com.br/')?.[1]?.split('/')?.[0];
-
-        const description1 = await page?.$eval('div.container-left', (el) => el?.innerText);
-        const description2 = await page?.$eval('div.container-right', (el) => el?.innerText);
-        const analyzerResponse = analyzeDescription({ title, description: description1 + '\n' + description2 });
+        const description2 = await page?.$eval(
+          'div.container-right',
+          (el) => el?.innerText,
+        );
+        const analyzerResponse = analyzeDescription({
+          title,
+          description: description1 + '\n' + description2,
+        });
 
         jobs?.push({
           title,

@@ -14,7 +14,9 @@ export const formatDateHour = (date: string | Date): string => {
   });
 };
 
-export const formatYearsOfExperience = (years?: number | null): string | null => {
+export const formatYearsOfExperience = (
+  years?: number | null,
+): string | null => {
   if (!years) return null;
   return years === 1 ? '1 ano' : `${years} anos`;
 };
@@ -22,9 +24,13 @@ export const formatYearsOfExperience = (years?: number | null): string | null =>
 export const calcLimit = () => {
   const height = window.innerHeight;
   return Math.floor((height - 213) / 43);
-}
+};
 
-export const getTagColor = (tag: string, skillRating?: number, benefitRating?: number) => {
+export const getTagColor = (
+  tag: string,
+  skillRating?: number,
+  benefitRating?: number,
+) => {
   if (skillRating !== undefined) {
     if (skillRating <= -4) return 'red';
     if (skillRating === -3) return 'volcano';
@@ -57,23 +63,27 @@ export const getTagColor = (tag: string, skillRating?: number, benefitRating?: n
 
 export const getSkillRating = (skill: string | keyof typeof SKILL_RATING) => {
   return SKILL_RATING?.[skill as keyof typeof SKILL_RATING];
-}
+};
 
-export const getBenefitRating = (benefit: string | keyof typeof BENEFITS_RATING) => {
+export const getBenefitRating = (
+  benefit: string | keyof typeof BENEFITS_RATING,
+) => {
   return BENEFITS_RATING?.[benefit as keyof typeof BENEFITS_RATING];
-}
+};
 
 export const calcDaysSince = (createdAt: string | Date): number => {
   const createdDate = new Date(createdAt);
   const today = new Date();
-  
+
   const diffTime = today.getTime() - createdDate.getTime();
   const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-  
+
   return diffDays;
 };
 
-export const getWaitingAlertType = (daysSince: number): 'warning' | 'alert' | 'critical' | null => {
+export const getWaitingAlertType = (
+  daysSince: number,
+): 'warning' | 'alert' | 'critical' | null => {
   if (daysSince < 30) return null;
   if (daysSince < 60) return 'warning';
   if (daysSince < 90) return 'alert';

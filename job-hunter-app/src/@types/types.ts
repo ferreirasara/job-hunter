@@ -20,7 +20,7 @@ export interface GetJobsFromAPIArgs {
   showOnlyUnwanted?: boolean;
   showAllJobs?: boolean;
   lastDaysFilter?: number;
-};
+}
 
 export interface FiltersState extends GetJobsFromAPIArgs {
   setState: (partialState: Partial<FiltersState>) => void;
@@ -110,12 +110,12 @@ export interface JobsResponse {
 }
 
 export interface StatsResponse {
-  message ?: string;
-  jobsPerPlatform: { platform: string; count: number } [];
-  jobsPerCompany: { company: string; count: number } [];
-  jobsPerRating: { totalRating: string; count: number } [];
-  jobsPerType: { type: string; count: number } [];
-  jobsPerHiringRegime: { hiringRegime: string; count: number } [];
+  message?: string;
+  jobsPerPlatform: { platform: string; count: number }[];
+  jobsPerCompany: { company: string; count: number }[];
+  jobsPerRating: { totalRating: string; count: number }[];
+  jobsPerType: { type: string; count: number }[];
+  jobsPerHiringRegime: { hiringRegime: string; count: number }[];
   totalOfJobs: number;
   totalOfAppliedJobs: number;
   totalOfDiscardedJobs: number;
@@ -125,4 +125,4 @@ export interface StatsResponse {
   medianOfInterviews: number;
   medianOfTests: number;
   medianOfRatings: number;
-};
+}

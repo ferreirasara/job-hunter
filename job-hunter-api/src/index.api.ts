@@ -4,7 +4,12 @@ import morgan = require('morgan');
 import { AppDataSource } from './data-source';
 import JobOpportunityController from './controllers/JobOpportunity.controller';
 import { runScrapers } from './scrapers/run.scrapers';
-import { JobHiringRegime, JobPlatform, JobSeniority, JobType } from './@types/types';
+import {
+  JobHiringRegime,
+  JobPlatform,
+  JobSeniority,
+  JobType,
+} from './@types/types';
 import { isValidToken } from './utils/utils';
 
 AppDataSource.initialize()
@@ -13,7 +18,8 @@ AppDataSource.initialize()
     const HOSTNAME = 'http://localhost';
     const app = express();
 
-    if (!process.env.SECRET_TOKEN) console.log('SECRET_TOKEN is not set: every request will be rejected');
+    if (!process.env.SECRET_TOKEN)
+      console.log('SECRET_TOKEN is not set: every request will be rejected');
 
     app.use(morgan('short'));
     app.use(cors());
@@ -39,8 +45,12 @@ AppDataSource.initialize()
       const titleFilter = params.get('titleFilter');
       const companyFilter = params.get('companyFilter');
       const seniorityFilter = params.get('seniorityFilter');
-      const minYearsOfExperienceFilter = params.get('minYearsOfExperienceFilter');
-      const maxYearsOfExperienceFilter = params.get('maxYearsOfExperienceFilter');
+      const minYearsOfExperienceFilter = params.get(
+        'minYearsOfExperienceFilter',
+      );
+      const maxYearsOfExperienceFilter = params.get(
+        'maxYearsOfExperienceFilter',
+      );
       const showOnlyDiscarded = params.get('showOnlyDiscarded');
       const showOnlyRecused = params.get('showOnlyRecused');
       const showOnlyApplied = params.get('showOnlyApplied');
@@ -60,14 +70,17 @@ AppDataSource.initialize()
       const result = await JobOpportunityController.getAllJobsWithFilter({
         limit: parseInt(limit),
         page: parseInt(page),
-        platformFilter: (platformFilter || undefined) as JobPlatform | undefined,
+        platformFilter: (platformFilter || undefined) as
+          JobPlatform | undefined,
         typeFilter: (typeFilter || undefined) as JobType | undefined,
-        hiringRegimeFilter: (hiringRegimeFilter || undefined) as JobHiringRegime | undefined,
+        hiringRegimeFilter: (hiringRegimeFilter || undefined) as
+          JobHiringRegime | undefined,
         skillFilter: skillFilter || undefined,
         benefitFilter: benefitFilter || undefined,
         titleFilter: titleFilter || undefined,
         companyFilter: companyFilter || undefined,
-        seniorityFilter: (seniorityFilter || undefined) as JobSeniority | undefined,
+        seniorityFilter: (seniorityFilter || undefined) as
+          JobSeniority | undefined,
         minYearsOfExperienceFilter: minYearsOfExperienceFilter
           ? parseInt(minYearsOfExperienceFilter)
           : undefined,
@@ -96,7 +109,10 @@ AppDataSource.initialize()
       const uuid = req.params.uuid;
       const discarded = req.body?.discarded;
 
-      const updated = await JobOpportunityController.updateDiscarded(uuid, discarded);
+      const updated = await JobOpportunityController.updateDiscarded(
+        uuid,
+        discarded,
+      );
       res.send({ updated });
     });
 
@@ -110,7 +126,10 @@ AppDataSource.initialize()
       const uuid = req.params.uuid;
       const recused = req.body?.recused;
 
-      const updated = await JobOpportunityController.updateRecused(uuid, recused);
+      const updated = await JobOpportunityController.updateRecused(
+        uuid,
+        recused,
+      );
       res.send({ updated });
     });
 
@@ -124,7 +143,10 @@ AppDataSource.initialize()
       const uuid = req.params.uuid;
       const unwanted = req.body?.unwanted;
 
-      const updated = await JobOpportunityController.updateUnwanted(uuid, unwanted);
+      const updated = await JobOpportunityController.updateUnwanted(
+        uuid,
+        unwanted,
+      );
       res.send({ updated });
     });
 
@@ -138,7 +160,10 @@ AppDataSource.initialize()
       const uuid = req.params.uuid;
       const applied = req.body?.applied;
 
-      const updated = await JobOpportunityController.updateApplied(uuid, applied);
+      const updated = await JobOpportunityController.updateApplied(
+        uuid,
+        applied,
+      );
       res.send({ updated });
     });
 
@@ -152,7 +177,10 @@ AppDataSource.initialize()
       const uuid = req.params.uuid;
       const numberOfInterviews = req.body?.numberOfInterviews;
 
-      const updated = await JobOpportunityController.updateNumberOfInterviews(uuid, numberOfInterviews);
+      const updated = await JobOpportunityController.updateNumberOfInterviews(
+        uuid,
+        numberOfInterviews,
+      );
       res.send({ updated });
     });
 
@@ -166,7 +194,10 @@ AppDataSource.initialize()
       const uuid = req.params.uuid;
       const numberOfTests = req.body?.numberOfTests;
 
-      const updated = await JobOpportunityController.updateNumberOfTests(uuid, numberOfTests);
+      const updated = await JobOpportunityController.updateNumberOfTests(
+        uuid,
+        numberOfTests,
+      );
       res.send({ updated });
     });
 

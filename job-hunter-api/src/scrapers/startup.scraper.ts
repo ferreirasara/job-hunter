@@ -12,7 +12,10 @@ export default class StartupScraper extends ScraperInterface {
   }
 
   public async getJobs(): Promise<JobInput[]> {
-    const { browser, page } = await this.getBrowser({ abortScript: false, abortStyle: false });
+    const { browser, page } = await this.getBrowser({
+      abortScript: false,
+      abortStyle: false,
+    });
     this.log('Start');
 
     const urls = await this.getUrls(page);
@@ -28,7 +31,7 @@ export default class StartupScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -36,17 +39,24 @@ export default class StartupScraper extends ScraperInterface {
     for (const url of STARTUP_URLS) {
       try {
         await page.goto(url);
-        const selector = 'div.grow.overflow-hidden > div.flex.flex-col.justify-center > a.flex.items-center.gap-1.font-medium';
+        const selector =
+          'div.grow.overflow-hidden > div.flex.flex-col.justify-center > a.flex.items-center.gap-1.font-medium';
         await page.waitForSelector(selector);
-        const localUrls: string[] = await page?.$$eval(selector, (el) => el?.map((cur) => cur?.href));
-        allUrls.push(...localUrls?.filter((cur) => !cur.includes('early_access')));
+        const localUrls: string[] = await page?.$$eval(selector, (el) =>
+          el?.map((cur) => cur?.href),
+        );
+        allUrls.push(
+          ...localUrls.filter((cur) => !cur.includes('early_access')),
+        );
       } catch (e) {
         this.log(e, { error: true, url });
         continue;
       }
     }
 
-    const urls: JobInitialData[] = allUrls.map((url) => this.convertUrlToJobInitialData(url));
+    const urls: JobInitialData[] = allUrls.map((url) =>
+      this.convertUrlToJobInitialData(url),
+    );
 
     return urls;
   }

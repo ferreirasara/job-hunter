@@ -32,7 +32,7 @@ export default class CoodeshScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page) {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -41,8 +41,9 @@ export default class CoodeshScraper extends ScraperInterface {
       try {
         await page.goto(url);
         await page.waitForSelector('div.chakra-stack > a.chakra-link');
-        const localUrls: string[] = await page?.$$eval('div.chakra-stack > a.chakra-link', (el) =>
-          el?.map((cur) => cur?.href),
+        const localUrls: string[] = await page?.$$eval(
+          'div.chakra-stack > a.chakra-link',
+          (el) => el?.map((cur) => cur?.href),
         );
         allUrls.push(...localUrls);
       } catch (e) {
@@ -51,7 +52,9 @@ export default class CoodeshScraper extends ScraperInterface {
     }
 
     const urls = allUrls;
-    const result: JobInitialData[] = urls?.map((url) => this.convertUrlToJobInitialData(url));
+    const result: JobInitialData[] = urls?.map((url) =>
+      this.convertUrlToJobInitialData(url),
+    );
 
     return result;
   }
@@ -67,7 +70,10 @@ export default class CoodeshScraper extends ScraperInterface {
         const obj = urls[i];
         await page.goto(obj?.url, { waitUntil: 'networkidle0' });
         const title = await page?.$eval('h1', (el) => el?.innerText);
-        const company = await page?.$eval('div.chakra-stack > div.chakra-stack > p.chakra-text', (el) => el?.innerText);
+        const company = await page?.$eval(
+          'div.chakra-stack > div.chakra-stack > p.chakra-text',
+          (el) => el?.innerText,
+        );
         const info: string[] = await page?.$$eval(
           'div.chakra-stack > p.chakra-text',
           (el) => el?.map((cur) => cur?.innerText),

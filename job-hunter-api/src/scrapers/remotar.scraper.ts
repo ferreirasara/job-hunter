@@ -28,7 +28,7 @@ export default class RemotarScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -36,9 +36,8 @@ export default class RemotarScraper extends ScraperInterface {
     for (const url of REMOTAR_URLS) {
       try {
         await page.goto(url, { waitUntil: 'networkidle2' });
-        const localUrls: string[] = await page?.$$eval(
-          'a.job-title',
-          (el) => el?.map((cur) => cur?.href),
+        const localUrls: string[] = await page?.$$eval('a.job-title', (el) =>
+          el?.map((cur) => cur?.href),
         );
         allUrls.push(...localUrls);
       } catch (e) {
@@ -46,7 +45,9 @@ export default class RemotarScraper extends ScraperInterface {
       }
     }
 
-    const urls: JobInitialData[] = allUrls?.map((url) => this.convertUrlToJobInitialData(url));
+    const urls: JobInitialData[] = allUrls?.map((url) =>
+      this.convertUrlToJobInitialData(url),
+    );
 
     return urls;
   }

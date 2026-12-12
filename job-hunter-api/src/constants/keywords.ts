@@ -1,1 +1,7 @@
-export const KEYWORDS = ['react', 'frontend', 'developer', 'desenvolvedor', 'programador'];
+export const KEYWORDS = [
+  'react',
+  'frontend',
+  'developer',
+  'desenvolvedor',
+  'programador',
+];

@@ -224,7 +224,7 @@ export type GupyData = {
   careerPageLogo: string;
   type: string;
   publishedDate: string;
-  applicationDeadline: any;
+  applicationDeadline: unknown;
   isRemoteWork: boolean;
   city: string;
   state: string;
@@ -286,8 +286,8 @@ export type SolidesResponse = {
     currentPage?: number;
     count?: number;
     data?: SolidesJob[];
-  }
-}
+  };
+};
 
 export type SolidesJob = {
   id: number;

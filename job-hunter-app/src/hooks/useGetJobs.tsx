@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query'
-import { JobsResponse } from '../@types/types'
+import { useQuery } from '@tanstack/react-query';
+import { JobsResponse } from '../@types/types';
 import { API_URL, LOCAL_STORAGE_SECRET_TOKEN_KEY } from '../utils/utils';
 import { useFilters } from '../store/filters.store';
 
@@ -54,37 +54,47 @@ export const useGetJobs = () => {
       lastDaysFilter,
     ],
     queryFn: async (): Promise<JobsResponse> => {
-      const searchParams: any = {};
+      const searchParams: Record<string, string> = {};
 
       if (limit) searchParams.limit = limit?.toString();
       if (page || page === 0) searchParams.page = page?.toString();
       if (platformFilter) searchParams.platformFilter = platformFilter;
       if (skillsFilter) searchParams.skillsFilter = skillsFilter;
       if (typeFilter) searchParams.typeFilter = typeFilter;
-      if (hiringRegimeFilter) searchParams.hiringRegimeFilter = hiringRegimeFilter;
+      if (hiringRegimeFilter)
+        searchParams.hiringRegimeFilter = hiringRegimeFilter;
       if (skillFilter) searchParams.skillFilter = skillFilter;
       if (benefitFilter) searchParams.benefitFilter = benefitFilter;
       if (titleFilter) searchParams.titleFilter = titleFilter;
       if (companyFilter) searchParams.companyFilter = companyFilter;
       if (seniorityFilter) searchParams.seniorityFilter = seniorityFilter;
-      if (minYearsOfExperienceFilter) searchParams.minYearsOfExperienceFilter = minYearsOfExperienceFilter;
-      if (maxYearsOfExperienceFilter) searchParams.maxYearsOfExperienceFilter = maxYearsOfExperienceFilter;
-      if (showOnlyDiscarded) searchParams.showOnlyDiscarded = showOnlyDiscarded;
-      if (showOnlyRecused) searchParams.showOnlyRecused = showOnlyRecused;
-      if (showOnlyApplied) searchParams.showOnlyApplied = showOnlyApplied;
-      if (showOnlyUnwanted) searchParams.showOnlyUnwanted = showOnlyUnwanted;
-      if (showAllJobs) searchParams.showAllJobs = showAllJobs;
+      if (minYearsOfExperienceFilter)
+        searchParams.minYearsOfExperienceFilter =
+          minYearsOfExperienceFilter.toString();
+      if (maxYearsOfExperienceFilter)
+        searchParams.maxYearsOfExperienceFilter =
+          maxYearsOfExperienceFilter.toString();
+      if (showOnlyDiscarded)
+        searchParams.showOnlyDiscarded = showOnlyDiscarded.toString();
+      if (showOnlyRecused)
+        searchParams.showOnlyRecused = showOnlyRecused.toString();
+      if (showOnlyApplied)
+        searchParams.showOnlyApplied = showOnlyApplied.toString();
+      if (showOnlyUnwanted)
+        searchParams.showOnlyUnwanted = showOnlyUnwanted.toString();
+      if (showAllJobs) searchParams.showAllJobs = showAllJobs.toString();
       if (orderByField) searchParams.orderByField = orderByField;
       if (orderByOrder) searchParams.orderByOrder = orderByOrder;
-      if (lastDaysFilter) searchParams.lastDaysFilter = lastDaysFilter;
+      if (lastDaysFilter)
+        searchParams.lastDaysFilter = lastDaysFilter.toString();
 
       const qs = new URLSearchParams(searchParams);
 
-      const secretToken = localStorage?.getItem(LOCAL_STORAGE_SECRET_TOKEN_KEY) || '';
-      const response = await fetch(
-        `${API_URL}/jobs?${qs.toString()}`,
-        { headers: { Authorization: secretToken } },
-      );
+      const secretToken =
+        localStorage?.getItem(LOCAL_STORAGE_SECRET_TOKEN_KEY) || '';
+      const response = await fetch(`${API_URL}/jobs?${qs.toString()}`, {
+        headers: { Authorization: secretToken },
+      });
 
       const responseJson = await response.json();
 
@@ -94,5 +104,5 @@ export const useGetJobs = () => {
 
       return responseJson;
     },
-  })
-}
+  });
+};

@@ -20,10 +20,10 @@ const NumberOfTestsInput = ({
   const handleUpdateNumberOfTests = useCallback(async () => {
     if (!uuid) return;
     await mutateAsync({ uuid, numberOfTests: newNumberOfTests });
-  }, [newNumberOfTests, uuid]);
+  }, [mutateAsync, newNumberOfTests, uuid]);
 
   return (
-      <Space.Compact>
+    <Space.Compact>
       <InputNumber
         size="small"
         disabled={isPending}

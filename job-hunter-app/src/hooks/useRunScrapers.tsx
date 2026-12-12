@@ -25,11 +25,15 @@ export const useRunScrapers = () => {
       return responseJson;
     },
     onSuccess: () => {
-      message.success('Scrapers executados com sucesso. Aguarde alguns minutos');
+      message.success(
+        'Scrapers executados com sucesso. Aguarde alguns minutos',
+      );
       queryClient.invalidateQueries();
     },
-    onError: (error: any) => {
-      message.error(`Falha ao executar os scrapers: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    onError: (error) => {
+      message.error(
+        `Falha ao executar os scrapers: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      );
     },
-  })
+  });
 };

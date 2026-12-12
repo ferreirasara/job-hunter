@@ -3,7 +3,14 @@ import { getProgramathorNormalizedSkill } from './analyzer/analyzer';
 import { reanalyzeJob } from './analyzer/reanalyze';
 import JobOpportunityController from './controllers/JobOpportunity.controller';
 import { AppDataSource } from './data-source';
-import { capitalize, convertStrToArray, formSolidesUrl, isUnwantedJob, isUnwantedSetByHand, normalizeDescription } from './utils/utils';
+import {
+  capitalize,
+  convertStrToArray,
+  formSolidesUrl,
+  isUnwantedJob,
+  isUnwantedSetByHand,
+  normalizeDescription,
+} from './utils/utils';
 
 const AVAILABLE_FUNCTIONS = [
   'update-jobs',
@@ -20,10 +27,14 @@ AppDataSource.initialize()
     const functionToCall = process?.argv?.[2];
 
     if (!functionToCall)
-      throw new Error(`Please provide a function to call as argument (${AVAILABLE_FUNCTIONS.join(', ')})`);
+      throw new Error(
+        `Please provide a function to call as argument (${AVAILABLE_FUNCTIONS.join(', ')})`,
+      );
 
     if (!AVAILABLE_FUNCTIONS.includes(functionToCall))
-      throw new Error(`Invalid function provided. Available functions are: ${AVAILABLE_FUNCTIONS.join(', ')}`);
+      throw new Error(
+        `Invalid function provided. Available functions are: ${AVAILABLE_FUNCTIONS.join(', ')}`,
+      );
 
     if (functionToCall === 'update-jobs') {
       console.log(`[update-jobs] Start`);
@@ -69,10 +80,11 @@ AppDataSource.initialize()
           skillsRating: analyzerResponse?.skillsRating,
           benefitsRating: analyzerResponse?.benefitsRating,
         });
-        if (analyzerResponse.unwanted) await JobOpportunityController.updateUnwantedByRules(
-          job.uuid,
-          analyzerResponse.unwanted,
-        );
+        if (analyzerResponse.unwanted)
+          await JobOpportunityController.updateUnwantedByRules(
+            job.uuid,
+            analyzerResponse.unwanted,
+          );
       }
       console.log(`[update-jobs] End`);
     } else if (functionToCall === 'normalize-programathor-skills') {
@@ -116,7 +128,9 @@ AppDataSource.initialize()
       console.log(`[normalize-description] End`);
     } else if (functionToCall === 'update-solides-urls') {
       console.log(`[update-solides-urls] Start`);
-      const allJobs = await JobOpportunityController.getAllJobsFromPlatform(JobPlatform.SOLIDES);
+      const allJobs = await JobOpportunityController.getAllJobsFromPlatform(
+        JobPlatform.SOLIDES,
+      );
       const allJobsLength = allJobs?.length;
       for (let i = 0; i < allJobsLength; i++) {
         const job = allJobs[i];
@@ -125,10 +139,7 @@ AppDataSource.initialize()
             `[update-solides-urls] Updating job ${i + 1} of ${allJobsLength}`,
           );
         const newUrl = formSolidesUrl(job?.idInPlatform || '', job?.title);
-        await JobOpportunityController.updateUrl(
-          job.uuid,
-          newUrl,
-        );
+        await JobOpportunityController.updateUrl(job.uuid, newUrl);
       }
       console.log(`[update-solides-urls] End`);
     } else if (functionToCall === 'update-unwanted-jobs') {
@@ -147,7 +158,10 @@ AppDataSource.initialize()
           );
         const unwantedResponse = isUnwantedJob(job);
 
-        if (!isUnwantedSetByHand(job) && unwantedResponse?.unwanted !== job?.unwanted) {
+        if (
+          !isUnwantedSetByHand(job) &&
+          unwantedResponse?.unwanted !== job?.unwanted
+        ) {
           await JobOpportunityController.updateUnwantedByRules(
             job.uuid,
             unwantedResponse,
@@ -157,7 +171,9 @@ AppDataSource.initialize()
           notUpdatedCount++;
         }
       }
-      console.log(`[update-unwanted-jobs] End. Updated count: ${updatedCount}. Not updated count: ${notUpdatedCount}`);
+      console.log(
+        `[update-unwanted-jobs] End. Updated count: ${updatedCount}. Not updated count: ${notUpdatedCount}`,
+      );
     } else if (functionToCall === 'capitalize-company') {
       console.log(`[capitalize-company] Start`);
       const allJobs = await JobOpportunityController.getAllJobs();
