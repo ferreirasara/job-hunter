@@ -1,4 +1,10 @@
-import { JobInitialData, JobInput, JobPlatform, SolidesJob, SolidesResponse } from '../@types/types';
+import {
+  JobInitialData,
+  JobInput,
+  JobPlatform,
+  SolidesJob,
+  SolidesResponse,
+} from '../@types/types';
 import { analyzeDescription } from '../analyzer/analyzer';
 import JobOpportunityController from '../controllers/JobOpportunity.controller';
 import { SOLIDES_URLS } from '../urls/urls';
@@ -22,7 +28,9 @@ export default class SolidesScraper extends ScraperInterface {
 
     const allJobs = await this.getDetails();
     this.log(`Scraped jobs: ${allJobs?.length}`);
-    const jobs = allJobs.filter((cur) => !existentJobsIds?.includes(cur.idInPlatform));
+    const jobs = allJobs.filter(
+      (cur) => !existentJobsIds?.includes(cur.idInPlatform),
+    );
     this.log(`Filtered jobs: ${jobs?.length}`);
 
     this.log('End');
@@ -53,7 +61,7 @@ export default class SolidesScraper extends ScraperInterface {
       hiringRegime: analyzerResponse?.hiringRegime,
       seniority: analyzerResponse?.seniority,
       yearsOfExperience: analyzerResponse?.yearsOfExperience,
-    }
+    };
   }
 
   private async getDetails(): Promise<JobInput[]> {
@@ -65,10 +73,11 @@ export default class SolidesScraper extends ScraperInterface {
       for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
         try {
           const response = await fetch(url(pageNumber));
-          const responseJson: SolidesResponse = await response?.json() as SolidesResponse;
+          const responseJson: SolidesResponse =
+            (await response?.json()) as SolidesResponse;
           totalPages = responseJson?.data?.totalPages || 1;
 
-          responseJson?.data?.data?.forEach(data => {
+          responseJson?.data?.data?.forEach((data) => {
             if (!jobs.some((cur) => cur.idInPlatform === String(data.id))) {
               jobs?.push(this.convertJob(data));
             }

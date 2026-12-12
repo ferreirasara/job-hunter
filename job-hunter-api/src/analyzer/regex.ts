@@ -33,7 +33,11 @@ export const SKILLS_REGEX = {
   ],
   AJAX: [/\bajax\b/i],
   ANGULAR: [/angular(( |-|\.)?js)?/i],
-  ANTD: [/\bant( |-|\.)?(d(esign)?)\b/i, /biblioteca(s)? de ui/i, /ui( |-|\.)?kit/i],
+  ANTD: [
+    /\bant( |-|\.)?(d(esign)?)\b/i,
+    /biblioteca(s)? de ui/i,
+    /ui( |-|\.)?kit/i,
+  ],
   API: [
     /((\bapi(s)?\b )|\b)rest(ful|\b)(?!.)?( api(s)?)?/i,
     /\bapi(s)?\b/i,
@@ -43,10 +47,7 @@ export const SKILLS_REGEX = {
     /fast( |-|\.)?api/i,
   ],
   APOLLO: [/apollo/i],
-  ARTIFICIAL_INTELLIGENCE: [
-    /nlp/i,
-    /watson/i,
-  ],
+  ARTIFICIAL_INTELLIGENCE: [/nlp/i, /watson/i],
   AUTHENTICATION: [/jwt/i, /oauth/i, /authentication/i, /autenticacao/i],
   BACHELORS_DEGREE: [
     /bachelor's degree/i,
@@ -62,7 +63,7 @@ export const SKILLS_REGEX = {
   ],
   BACKBONE: [/backbone/i, /marionette( |-|\.)?js/i],
   BLAZOR: [/blazor/i],
-  BLOCKCHAIN: [/blockchain/i, /crypto/i,],
+  BLOCKCHAIN: [/blockchain/i, /crypto/i],
   BLUEPRINTJS: [/blue( |-|\.)?print(js)?/i],
   BOOTSTRAP: [/boo(t)?strap/i, /biblioteca(s)? de ui/i],
   C: [/\bc\b(?!-)/i],
@@ -202,10 +203,23 @@ export const SKILLS_REGEX = {
   ELIXIR: [/elixir/i],
   EMBER: [/\bember\b/i],
   ENGLISH: [/\bingles\b/i, /english/i, /lingua inglesa/i],
-  FEATURE_FLAG: [/feature flag(s)?/i, /posthog/i, /growthbook/i, /launchdarkly/i, /unleash/i],
+  FEATURE_FLAG: [
+    /feature flag(s)?/i,
+    /posthog/i,
+    /growthbook/i,
+    /launchdarkly/i,
+    /unleash/i,
+  ],
   FLASK: [/flask/i],
   FLUTTER: [/f(l)?utter/i, /widgetbook/i],
-  FRONTEND_BUILD_TOOLS: [/webpack/i, /babel/i, /\bvite\b/i, /\bparcel\b/i, /front( |-|\.)?end build/i, /ferramentas de build/i],
+  FRONTEND_BUILD_TOOLS: [
+    /webpack/i,
+    /babel/i,
+    /\bvite\b/i,
+    /\bparcel\b/i,
+    /front( |-|\.)?end build/i,
+    /ferramentas de build/i,
+  ],
   FULL_STACK: [
     /full( |-|\.)?stack/i,
     /(back|front)( |-|\.)?(end)?( (e|ao|quanto o) |, )(back|front)( |-|\.)?(end)?/i,
@@ -243,7 +257,11 @@ export const SKILLS_REGEX = {
   GRAPHQL: [/graph( |-|\.)?ql/i],
   HTML: [/htm(l)?(5)?/i],
   INTEGRATIONS: [/integracoes (de|com) (servico|api)(s)? de terceiros/i],
-  INTERNATIONALIZATION: [/i18n/i, /internacionalizacao/i, /internationalization/i],
+  INTERNATIONALIZATION: [
+    /i18n/i,
+    /internacionalizacao/i,
+    /internationalization/i,
+  ],
   IONIC: [/\bionic\b/i],
   JAVA: [
     /java(?!( |-|\.)?sc(r)?ipt)/i,
@@ -373,7 +391,10 @@ export const SKILLS_REGEX = {
   PYTHON: [/python/i, /phyton/i, /\bpandas\b/i],
   PWA: [/\bpwa\b/i, /progressive web app(s)?/i],
   RAZOR: [/razor/i],
-  REACT: [/react(( |-|\.)?js)?(?! native)(?! hooks)(?! to)(?!(tive|if))\b/i, /reacjs/i],
+  REACT: [
+    /react(( |-|\.)?js)?(?! native)(?! hooks)(?! to)(?!(tive|if))\b/i,
+    /reacjs/i,
+  ],
   REACT_HOOKS: [/react( |-|\.)?hook(s)?(?! form)/i],
   REACT_ROUTER: [/react router/i],
   REASONML: [/reasonml/i],
@@ -620,16 +641,13 @@ export const TYPES_REGEX = {
     /remoto(?!: nao)/i,
     /trabalhar de casa/i,
     /remot(e|a)(?!a)/i,
-    /100\% home/i,
+    /100% home/i,
     /teletrabalho/i,
     /trabalho digital/i,
-    /100\% remot(o|a|e)/i,
+    /100% remot(o|a|e)/i,
     /residir (no|na|em)/i,
   ],
-  HYBRID: [
-    /(?<!(perfil|ambiente(s)?)\s)\bhibrid(o|a)\b/i,
-    /hybrid(?! app)/i,
-  ],
+  HYBRID: [/(?<!(perfil|ambiente(s)?)\s)\bhibrid(o|a)\b/i, /hybrid(?! app)/i],
   FACE_TO_FACE: [
     /presencial(mente)?/i,
     /remoto: nao/i,
@@ -669,18 +687,29 @@ const NOT_AGE_OR_TENURE = String.raw`(?<!\b(?:ate|apos|after|every|a cada|ultimo
 const NOT_TENURE_SUFFIX = String.raw`(?! (?:de (?:idade|empresa|casa|contrato|historia|mercado|estrada)|of (?:age|service|employment|tenure)|old\b|no mercado|in the market|in business|with (?:us|the company)))`;
 const WORD = String.raw`[^\s.;:|!?]+(?:\.[a-z]+)*`;
 
-const buildExperienceRegex = (pattern: string) => new RegExp(NOT_COMPANY_HISTORY + NOT_AGE_OR_TENURE + pattern, 'i');
+const buildExperienceRegex = (pattern: string) =>
+  new RegExp(NOT_COMPANY_HISTORY + NOT_AGE_OR_TENURE + pattern, 'i');
 
 export const EXPERIENCE_REGEX = [
   // "5+ anos de experiencia", "3-5 years of professional experience", "4 anos atuando"
-  buildExperienceRegex(String.raw`${AMOUNT} ?${YEARS}${NOT_TENURE_SUFFIX},?(?: ${WORD}){0,5}? (?:experiencia|experience|vivencia|atuacao|atuando|trabalhando)\b(?! (?:no mercado|de mercado|in the market))`),
+  buildExperienceRegex(
+    String.raw`${AMOUNT} ?${YEARS}${NOT_TENURE_SUFFIX},?(?: ${WORD}){0,5}? (?:experiencia|experience|vivencia|atuacao|atuando|trabalhando)\b(?! (?:no mercado|de mercado|in the market))`,
+  ),
   // "experiencia minima de 3 anos", "experience: 7+ years"
-  buildExperienceRegex(String.raw`\b(?:experiencia|experience|vivencia)\b[^.;\n]{0,30}?(?:\bde\b|\bminim[ao]\b|\bminimum\b|\bmenos\b|\bleast\b|\bentre\b|\bof\b|:|-|–|\()\s*(?:\+ ?)?${AMOUNT} ?${YEARS}${NOT_TENURE_SUFFIX}`),
+  buildExperienceRegex(
+    String.raw`\b(?:experiencia|experience|vivencia)\b[^.;\n]{0,30}?(?:\bde\b|\bminim[ao]\b|\bminimum\b|\bmenos\b|\bleast\b|\bentre\b|\bof\b|:|-|–|\()\s*(?:\+ ?)?${AMOUNT} ?${YEARS}${NOT_TENURE_SUFFIX}`,
+  ),
   // "minimo de 3 anos", "pelo menos dois anos", "at least 5 years"
-  buildExperienceRegex(String.raw`\b(?:minimo(?: de)?|minimum(?: of)?|pelo menos|ao menos|at least),?:? ${AMOUNT} ?${YEARS}${NOT_TENURE_SUFFIX}`),
+  buildExperienceRegex(
+    String.raw`\b(?:minimo(?: de)?|minimum(?: of)?|pelo menos|ao menos|at least),?:? ${AMOUNT} ?${YEARS}${NOT_TENURE_SUFFIX}`,
+  ),
   // "5+ years in software development", "3+ anos com react"
   // (the first lookbehind skips the end of ranges such as "5 - 10+ years")
-  buildExperienceRegex(String.raw`(?<!\d ?\+? ?(?:-|–|—|a|to) ?)(?<![\d.,])(?<years>\d{1,2}) ?\+ ?\b(?:anos?|years?|yrs?)\b${NOT_TENURE_SUFFIX} (?:(?:de|com|em|como|na|no|of|in|as|with)\b|[a-z]+ing\b)`),
+  buildExperienceRegex(
+    String.raw`(?<!\d ?\+? ?(?:-|–|—|a|to) ?)(?<![\d.,])(?<years>\d{1,2}) ?\+ ?\b(?:anos?|years?|yrs?)\b${NOT_TENURE_SUFFIX} (?:(?:de|com|em|como|na|no|of|in|as|with)\b|[a-z]+ing\b)`,
+  ),
   // "3 a 5 anos em desenvolvimento", "5-7 years of hands-on development"
-  buildExperienceRegex(String.raw`(?<![\d.,])(?<years>\d{1,2}) ?(?:-|–|—|a|to) ?\d{1,2} ?\+? ?\b(?:anos|years|yrs)\b${NOT_TENURE_SUFFIX} (?:de|com|em|como|na|no|of|in|as|with)\b`),
+  buildExperienceRegex(
+    String.raw`(?<![\d.,])(?<years>\d{1,2}) ?(?:-|–|—|a|to) ?\d{1,2} ?\+? ?\b(?:anos|years|yrs)\b${NOT_TENURE_SUFFIX} (?:de|com|em|como|na|no|of|in|as|with)\b`,
+  ),
 ];

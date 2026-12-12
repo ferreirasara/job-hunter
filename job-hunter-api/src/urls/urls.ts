@@ -2,7 +2,7 @@ export const LINKEDIN_URLS = [
   'https://www.linkedin.com/jobs/search/?keywords=Frontend&f_WT=2&geoId=106057199',
   'https://www.linkedin.com/jobs/search/?keywords=React&f_WT=2&geoId=106057199',
   'https://www.linkedin.com/jobs/search/?keywords=Desenvolvedor&f_WT=2&geoId=106057199',
-  'https://www.linkedin.com/jobs/search/?keywords=Desenvolvedor%20Frontend&geoId=106057199&f_AL=true'
+  'https://www.linkedin.com/jobs/search/?keywords=Desenvolvedor%20Frontend&geoId=106057199&f_AL=true',
 ];
 
 export const PROGRAMATHOR_URLS = [
@@ -119,13 +119,13 @@ export const INHIRE_URLS = [
   'https://iconit.inhire.app/vagas/',
   'https://programmers.inhire.app/vagas/',
   'https://nexco.inhire.app/nexco/vagas/',
-]
+];
 
 export const REMOTEROCKETSHIP_URLS = [
   'https://www.remoterocketship.com/br/vagas/engenheiro-frontend/?jobsInput=engenheiro-frontend&page=1&sort=DateAdded&locations=Brazil&jobTitle=Frontend%2520Engineer',
   'https://www.remoterocketship.com/br/vagas/engenheiro-frontend/?jobsInput=engenheiro-frontend&page=1&sort=DateAdded&locations=Brazil&jobTitle=Desenvolvedor%2520React.js',
   'https://www.remoterocketship.com/br/vagas/engenheiro-frontend/?jobsInput=engenheiro-frontend&page=1&sort=DateAdded&locations=Brazil&jobTitle=Desenvolvedor',
-]
+];
 
 export const QUICKIN_URLS = [
   'https://jobs.quickin.io/addvisor/jobs',
@@ -173,7 +173,7 @@ export const QUICKIN_URLS = [
   'https://jobs.quickin.io/whydigital/jobs',
   'https://jobs.quickin.io/wtime/jobs',
   'https://jobs.quickin.io/tec2cloud/jobs',
-]
+];
 
 export const COODESH_URLS = [
   'https://coodesh.com/jobs?search=react&query=eyJhbmQiOlt7ImluIjpbeyJ2YXIiOiJob21lX29mZmljZSJ9LFsiaW50ZWdyYWwiXV19XX0%3D',
@@ -185,7 +185,7 @@ export const DIVULGA_VAGAS_URLS = [
   'https://divulgavagas.com.br/vagas-de-frontend/',
   'https://divulgavagas.com.br/vagas-de-react/',
   'https://divulgavagas.com.br/vagas-de-desenvolvedor/',
-]
+];
 
 export const GUPY_URLS = [
   'https://portal.gupy.io/api/job-search/jobs?jobName=react&limit=100&offset=0&workplaceType=remote',
@@ -193,39 +193,43 @@ export const GUPY_URLS = [
   'https://portal.gupy.io/api/job-search/jobs?jobName=front%20end&limit=100&offset=0&workplaceType=remote',
   'https://portal.gupy.io/api/job-search/jobs?jobName=javascript&limit=100&offset=0&workplaceType=remote',
   'https://portal.gupy.io/api/job-search/jobs?jobName=desenvolvedor&limit=100&offset=0&workplaceType=remote',
-]
+];
 
 export const REMOTAR_URLS = [
   'https://remotar.com.br/search/jobs?q=frontend',
   'https://remotar.com.br/search/jobs?q=front%20end',
   'https://remotar.com.br/search/jobs?q=react',
   'https://remotar.com.br/search/jobs?q=desenvolvedor',
-]
+];
 
 export const REMOTE_OK_URLS = [
   'https://remoteok.com/remote-front-end-jobs',
   'https://remoteok.com/remote-react-jobs',
-]
+];
 
 export const SOLIDES_URLS = [
-  (pageNumber: number) => `https://apigw.solides.com.br/jobs/v3/portal-vacancies-new?jobsType=remoto&page=${pageNumber}&title=frontend&take=10`,
-  (pageNumber: number) => `https://apigw.solides.com.br/jobs/v3/portal-vacancies-new?jobsType=remoto&page=${pageNumber}&title=react&take=10`,
-  (pageNumber: number) => `https://apigw.solides.com.br/jobs/v3/portal-vacancies-new?jobsType=remoto&page=${pageNumber}&title=desenvolvedor&take=10`,
-  (pageNumber: number) => `https://apigw.solides.com.br/jobs/v3/portal-vacancies-new?jobsType=remoto&page=${pageNumber}&title=developer&take=10`,
-]
+  (pageNumber: number) =>
+    `https://apigw.solides.com.br/jobs/v3/portal-vacancies-new?jobsType=remoto&page=${pageNumber}&title=frontend&take=10`,
+  (pageNumber: number) =>
+    `https://apigw.solides.com.br/jobs/v3/portal-vacancies-new?jobsType=remoto&page=${pageNumber}&title=react&take=10`,
+  (pageNumber: number) =>
+    `https://apigw.solides.com.br/jobs/v3/portal-vacancies-new?jobsType=remoto&page=${pageNumber}&title=desenvolvedor&take=10`,
+  (pageNumber: number) =>
+    `https://apigw.solides.com.br/jobs/v3/portal-vacancies-new?jobsType=remoto&page=${pageNumber}&title=developer&take=10`,
+];
 
 export const STARTUP_URLS = [
   'https://startup.jobs/remote-jobs?q=frontend&remote=true&since=30d',
   'https://startup.jobs/remote-jobs?q=front%20end&remote=true&since=30d',
   'https://startup.jobs/remote-jobs?q=react&remote=true&since=30d',
   'https://startup.jobs/remote-jobs?q=desenvolvedor&remote=true&since=30d',
-]
+];
 
 export const VAGAS_URLS = [
   'https://www.vagas.com.br/vagas-de-frontend?m%5B%5D=100%25+Home+Office',
   'https://www.vagas.com.br/vagas-de-front%20end?m%5B%5D=100%25+Home+Office',
   'https://www.vagas.com.br/vagas-de-react?m%5B%5D=100%25+Home+Office',
-]
+];
 
 export const GREENHOUSE_URLS = [
   'https://carreiras.inter.co/carreiras?&q=',
@@ -256,7 +260,7 @@ export const GREENHOUSE_URLS = [
   'https://job-boards.greenhouse.io/icapitalnetwork?keyword=',
   'https://job-boards.greenhouse.io/connectwise?keyword=',
   'https://job-boards.greenhouse.io/avochato?keyword=',
-  'https://job-boards.greenhouse.io/artefactlinkedin?keyword='
+  'https://job-boards.greenhouse.io/artefactlinkedin?keyword=',
 ];
 
 export const RECRUTEI_URLS = [
@@ -280,8 +284,6 @@ export const RECRUTEI_URLS = [
   'https://jobs.recrutei.com.br/devellop-labs?model=remote&search=',
   'https://jobs.recrutei.com.br/projeto-conecta?model=remote&search=',
   'https://jobs.recrutei.com.br/RegianeMendoncaConsult?model=remote&search=',
-]
+];
 
-export const BUSCO_JOBS_URLS = [
-  'https://br.buscojobs.com/vagas/frontend_/',
-]
+export const BUSCO_JOBS_URLS = ['https://br.buscojobs.com/vagas/frontend_/'];

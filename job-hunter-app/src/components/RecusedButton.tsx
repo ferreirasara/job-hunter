@@ -10,17 +10,13 @@ interface RecusedButtonProps {
   onFinish: () => void;
 }
 
-const RecusedButton = ({
-  uuid,
-  job,
-  onFinish,
-}: RecusedButtonProps) => {
+const RecusedButton = ({ uuid, job, onFinish }: RecusedButtonProps) => {
   const { mutateAsync, isPending } = useUpdateRecused();
   const handleSetAsRecused = useCallback(async () => {
     if (!uuid) return;
     await mutateAsync({ uuid, recused: !job?.recused });
     onFinish?.();
-  }, [onFinish, uuid]);
+  }, [job?.recused, mutateAsync, onFinish, uuid]);
 
   return (
     <Button

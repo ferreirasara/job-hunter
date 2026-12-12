@@ -33,7 +33,7 @@ const ImportJobModal = ({ open, onClose }: ImportJobModalProps) => {
       okText="Importar"
       okButtonProps={{
         disabled: !platform || !url,
-        loading: isPending
+        loading: isPending,
       }}
     >
       <Form>

@@ -20,7 +20,7 @@ const NumberOfInterviewsInput = ({
   const handleUpdateNumberOfInterviews = useCallback(async () => {
     if (!uuid) return;
     await mutateAsync({ uuid, numberOfInterviews: newNumberOfInterviews });
-  }, [newNumberOfInterviews, uuid]);
+  }, [mutateAsync, newNumberOfInterviews, uuid]);
 
   return (
     <Space.Compact>

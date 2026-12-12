@@ -13,7 +13,9 @@ export const useValidateSecretToken = () => {
       const responseJson = await response?.json();
 
       if (!response.ok) {
-        throw new Error(responseJson?.message || 'Failed to validate secret token');
+        throw new Error(
+          responseJson?.message || 'Failed to validate secret token',
+        );
       }
 
       return responseJson;
@@ -21,5 +23,5 @@ export const useValidateSecretToken = () => {
     onSuccess: () => {
       queryClient.invalidateQueries();
     },
-  })
+  });
 };

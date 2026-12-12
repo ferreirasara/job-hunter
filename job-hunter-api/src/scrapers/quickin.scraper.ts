@@ -29,7 +29,7 @@ export default class QuickinScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -43,7 +43,7 @@ export default class QuickinScraper extends ScraperInterface {
           el?.map((cur) => cur?.href),
         );
         result?.push(
-          ...urls?.map((url) => this.convertUrlToJobInitialData(url)),
+          ...urls.map((url) => this.convertUrlToJobInitialData(url)),
         );
       } catch (e) {
         this.log(e, { error: true, url });
@@ -66,16 +66,17 @@ export default class QuickinScraper extends ScraperInterface {
         await page.waitForSelector('h1');
         await sleep(100);
 
-        const title = await page?.$eval(
-          'h1',
-          (el) => el?.innerText,
-        );
+        const title = await page?.$eval('h1', (el) => el?.innerText);
         const company = obj?.url?.split('quickin.io/')?.[1]?.split('/')?.[0];
         const description = await page?.$eval(
           'div.mb-4',
           (el) => el?.innerText,
         );
-        const info = (await page?.$$eval('h5 > span', (el) => el?.map((cur) => cur?.innerText)))?.join(', ');
+        const info = (
+          await page?.$$eval('h5 > span', (el) =>
+            el?.map((cur) => cur?.innerText),
+          )
+        )?.join(', ');
         const analyzerResponse = analyzeDescription({
           title,
           description: info + '\n\n' + description,

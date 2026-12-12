@@ -27,7 +27,7 @@ export default class VagasScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -35,7 +35,10 @@ export default class VagasScraper extends ScraperInterface {
     for (const url of VAGAS_URLS) {
       try {
         await page.goto(url);
-        const localUrls: string[] = await page?.$$eval('a.link-detalhes-vaga', (el) => el?.map((cur) => cur?.href));
+        const localUrls: string[] = await page?.$$eval(
+          'a.link-detalhes-vaga',
+          (el) => el?.map((cur) => cur?.href),
+        );
         allUrls.push(...localUrls);
       } catch (e) {
         this.log(e, { error: true });
@@ -43,7 +46,9 @@ export default class VagasScraper extends ScraperInterface {
       }
     }
 
-    const urls: JobInitialData[] = allUrls.map((url) => this.convertUrlToJobInitialData(url));
+    const urls: JobInitialData[] = allUrls.map((url) =>
+      this.convertUrlToJobInitialData(url),
+    );
 
     return urls;
   }

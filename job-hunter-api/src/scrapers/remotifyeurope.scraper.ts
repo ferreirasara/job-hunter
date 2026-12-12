@@ -13,7 +13,10 @@ export default class RemotifyEuropeScraper extends ScraperInterface {
   }
 
   public async getJobs(): Promise<JobInput[]> {
-    const { browser, page } = await this.getBrowser({ abortStyle: false, abortScript: false });
+    const { browser, page } = await this.getBrowser({
+      abortStyle: false,
+      abortScript: false,
+    });
     this.log('Start');
 
     const urls = await this.getUrls(page);
@@ -29,7 +32,7 @@ export default class RemotifyEuropeScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -69,8 +72,14 @@ export default class RemotifyEuropeScraper extends ScraperInterface {
         const obj = urls[i];
         await page.goto(obj?.url, { waitUntil: 'domcontentloaded' });
         const title = await page?.$eval('h1', (el) => el?.innerText);
-        const company = await page?.$eval('p.text-xl.text-gray-700.font-medium.flex.items-center', (el) => el?.innerText);
-        const descriptionOriginal = await page?.$$eval('section.w-full > div', (el) => el?.map((cur) => cur?.innerText)?.join('\n\n'));
+        const company = await page?.$eval(
+          'p.text-xl.text-gray-700.font-medium.flex.items-center',
+          (el) => el?.innerText,
+        );
+        const descriptionOriginal = await page?.$$eval(
+          'section.w-full > div',
+          (el) => el?.map((cur) => cur?.innerText)?.join('\n\n'),
+        );
         const analyzerResponse = analyzeDescription({
           title,
           description: descriptionOriginal,

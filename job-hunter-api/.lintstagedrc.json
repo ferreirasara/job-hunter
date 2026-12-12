@@ -1,4 +1,7 @@
 {
-  "{src,apps,libs,test}/**/*.ts": ["eslint --fix"],
-  "./**/*.{ts,js,json,*rc}": ["prettier --write"]
+  "*.{ts,js,mjs}": [
+    "eslint --fix --max-warnings 0 --no-warn-ignored",
+    "prettier --write"
+  ],
+  "!(*.ts|*.js|*.mjs)": "prettier --write --ignore-unknown"
 }

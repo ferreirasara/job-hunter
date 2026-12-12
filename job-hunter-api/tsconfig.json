@@ -1,12 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": [
-      "ES2022"
-    ], // Removido 'DOM' já que é Node.js
-    "types": [
-      "node"
-    ],
+    "lib": ["ES2022"], // Removido 'DOM' já que é Node.js
+    "types": ["node"],
     "module": "nodenext", // permite require() de pacotes ESM, como o puppeteer
     "moduleResolution": "nodenext",
     "rootDir": "./src",
@@ -25,11 +21,6 @@
     "resolveJsonModule": true,
     "isolatedModules": true
   },
-  "include": [
-    "src/**/*"
-  ],
-  "exclude": [
-    "node_modules",
-    "build"
-  ]
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "build"]
 }

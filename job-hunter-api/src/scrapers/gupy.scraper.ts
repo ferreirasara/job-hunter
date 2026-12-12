@@ -26,8 +26,13 @@ export default class GupyScraper extends ScraperInterface {
     for (const url of GUPY_URLS) {
       try {
         const response = await fetch(url);
-        const responseJson: GupyResponse = await response?.json() as GupyResponse;
-        allJobs.push(...responseJson?.data?.filter((cur) => !cur.jobUrl.includes('inactive')));
+        const responseJson: GupyResponse =
+          (await response?.json()) as GupyResponse;
+        allJobs.push(
+          ...responseJson.data.filter(
+            (cur) => !cur.jobUrl.includes('inactive'),
+          ),
+        );
       } catch (e) {
         this.log(e, { error: true, url });
       }
@@ -41,7 +46,9 @@ export default class GupyScraper extends ScraperInterface {
     const existentJobIds = existentJobs?.map((cur) =>
       parseInt(cur?.idInPlatform || ''),
     );
-    const filteredJobs = uniqJobs?.filter((cur) => !existentJobIds?.includes(cur?.id));
+    const filteredJobs = uniqJobs?.filter(
+      (cur) => !existentJobIds?.includes(cur?.id),
+    );
     this.log(`Filtered jobs: ${filteredJobs?.length}`);
 
     const jobs = await this.getNewJobsWithDescription(filteredJobs);
@@ -60,7 +67,7 @@ export default class GupyScraper extends ScraperInterface {
       try {
         await page.goto(job?.jobUrl);
         const descriptionOriginal = (
-          await page?.$$eval('section > div', (el) =>
+          await page.$$eval('section > div', (el) =>
             el?.map((cur) => cur?.textContent),
           )
         ).join('\n');

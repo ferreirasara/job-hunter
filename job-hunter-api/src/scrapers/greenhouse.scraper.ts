@@ -13,7 +13,10 @@ export default class GreenhouseScraper extends ScraperInterface {
   }
 
   public async getJobs(): Promise<JobInput[]> {
-    const { browser, page } = await this.getBrowser({ abortScript: false, abortStyle: true });
+    const { browser, page } = await this.getBrowser({
+      abortScript: false,
+      abortStyle: true,
+    });
     this.log('Start');
 
     const urls = await this.getUrls(page);
@@ -30,7 +33,7 @@ export default class GreenhouseScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -42,10 +45,14 @@ export default class GreenhouseScraper extends ScraperInterface {
           await page.goto(url + keyword, { waitUntil: 'networkidle2' });
 
           // each board uses one of the two layouts, which also have links that aren't jobs
-          const links = await page.$$eval('div.col-12 > a, td.cell > a', (el) => el.map((cur) => cur.href));
+          const links = await page.$$eval('div.col-12 > a, td.cell > a', (el) =>
+            el.map((cur) => cur.href),
+          );
           const urls = links.filter((link) => GREENHOUSE_JOB_URL.test(link));
 
-          result?.push(...urls?.map((url) => this.convertUrlToJobInitialData(url)));
+          result?.push(
+            ...urls.map((url) => this.convertUrlToJobInitialData(url)),
+          );
         } catch (e) {
           this.log(e, { error: true, url });
           continue;
@@ -66,12 +73,14 @@ export default class GreenhouseScraper extends ScraperInterface {
         const obj = urls[i];
         await page.goto(obj?.url);
 
-        const title = await page?.$eval(
-          'h1',
+        const title = await page?.$eval('h1', (el) => el?.innerText);
+        const company =
+          obj?.url?.split('greenhouse.io/')?.[1]?.split('/')?.[0] ||
+          'Empresa não informada';
+        const description = await page?.$eval(
+          'div.job__description.body',
           (el) => el?.innerText,
         );
-        const company = obj?.url?.split('greenhouse.io/')?.[1]?.split('/')?.[0] || 'Empresa não informada';
-        const description = await page?.$eval('div.job__description.body', (el) => el?.innerText);
         const analyzerResponse = analyzeDescription({ title, description });
 
         jobs?.push({

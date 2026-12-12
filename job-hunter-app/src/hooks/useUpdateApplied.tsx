@@ -6,7 +6,13 @@ export const useUpdateApplied = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ uuid, applied }: { uuid: string, applied: boolean }) => {
+    mutationFn: async ({
+      uuid,
+      applied,
+    }: {
+      uuid: string;
+      applied: boolean;
+    }) => {
       const secretToken = localStorage?.getItem(LOCAL_STORAGE_SECRET_TOKEN_KEY);
 
       const response = await fetch(`${API_URL}/job/` + uuid + '/applied', {
@@ -30,7 +36,9 @@ export const useUpdateApplied = () => {
       queryClient.invalidateQueries({ queryKey: ['jobs'] });
     },
     onError: (error) => {
-      message.error(`Erro ao atualizar o status de candidatura: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      message.error(
+        `Erro ao atualizar o status de candidatura: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      );
     },
-  })
+  });
 };

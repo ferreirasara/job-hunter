@@ -22,7 +22,7 @@ type TestCase = {
 const doTestCases = (testCases: TestCase[]) => {
   for (const testCase of testCases) {
     it(`should identify ${testCase?.cases?.length} ${testCase?.type} cases`, () => {
-      for (const test of testCase?.cases) {
+      for (const test of testCase.cases) {
         expect(stringContainsAny(test?.str, test?.regex)).toBe(test?.toBe);
       }
     });
@@ -33,12 +33,18 @@ describe('test SKILLS_REGEX cases', () => {
   const testCases = [
     {
       type: 'APOLLO',
-      cases: [{ str: 'apollo graphql', regex: SKILLS_REGEX.APOLLO, toBe: true }],
+      cases: [
+        { str: 'apollo graphql', regex: SKILLS_REGEX.APOLLO, toBe: true },
+      ],
     },
     {
       type: 'ACCESSIBILITY',
       cases: [
-        { str: 'acessibilidade', regex: SKILLS_REGEX.ACCESSIBILITY, toBe: true },
+        {
+          str: 'acessibilidade',
+          regex: SKILLS_REGEX.ACCESSIBILITY,
+          toBe: true,
+        },
         { str: 'wcag', regex: SKILLS_REGEX.ACCESSIBILITY, toBe: true },
       ],
     },
@@ -83,7 +89,11 @@ describe('test SKILLS_REGEX cases', () => {
     {
       type: 'CERTIFICATIONS',
       cases: [
-        { str: 'certificacoes relevante', regex: SKILLS_REGEX.CERTIFICATIONS, toBe: true },
+        {
+          str: 'certificacoes relevante',
+          regex: SKILLS_REGEX.CERTIFICATIONS,
+          toBe: true,
+        },
         { str: 'certificado', regex: SKILLS_REGEX.CERTIFICATIONS, toBe: false },
       ],
     },
@@ -100,27 +110,41 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'CODE_MAINTAINABILITY',
-      cases: [{ str: 'eslint', regex: SKILLS_REGEX.CODE_MAINTAINABILITY, toBe: true }],
+      cases: [
+        { str: 'eslint', regex: SKILLS_REGEX.CODE_MAINTAINABILITY, toBe: true },
+      ],
     },
     {
       type: 'CODE_REVIEW',
-      cases: [{ str: 'code review', regex: SKILLS_REGEX.CODE_REVIEW, toBe: true }],
+      cases: [
+        { str: 'code review', regex: SKILLS_REGEX.CODE_REVIEW, toBe: true },
+      ],
     },
     {
       type: 'COLLABORATIVE_TOOLS',
       cases: [
         { str: 'notion', regex: SKILLS_REGEX.COLLABORATIVE_TOOLS, toBe: true },
-        { str: 'ferramentas colaborativas', regex: SKILLS_REGEX.COLLABORATIVE_TOOLS, toBe: true },
+        {
+          str: 'ferramentas colaborativas',
+          regex: SKILLS_REGEX.COLLABORATIVE_TOOLS,
+          toBe: true,
+        },
       ],
     },
     {
       type: 'CLEAN_CODE',
-      cases: [{ str: 'clean code', regex: SKILLS_REGEX.CLEAN_CODE, toBe: true }],
+      cases: [
+        { str: 'clean code', regex: SKILLS_REGEX.CLEAN_CODE, toBe: true },
+      ],
     },
     {
       type: 'CYBER_SECURITY',
       cases: [
-        { str: 'cybersecurity', regex: SKILLS_REGEX.CYBER_SECURITY, toBe: true },
+        {
+          str: 'cybersecurity',
+          regex: SKILLS_REGEX.CYBER_SECURITY,
+          toBe: true,
+        },
         { str: 'pentest', regex: SKILLS_REGEX.CYBER_SECURITY, toBe: true },
       ],
     },
@@ -148,7 +172,9 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'DESIGN_SYSTEM',
-      cases: [{ str: 'design system', regex: SKILLS_REGEX.DESIGN_SYSTEM, toBe: true }],
+      cases: [
+        { str: 'design system', regex: SKILLS_REGEX.DESIGN_SYSTEM, toBe: true },
+      ],
     },
     {
       type: 'DJANGO',
@@ -167,7 +193,13 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'ELASTIC_SEARCH',
-      cases: [{ str: 'elastic search', regex: SKILLS_REGEX.ELASTIC_SEARCH, toBe: true }],
+      cases: [
+        {
+          str: 'elastic search',
+          regex: SKILLS_REGEX.ELASTIC_SEARCH,
+          toBe: true,
+        },
+      ],
     },
     {
       type: 'ELECTRON',
@@ -206,8 +238,16 @@ describe('test SKILLS_REGEX cases', () => {
     {
       type: 'FRONTEND_BUILD_TOOLS',
       cases: [
-        { str: 'webpack', regex: SKILLS_REGEX.FRONTEND_BUILD_TOOLS, toBe: true },
-        { str: 'ferramentas de build', regex: SKILLS_REGEX.FRONTEND_BUILD_TOOLS, toBe: true },
+        {
+          str: 'webpack',
+          regex: SKILLS_REGEX.FRONTEND_BUILD_TOOLS,
+          toBe: true,
+        },
+        {
+          str: 'ferramentas de build',
+          regex: SKILLS_REGEX.FRONTEND_BUILD_TOOLS,
+          toBe: true,
+        },
       ],
     },
     {
@@ -231,7 +271,11 @@ describe('test SKILLS_REGEX cases', () => {
       cases: [
         { str: 'gemini', regex: SKILLS_REGEX.AI_AGENTS, toBe: true },
         { str: 'gpt', regex: SKILLS_REGEX.AI_AGENTS, toBe: true },
-        { str: 'ia voltada ao desenvolvimento', regex: SKILLS_REGEX.AI_AGENTS, toBe: true },
+        {
+          str: 'ia voltada ao desenvolvimento',
+          regex: SKILLS_REGEX.AI_AGENTS,
+          toBe: true,
+        },
         { str: 'ferramenta de ia', regex: SKILLS_REGEX.AI_AGENTS, toBe: true },
       ],
     },
@@ -791,7 +835,11 @@ describe('test SKILLS_REGEX cases', () => {
       type: 'ARTIFICIAL_INTELLIGENCE',
       cases: [
         { str: 'nlp', regex: SKILLS_REGEX.ARTIFICIAL_INTELLIGENCE, toBe: true },
-        { str: 'watson', regex: SKILLS_REGEX.ARTIFICIAL_INTELLIGENCE, toBe: true },
+        {
+          str: 'watson',
+          regex: SKILLS_REGEX.ARTIFICIAL_INTELLIGENCE,
+          toBe: true,
+        },
       ],
     },
     {
@@ -799,7 +847,11 @@ describe('test SKILLS_REGEX cases', () => {
       cases: [
         { str: 'oauth', regex: SKILLS_REGEX.AUTHENTICATION, toBe: true },
         { str: 'jwt', regex: SKILLS_REGEX.AUTHENTICATION, toBe: true },
-        { str: 'authentication', regex: SKILLS_REGEX.AUTHENTICATION, toBe: true },
+        {
+          str: 'authentication',
+          regex: SKILLS_REGEX.AUTHENTICATION,
+          toBe: true,
+        },
         { str: 'autenticacao', regex: SKILLS_REGEX.AUTHENTICATION, toBe: true },
       ],
     },
@@ -814,7 +866,11 @@ describe('test SKILLS_REGEX cases', () => {
       cases: [
         { str: 'tech lead', regex: SKILLS_REGEX.TECH_LEAD, toBe: true },
         { str: 'team lead', regex: SKILLS_REGEX.TECH_LEAD, toBe: true },
-        { str: 'gerenciar a equipe', regex: SKILLS_REGEX.TECH_LEAD, toBe: true },
+        {
+          str: 'gerenciar a equipe',
+          regex: SKILLS_REGEX.TECH_LEAD,
+          toBe: true,
+        },
       ],
     },
     {
@@ -836,7 +892,11 @@ describe('test SKILLS_REGEX cases', () => {
       type: 'GOLANG',
       cases: [
         { str: 'golang', regex: SKILLS_REGEX.GOLANG, toBe: true },
-        { str: 'desenvolvimento com go', regex: SKILLS_REGEX.GOLANG, toBe: true },
+        {
+          str: 'desenvolvimento com go',
+          regex: SKILLS_REGEX.GOLANG,
+          toBe: true,
+        },
       ],
     },
     {
@@ -849,7 +909,11 @@ describe('test SKILLS_REGEX cases', () => {
     {
       type: 'INTEGRATIONS',
       cases: [
-        { str: 'integracoes com servicos de terceiros', regex: SKILLS_REGEX.INTEGRATIONS, toBe: true },
+        {
+          str: 'integracoes com servicos de terceiros',
+          regex: SKILLS_REGEX.INTEGRATIONS,
+          toBe: true,
+        },
       ],
     },
     {
@@ -869,7 +933,9 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'LIGHTHOUSE',
-      cases: [{ str: 'lighthouse', regex: SKILLS_REGEX.LIGHTHOUSE, toBe: true }],
+      cases: [
+        { str: 'lighthouse', regex: SKILLS_REGEX.LIGHTHOUSE, toBe: true },
+      ],
     },
     {
       type: 'LINUX',
@@ -888,7 +954,13 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'MICRO_FRONTENDS',
-      cases: [{ str: 'micro frontends', regex: SKILLS_REGEX.MICRO_FRONTENDS, toBe: true }],
+      cases: [
+        {
+          str: 'micro frontends',
+          regex: SKILLS_REGEX.MICRO_FRONTENDS,
+          toBe: true,
+        },
+      ],
     },
     {
       type: 'NETWORK',
@@ -899,7 +971,9 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'OBJECTIVE_C',
-      cases: [{ str: 'objective-c', regex: SKILLS_REGEX.OBJECTIVE_C, toBe: true }],
+      cases: [
+        { str: 'objective-c', regex: SKILLS_REGEX.OBJECTIVE_C, toBe: true },
+      ],
     },
     {
       type: 'ORM',
@@ -917,22 +991,44 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'PAYMENT_INTEGRATIONS',
-      cases: [{ str: 'gateway de pagamento', regex: SKILLS_REGEX.PAYMENT_INTEGRATIONS, toBe: true }],
+      cases: [
+        {
+          str: 'gateway de pagamento',
+          regex: SKILLS_REGEX.PAYMENT_INTEGRATIONS,
+          toBe: true,
+        },
+      ],
     },
     {
       type: 'PIXEL_PERFECT',
-      cases: [{ str: 'pixel-perfect', regex: SKILLS_REGEX.PIXEL_PERFECT, toBe: true }],
+      cases: [
+        { str: 'pixel-perfect', regex: SKILLS_REGEX.PIXEL_PERFECT, toBe: true },
+      ],
     },
     {
       type: 'PRODUCT_MANAGER',
       cases: [
-        { str: 'product manager', regex: SKILLS_REGEX.PRODUCT_MANAGER, toBe: true },
-        { str: 'product owner', regex: SKILLS_REGEX.PRODUCT_MANAGER, toBe: true },
+        {
+          str: 'product manager',
+          regex: SKILLS_REGEX.PRODUCT_MANAGER,
+          toBe: true,
+        },
+        {
+          str: 'product owner',
+          regex: SKILLS_REGEX.PRODUCT_MANAGER,
+          toBe: true,
+        },
       ],
     },
     {
       type: 'PROGRAMMING_LOGIC',
-      cases: [{ str: 'logica de programacao', regex: SKILLS_REGEX.PROGRAMMING_LOGIC, toBe: true }],
+      cases: [
+        {
+          str: 'logica de programacao',
+          regex: SKILLS_REGEX.PROGRAMMING_LOGIC,
+          toBe: true,
+        },
+      ],
     },
     {
       type: 'PROTOTYPING',
@@ -954,7 +1050,9 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'REACT_ROUTER',
-      cases: [{ str: 'react router', regex: SKILLS_REGEX.REACT_ROUTER, toBe: true }],
+      cases: [
+        { str: 'react router', regex: SKILLS_REGEX.REACT_ROUTER, toBe: true },
+      ],
     },
     {
       type: 'REASONML',
@@ -966,7 +1064,9 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'SALESFORCE',
-      cases: [{ str: 'salesforce', regex: SKILLS_REGEX.SALESFORCE, toBe: true }],
+      cases: [
+        { str: 'salesforce', regex: SKILLS_REGEX.SALESFORCE, toBe: true },
+      ],
     },
     {
       type: 'SAP',
@@ -997,13 +1097,23 @@ describe('test SKILLS_REGEX cases', () => {
     {
       type: 'SITE_RENDERING',
       cases: [
-        { str: 'server-side rendering', regex: SKILLS_REGEX.SITE_RENDERING, toBe: true },
+        {
+          str: 'server-side rendering',
+          regex: SKILLS_REGEX.SITE_RENDERING,
+          toBe: true,
+        },
         { str: 'ssr', regex: SKILLS_REGEX.SITE_RENDERING, toBe: true },
       ],
     },
     {
       type: 'SPA',
-      cases: [{ str: 'single page applications', regex: SKILLS_REGEX.SPA, toBe: true }],
+      cases: [
+        {
+          str: 'single page applications',
+          regex: SKILLS_REGEX.SPA,
+          toBe: true,
+        },
+      ],
     },
     {
       type: 'SPANISH',
@@ -1052,7 +1162,9 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'UTILITY_LIBRARY',
-      cases: [{ str: 'lodash', regex: SKILLS_REGEX.UTILITY_LIBRARY, toBe: true }],
+      cases: [
+        { str: 'lodash', regex: SKILLS_REGEX.UTILITY_LIBRARY, toBe: true },
+      ],
     },
     {
       type: 'UX',
@@ -1068,7 +1180,9 @@ describe('test SKILLS_REGEX cases', () => {
     },
     {
       type: 'WINDOWS_FORMS',
-      cases: [{ str: 'windows forms', regex: SKILLS_REGEX.WINDOWS_FORMS, toBe: true }],
+      cases: [
+        { str: 'windows forms', regex: SKILLS_REGEX.WINDOWS_FORMS, toBe: true },
+      ],
     },
     {
       type: 'WORDPRESS',
@@ -1081,9 +1195,21 @@ describe('test SKILLS_REGEX cases', () => {
       type: 'INTERNATIONALIZATION',
       cases: [
         { str: 'i18n', regex: SKILLS_REGEX.INTERNATIONALIZATION, toBe: true },
-        { str: 'internationalization', regex: SKILLS_REGEX.INTERNATIONALIZATION, toBe: true },
-        { str: 'internacionalizacao', regex: SKILLS_REGEX.INTERNATIONALIZATION, toBe: true },
-        { str: 'internacional', regex: SKILLS_REGEX.INTERNATIONALIZATION, toBe: false },
+        {
+          str: 'internationalization',
+          regex: SKILLS_REGEX.INTERNATIONALIZATION,
+          toBe: true,
+        },
+        {
+          str: 'internacionalizacao',
+          regex: SKILLS_REGEX.INTERNATIONALIZATION,
+          toBe: true,
+        },
+        {
+          str: 'internacional',
+          regex: SKILLS_REGEX.INTERNATIONALIZATION,
+          toBe: false,
+        },
       ],
     },
     {
@@ -1751,7 +1877,7 @@ describe('test TYPES_REGEX cases', () => {
       type: 'HYBRID',
       cases: [
         { str: 'hibrido', regex: TYPES_REGEX.HYBRID, toBe: true },
-        { str: 'perfil hibrido', regex: TYPES_REGEX.HYBRID, toBe: false }
+        { str: 'perfil hibrido', regex: TYPES_REGEX.HYBRID, toBe: false },
       ],
     },
     {
@@ -1783,7 +1909,11 @@ describe('test SENIORITY_REGEX cases', () => {
         { str: 'junior', regex: SENIORITY_REGEX.JUNIOR, toBe: true },
         { str: 'estagiario', regex: SENIORITY_REGEX.JUNIOR, toBe: true },
         { str: 'jr', regex: SENIORITY_REGEX.JUNIOR, toBe: true },
-        { str: 'estagio do produto', regex: SENIORITY_REGEX.JUNIOR, toBe: false },
+        {
+          str: 'estagio do produto',
+          regex: SENIORITY_REGEX.JUNIOR,
+          toBe: false,
+        },
       ],
     },
     {
@@ -1847,11 +1977,20 @@ describe('test EXPERIENCE_REGEX cases', () => {
   });
 
   it('should use the highest requirement when there are many', () => {
-    expect(getYears('2+ years of experience with node.\n5+ years of software development experience')).toBe(5);
+    expect(
+      getYears(
+        '2+ years of experience with node.\n5+ years of software development experience',
+      ),
+    ).toBe(5);
   });
 
   it('should get years of experience from the title', () => {
-    expect(getYearsOfExperienceBasedOnDescription({ title: 'developer (5+ years of experience)', description: '' })).toBe(5);
+    expect(
+      getYearsOfExperienceBasedOnDescription({
+        title: 'developer (5+ years of experience)',
+        description: '',
+      }),
+    ).toBe(5);
   });
 
   it.each([

@@ -27,20 +27,25 @@ export default class WeWorkRemotelyScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
     try {
-      await page.goto('https://weworkremotely.com/categories/remote-front-end-programming-jobs', {
-        waitUntil: 'networkidle2',
-      });
+      await page.goto(
+        'https://weworkremotely.com/categories/remote-front-end-programming-jobs',
+        {
+          waitUntil: 'networkidle2',
+        },
+      );
       const allUrls: string[] = await page?.$$eval(
         'a.listing-link--unlocked',
         (el) => el?.map((cur) => cur?.href),
       );
 
-      const urls: JobInitialData[] = allUrls.map((url) => this.convertUrlToJobInitialData(url));
+      const urls: JobInitialData[] = allUrls.map((url) =>
+        this.convertUrlToJobInitialData(url),
+      );
 
       return urls;
     } catch (e) {
@@ -60,7 +65,10 @@ export default class WeWorkRemotelyScraper extends ScraperInterface {
         const obj = urls[i];
         await page.goto(obj?.url, { waitUntil: 'domcontentloaded' });
         const title = await page?.$eval('h1', (el) => el?.innerText);
-        const company = await page?.$eval('div.lis-container__job__sidebar__companyDetails__info__title > h3', (el) => el?.innerText);
+        const company = await page?.$eval(
+          'div.lis-container__job__sidebar__companyDetails__info__title > h3',
+          (el) => el?.innerText,
+        );
         const descriptionOriginal = await page?.$$eval(
           'section.lis-container__job > div.lis-container__job__content',
           (el) => el?.map((cur) => cur?.innerText)?.join('\n\n'),

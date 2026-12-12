@@ -7,7 +7,13 @@ export const useImportJob = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ platform, url }: { platform: JobPlatform, url: string }): Promise<number> => {
+    mutationFn: async ({
+      platform,
+      url,
+    }: {
+      platform: JobPlatform;
+      url: string;
+    }): Promise<number> => {
       const secretToken = localStorage?.getItem(LOCAL_STORAGE_SECRET_TOKEN_KEY);
 
       const response = await fetch(`${API_URL}/import-job`, {
@@ -30,12 +36,16 @@ export const useImportJob = () => {
       if (data > 0) {
         message.success('Vaga importada com sucesso');
       } else {
-        message.info('A vaga não foi importada. Confira se a vaga já existe ou se os dados estão corretos.');
+        message.info(
+          'A vaga não foi importada. Confira se a vaga já existe ou se os dados estão corretos.',
+        );
       }
       queryClient.invalidateQueries();
     },
     onError: (error) => {
-      message.error(`Falha ao importar a vaga: ${error instanceof Error ? error.message : 'Unknown error'}`);
+      message.error(
+        `Falha ao importar a vaga: ${error instanceof Error ? error.message : 'Unknown error'}`,
+      );
     },
-  })
+  });
 };

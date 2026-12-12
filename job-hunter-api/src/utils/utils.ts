@@ -1,6 +1,11 @@
 import { flatten, uniq } from 'lodash';
 import { HTTPRequest } from 'puppeteer';
-import { JobInput, JobSkill, UnwantedJobResponse, UnwantedReason } from '../@types/types';
+import {
+  JobInput,
+  JobSkill,
+  UnwantedJobResponse,
+  UnwantedReason,
+} from '../@types/types';
 import {
   BENEFITS_REGEX,
   EXPERIENCE_REGEX,
@@ -47,7 +52,7 @@ export const convertStrToArray = (str: string): string[] => {
   return uniq(str?.split(',')?.map((cur) => cur?.trim()));
 };
 
-export function orderObjectsByField<T extends Record<string, any>>(
+export function orderObjectsByField<T extends object>(
   objs: T[],
   field: keyof T,
   ascending?: boolean,
@@ -784,16 +789,14 @@ export const addMarkdown = (str: string, toMark: RegExp[]) => {
         const regexGlobal = new RegExp(regex, 'g');
         newString = newString?.replace(regexGlobal, `\`${strFound}\``);
       }
-    } catch (e) {
+    } catch {
       continue;
     }
   }
   return newString;
 };
 
-export const sendMessageToTelegram = async (
-  messageToSend: string,
-) => {
+export const sendMessageToTelegram = async (messageToSend: string) => {
   if (!process.env.TELEGRAM_BOT_TOKEN) return;
 
   await fetch(
@@ -849,8 +852,12 @@ export const getNumberFromString = (str: string): number | undefined => {
 };
 
 // the rules always write the flag together with its reason, so a mismatch means someone toggled it by hand
-export const isUnwantedSetByHand = (job: { unwanted?: boolean; unwantedReason?: UnwantedReason | null }): boolean =>
-  job.unwantedReason === UnwantedReason.MANUAL || !!job.unwanted !== !!job.unwantedReason;
+export const isUnwantedSetByHand = (job: {
+  unwanted?: boolean;
+  unwantedReason?: UnwantedReason | null;
+}): boolean =>
+  job.unwantedReason === UnwantedReason.MANUAL ||
+  !!job.unwanted !== !!job.unwantedReason;
 
 export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
   if (job.applied || job.discarded) return { unwanted: false };
@@ -866,7 +873,12 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
     /\bqa\b/,
   ];
   const unwantedCompanyKeywords = ['bairesdev', 'jobgether'];
-  const unwantedDescriptionKeywords = ['telemarketing', 'us-based', 'us based', 'vaga hibrida'];
+  const unwantedDescriptionKeywords = [
+    'telemarketing',
+    'us-based',
+    'us based',
+    'vaga hibrida',
+  ];
   const unwantedSkillsInTitleKeywords = [
     SKILLS_REGEX.ANGULAR,
     SKILLS_REGEX.VUE,
@@ -885,25 +897,29 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
 
   const isUnwantedByTitle: UnwantedJobResponse = {
     unwanted: stringContainsAny(title, unwantedTitleRegex),
-    reason: UnwantedReason.UNWANTED_TITLE_KEYWORD
+    reason: UnwantedReason.UNWANTED_TITLE_KEYWORD,
   };
   if (isUnwantedByTitle.unwanted) return isUnwantedByTitle;
 
   const isUnwantedByCompany: UnwantedJobResponse = {
     unwanted: unwantedCompanyKeywords?.some((cur) => company?.includes(cur)),
-    reason: UnwantedReason.UNWANTED_COMPANY_KEYWORD
+    reason: UnwantedReason.UNWANTED_COMPANY_KEYWORD,
   };
   if (isUnwantedByCompany.unwanted) return isUnwantedByCompany;
 
   const isUnwantedByDescription: UnwantedJobResponse = {
-    unwanted: unwantedDescriptionKeywords?.some((cur) => description?.includes(cur)),
-    reason: UnwantedReason.UNWANTED_DESCRIPTION_KEYWORD
+    unwanted: unwantedDescriptionKeywords?.some((cur) =>
+      description?.includes(cur),
+    ),
+    reason: UnwantedReason.UNWANTED_DESCRIPTION_KEYWORD,
   };
   if (isUnwantedByDescription.unwanted) return isUnwantedByDescription;
 
   const isUnwantedBySkillsInTitle: UnwantedJobResponse = {
-    unwanted: unwantedSkillsInTitleKeywords?.some((cur) => stringContainsAny(title, cur)),
-    reason: UnwantedReason.UNWANTED_TITLE_KEYWORD
+    unwanted: unwantedSkillsInTitleKeywords?.some((cur) =>
+      stringContainsAny(title, cur),
+    ),
+    reason: UnwantedReason.UNWANTED_TITLE_KEYWORD,
   };
   if (isUnwantedBySkillsInTitle.unwanted) return isUnwantedBySkillsInTitle;
 
@@ -911,7 +927,8 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
     unwanted: !job?.skills?.includes(JobSkill.REACT),
     reason: UnwantedReason.MISSING_REACT_SKILL,
   };
-  if (isUnwantedByMissingReactSkill.unwanted) return isUnwantedByMissingReactSkill;
+  if (isUnwantedByMissingReactSkill.unwanted)
+    return isUnwantedByMissingReactSkill;
 
   return { unwanted: false };
 };
@@ -926,7 +943,7 @@ export const getJobRegex = (job: JobOpportunity): string[] => {
   const benefitsRegex = benefits?.map((cur) => BENEFITS_REGEX[cur]);
   const hiringRegimeRegex =
     HIRING_REGIMES_REGEX[
-    job?.hiringRegime as keyof typeof HIRING_REGIMES_REGEX
+      job?.hiringRegime as keyof typeof HIRING_REGIMES_REGEX
     ];
   const seniorityRegex =
     SENIORITY_REGEX[job?.seniority as keyof typeof SENIORITY_REGEX];
@@ -955,16 +972,21 @@ export const formatDateHour = (date: string): string => {
 };
 
 // removing these without a line break would glue the surrounding words together
-const BLOCK_TAGS_REGEX = /<\/?(address|article|aside|blockquote|br|dd|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>/gi;
+const BLOCK_TAGS_REGEX =
+  /<\/?(address|article|aside|blockquote|br|dd|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|table|tbody|td|tfoot|th|thead|tr|ul)\b[^>]*>/gi;
 
 export const removeHtmlTags = (html: string): string => {
   return html.replace(BLOCK_TAGS_REGEX, '\n').replace(/<[^>]*>/g, '');
-}
+};
 
 export const formSolidesUrl = (id: number | string, title: string) => {
-  return `https://vagas.solides.com.br/vaga/${id}/${encodeURIComponent((title).toLowerCase()).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/\s+/g, '-')}`
-}
+  return `https://vagas.solides.com.br/vaga/${id}/${encodeURIComponent(title.toLowerCase()).replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/\s+/g, '-')}`;
+};
 
 export const capitalize = (str: string): string => {
-  return str.replace(/-/g, ' ').split(' ').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+  return str
+    .replace(/-/g, ' ')
+    .split(' ')
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
 };

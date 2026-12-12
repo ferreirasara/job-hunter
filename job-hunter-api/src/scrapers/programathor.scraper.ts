@@ -31,7 +31,7 @@ export default class ProgramathorScraper extends ScraperInterface {
   }
 
   private async getUrls(page: Page): Promise<JobInitialData[]> {
-    if (!!this.initialUrl) {
+    if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
@@ -42,7 +42,9 @@ export default class ProgramathorScraper extends ScraperInterface {
         const urls: string[] = await page?.$$eval('div.cell-list > a', (el) =>
           el?.map((cur) => cur?.href),
         );
-        result?.push(...urls?.map((url) => this.convertUrlToJobInitialData(url)));
+        result?.push(
+          ...urls.map((url) => this.convertUrlToJobInitialData(url)),
+        );
       } catch (e) {
         this.log(e, { error: true });
         continue;
@@ -67,8 +69,10 @@ export default class ProgramathorScraper extends ScraperInterface {
             'span.text-16.border-red.border-radius-4.padding-xs-full.color-red',
             (el) => el?.innerText,
           );
-          if (!!expired) continue;
-        } catch { }
+          if (expired) continue;
+        } catch {
+          // the element only exists on expired jobs
+        }
 
         const title = await page?.$eval(
           'div.container > h1',

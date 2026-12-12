@@ -20,7 +20,10 @@ import TramposScraper from './trampos.scraper';
 import VagasScraper from './vagas.scraper';
 import WeWorkRemotelyScraper from './weworkremotely.scraper';
 
-export const runScrapers = async (scrapersToRun: JobPlatform | 'all', initialUrl?: string): Promise<number> => {
+export const runScrapers = async (
+  scrapersToRun: JobPlatform | 'all',
+  initialUrl?: string,
+): Promise<number> => {
   let totalJobs = 0;
   let jobsSavedCount = 0;
   let unwantedJobsCount = 0;
@@ -37,7 +40,10 @@ export const runScrapers = async (scrapersToRun: JobPlatform | 'all', initialUrl
     } catch (e) {
       // a single platform run reports the failure to its caller
       if (!runAll) throw e;
-      console.log(`[${scraper.constructor.name}] failed, skipping to the next scraper`, e);
+      console.log(
+        `[${scraper.constructor.name}] failed, skipping to the next scraper`,
+        e,
+      );
     }
   };
 
@@ -45,68 +51,105 @@ export const runScrapers = async (scrapersToRun: JobPlatform | 'all', initialUrl
   const runAll = scrapersToRun === 'all';
 
   if (scrapersToRun === JobPlatform.STARTUP || runAll) {
-    await runScraper(new StartupScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new StartupScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.GUPY || runAll) {
-    await runScraper(new GupyScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new GupyScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
-
   if (scrapersToRun === JobPlatform.LINKEDIN || runAll) {
-    await runScraper(new LinkedinScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new LinkedinScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.PROGRAMATHOR || runAll) {
-    await runScraper(new ProgramathorScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new ProgramathorScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.REMOTAR || runAll) {
-    await runScraper(new RemotarScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new RemotarScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.TRAMPOS || runAll) {
-    await runScraper(new TramposScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new TramposScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.VAGAS || runAll) {
-    await runScraper(new VagasScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new VagasScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.DIVULGA_VAGAS || runAll) {
-    await runScraper(new DivulgaVagasScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new DivulgaVagasScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.COODESH || runAll) {
-    await runScraper(new CoodeshScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new CoodeshScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.SOLIDES || runAll) {
-    await runScraper(new SolidesScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new SolidesScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.WE_WORK_REMOTELY || runAll) {
-    await runScraper(new WeWorkRemotelyScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new WeWorkRemotelyScraper({
+        initialUrl: !runAll ? initialUrl : undefined,
+      }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.REMOTEOK || runAll) {
-    await runScraper(new RemoteOkScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new RemoteOkScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.REMOTIFYEUROPE || runAll) {
-    await runScraper(new RemotifyEuropeScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new RemotifyEuropeScraper({
+        initialUrl: !runAll ? initialUrl : undefined,
+      }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.INHIRE || runAll) {
-    await runScraper(new InhireScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new InhireScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.FRONTENDBR || runAll) {
-    await runScraper(new FrontendBrScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new FrontendBrScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.REMOTEROCKETSHIP || runAll) {
-    await runScraper(new RemoteRocketshipScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new RemoteRocketshipScraper({
+        initialUrl: !runAll ? initialUrl : undefined,
+      }),
+    );
   }
 
   // if (scrapersToRun === JobPlatform.QUICKIN || runAll) {
@@ -115,11 +158,15 @@ export const runScrapers = async (scrapersToRun: JobPlatform | 'all', initialUrl
   // }
 
   if (scrapersToRun === JobPlatform.GREENHOUSE || runAll) {
-    await runScraper(new GreenhouseScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new GreenhouseScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   if (scrapersToRun === JobPlatform.RECRUTEI || runAll) {
-    await runScraper(new RecruteiScraper({ initialUrl: !runAll ? initialUrl : undefined }));
+    await runScraper(
+      new RecruteiScraper({ initialUrl: !runAll ? initialUrl : undefined }),
+    );
   }
 
   // if (scrapersToRun === JobPlatform.BUSCO_JOBS || runAll) {
@@ -128,18 +175,24 @@ export const runScrapers = async (scrapersToRun: JobPlatform | 'all', initialUrl
   // }
 
   const end = new Date();
-  const durationInMinutes = ((end.getTime() - start.getTime()) / 60000).toFixed(2);
+  const durationInMinutes = ((end.getTime() - start.getTime()) / 60000).toFixed(
+    2,
+  );
 
   if (totalJobs > 0) {
     console.log(`\n\n\x1b[43m Total jobs: ${totalJobs} \x1b[0m`);
     console.log(`\n\x1b[43m Number of saved jobs: ${jobsSavedCount} \x1b[0m`);
-    console.log(`\x1b[43m Number of unwanted jobs: ${unwantedJobsCount} \x1b[0m`);
+    console.log(
+      `\x1b[43m Number of unwanted jobs: ${unwantedJobsCount} \x1b[0m`,
+    );
     console.log(`\x1b[43m Scraping duration: ${durationInMinutes} min \x1b[0m`);
 
     if (jobsSavedCount > 0) {
-      await sendMessageToTelegram(`Scrapers executed!\n\nNumber of total jobs: ${totalJobs}\nNumber of saved jobs: ${jobsSavedCount}\nNumber of unwanted jobs: ${unwantedJobsCount}\n\nScraping duration: ${durationInMinutes} min`);
+      await sendMessageToTelegram(
+        `Scrapers executed!\n\nNumber of total jobs: ${totalJobs}\nNumber of saved jobs: ${jobsSavedCount}\nNumber of unwanted jobs: ${unwantedJobsCount}\n\nScraping duration: ${durationInMinutes} min`,
+      );
     }
   }
 
   return totalJobs;
-}
+};

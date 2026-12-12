@@ -10,17 +10,13 @@ interface UnwantedButtonProps {
   onFinish: () => void;
 }
 
-const UnwantedButton = ({
-  uuid,
-  job,
-  onFinish,
-}: UnwantedButtonProps) => {
+const UnwantedButton = ({ uuid, job, onFinish }: UnwantedButtonProps) => {
   const { mutateAsync, isPending } = useUpdateUnwanted();
   const handleSetAsUnwanted = useCallback(async () => {
     if (!uuid) return;
     await mutateAsync({ uuid, unwanted: !job?.unwanted });
     onFinish?.();
-  }, [onFinish, uuid]);
+  }, [job?.unwanted, mutateAsync, onFinish, uuid]);
 
   return (
     <Button

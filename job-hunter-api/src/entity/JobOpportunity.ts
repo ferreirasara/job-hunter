@@ -1,5 +1,16 @@
-import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
-import { JobHiringRegime, JobType, JobSeniority, UnwantedReason, JobPlatform } from '../@types/types';
+import {
+  Column,
+  CreateDateColumn,
+  Entity,
+  PrimaryGeneratedColumn,
+} from 'typeorm';
+import {
+  JobHiringRegime,
+  JobType,
+  JobSeniority,
+  UnwantedReason,
+  JobPlatform,
+} from '../@types/types';
 
 @Entity()
 export class JobOpportunity {

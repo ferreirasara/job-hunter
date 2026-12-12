@@ -1,5 +1,23 @@
-import { BarChartOutlined, CopyOutlined, FilePdfOutlined, FilterOutlined, LinkOutlined, MoreOutlined, PlayCircleOutlined, ReloadOutlined, UploadOutlined } from '@ant-design/icons';
-import { Alert, Button, Divider, Dropdown, MenuProps, message, Space } from 'antd';
+import {
+  BarChartOutlined,
+  CopyOutlined,
+  FilePdfOutlined,
+  FilterOutlined,
+  LinkOutlined,
+  MoreOutlined,
+  PlayCircleOutlined,
+  ReloadOutlined,
+  UploadOutlined,
+} from '@ant-design/icons';
+import {
+  Alert,
+  Button,
+  Divider,
+  Dropdown,
+  MenuProps,
+  message,
+  Space,
+} from 'antd';
 import { useCallback, useEffect, useState } from 'react';
 import { NavLink, Navigate } from 'react-router-dom';
 import DetailsDrawer from '../components/DetailsDrawer';
@@ -18,18 +36,15 @@ export default function Root() {
   const [detailsDrawerOpen, setDetailsDrawerOpen] = useState<boolean>(false);
   const [filtersDrawerOpen, setFiltersDrawerOpen] = useState<boolean>(false);
   const [importJobModalOpen, setImportJobModalOpen] = useState<boolean>(false);
-  const setLimit = useFilters(useShallow(state => state.setLimit));
+  const setLimit = useFilters(useShallow((state) => state.setLimit));
   const [messageApi, contextHolder] = message.useMessage();
 
   const { data, isLoading, error, refetch } = useGetJobs();
 
-  const handleSeeDetails = useCallback(
-    (uuid: string) => {
-      setSelectedJobUuid(uuid);
-      setDetailsDrawerOpen(true);
-    },
-    [data],
-  );
+  const handleSeeDetails = useCallback((uuid: string) => {
+    setSelectedJobUuid(uuid);
+    setDetailsDrawerOpen(true);
+  }, []);
 
   const onCloseDrawer = useCallback(() => {
     setDetailsDrawerOpen(false);
@@ -38,7 +53,7 @@ export default function Root() {
 
   useEffect(() => {
     setLimit(calcLimit());
-  }, []);
+  }, [setLimit]);
 
   const { mutateAsync } = useRunScrapers();
   const handleRunScrapers = useCallback(async () => {
@@ -48,7 +63,7 @@ export default function Root() {
       type: 'success',
       duration: 10,
     });
-  }, [messageApi]);
+  }, [messageApi, mutateAsync]);
 
   const handleCopyCoverLetter = useCallback(() => {
     navigator.clipboard.writeText(COVER_LETTER);
@@ -57,16 +72,12 @@ export default function Root() {
       type: 'success',
       duration: 10,
     });
-  }, []);
+  }, [messageApi]);
 
   const items: MenuProps['items'] = [
     {
       key: 'stats',
-      label: (
-        <NavLink to="/stats">
-          Ver estatísticas
-        </NavLink>
-      ),
+      label: <NavLink to="/stats">Ver estatísticas</NavLink>,
       icon: <BarChartOutlined />,
     },
     {
@@ -89,17 +100,41 @@ export default function Root() {
     },
     {
       key: 'online-curriculum-en',
-      label: <a href="https://ferreirasara.github.io/curriculum-vitae/" target='_blank'>Currículo on-line (en)</a>,
+      label: (
+        <a
+          href="https://ferreirasara.github.io/curriculum-vitae/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Currículo on-line (en)
+        </a>
+      ),
       icon: <LinkOutlined />,
     },
     {
       key: 'online-curriculum-pt-br',
-      label: <a href="https://ferreirasara.github.io/curriculum-vitae/index-pt-br/" target='_blank'>Currículo on-line (pt-br)</a>,
+      label: (
+        <a
+          href="https://ferreirasara.github.io/curriculum-vitae/index-pt-br/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Currículo on-line (pt-br)
+        </a>
+      ),
       icon: <LinkOutlined />,
     },
     {
       key: 'online-curriculum-pdf',
-      label: <a href="https://github.com/ferreirasara/curriculum-vitae/blob/a692d9cb7cc3558410e31d169fa051b1fb46a636/curriculum-vitae-sara-ferreira.pdf" target='_blank'>Currículo on-line em pdf</a>,
+      label: (
+        <a
+          href="https://github.com/ferreirasara/curriculum-vitae/blob/a692d9cb7cc3558410e31d169fa051b1fb46a636/curriculum-vitae-sara-ferreira.pdf"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Currículo on-line em pdf
+        </a>
+      ),
       icon: <FilePdfOutlined />,
     },
   ];
@@ -121,10 +156,7 @@ export default function Root() {
           >
             Filtrar vagas
           </Button>
-          <Button
-            icon={<ReloadOutlined />}
-            onClick={() => refetch()}
-          >
+          <Button icon={<ReloadOutlined />} onClick={() => refetch()}>
             Recarregar
           </Button>
           <Dropdown menu={{ items }}>

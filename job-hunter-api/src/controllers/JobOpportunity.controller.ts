@@ -6,7 +6,17 @@ import {
   LessThanOrEqual,
   MoreThanOrEqual,
 } from 'typeorm';
-import { JobBenefit, JobHiringRegime, JobInput, JobPlatform, JobSeniority, JobSkill, JobType, UnwantedJobResponse, UnwantedReason } from '../@types/types';
+import {
+  JobBenefit,
+  JobHiringRegime,
+  JobInput,
+  JobPlatform,
+  JobSeniority,
+  JobSkill,
+  JobType,
+  UnwantedJobResponse,
+  UnwantedReason,
+} from '../@types/types';
 import { AppDataSource } from '../data-source';
 import { JobOpportunity } from '../entity/JobOpportunity';
 import { getJobRegex } from '../utils/utils';
@@ -21,39 +31,70 @@ const getOrderBy = (
   if (!orderByField) return { createdAt: 'DESC', ...tiebreaker };
 
   if (orderByField === 'createdAt')
-    return { createdAt: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
+    return {
+      createdAt: orderByOrder === 'ascend' ? 'ASC' : 'DESC',
+      ...tiebreaker,
+    };
   if (orderByField === 'platform')
-    return { platform: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
+    return {
+      platform: orderByOrder === 'ascend' ? 'ASC' : 'DESC',
+      ...tiebreaker,
+    };
   if (orderByField === 'company')
-    return { company: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
+    return {
+      company: orderByOrder === 'ascend' ? 'ASC' : 'DESC',
+      ...tiebreaker,
+    };
   if (orderByField === 'title')
     return { title: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
   if (orderByField === 'type')
     return { type: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
   if (orderByField === 'hiringRegime')
-    return { hiringRegime: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
+    return {
+      hiringRegime: orderByOrder === 'ascend' ? 'ASC' : 'DESC',
+      ...tiebreaker,
+    };
   if (orderByField === 'skills')
-    return { skills: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
+    return {
+      skills: orderByOrder === 'ascend' ? 'ASC' : 'DESC',
+      ...tiebreaker,
+    };
   if (orderByField === 'totalRating')
-    return { totalRating: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
+    return {
+      totalRating: orderByOrder === 'ascend' ? 'ASC' : 'DESC',
+      ...tiebreaker,
+    };
   if (orderByField === 'seniority')
-    return { seniority: orderByOrder === 'ascend' ? 'ASC' : 'DESC', ...tiebreaker };
+    return {
+      seniority: orderByOrder === 'ascend' ? 'ASC' : 'DESC',
+      ...tiebreaker,
+    };
   if (orderByField === 'yearsOfExperience')
-    return { yearsOfExperience: { direction: orderByOrder === 'ascend' ? 'ASC' : 'DESC', nulls: 'LAST' }, ...tiebreaker };
+    return {
+      yearsOfExperience: {
+        direction: orderByOrder === 'ascend' ? 'ASC' : 'DESC',
+        nulls: 'LAST',
+      },
+      ...tiebreaker,
+    };
 
   return { createdAt: 'DESC', ...tiebreaker };
 };
 
 export default class JobOpportunityController {
-  public static async insert(
-    jobInput: JobInput,
-  ): Promise<{ success: boolean; uuid?: string; message?: 'Duplicated' | string }> {
+  public static async insert(jobInput: JobInput): Promise<{
+    success: boolean;
+    uuid?: string;
+    message?: 'Duplicated' | string;
+  }> {
     const existentJob = await AppDataSource.manager.findOne(JobOpportunity, {
       where: {
         company: jobInput.company,
         title: jobInput.title,
         idInPlatform: jobInput.idInPlatform,
-        createdAt: MoreThanOrEqual(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)), // Check for jobs created in the last 30 days
+        createdAt: MoreThanOrEqual(
+          new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+        ), // Check for jobs created in the last 30 days
       },
     });
 
@@ -74,7 +115,8 @@ export default class JobOpportunityController {
       newJob.hiringRegime = jobInput.hiringRegime;
       newJob.skillsRating = jobInput.skillsRating;
       newJob.benefitsRating = jobInput.benefitsRating;
-      newJob.totalRating = (jobInput?.skillsRating || 0) + (jobInput?.benefitsRating || 0);
+      newJob.totalRating =
+        (jobInput?.skillsRating || 0) + (jobInput?.benefitsRating || 0);
       newJob.applied = jobInput.applied || false;
       newJob.discarded = jobInput.discarded || false;
       newJob.unwanted = jobInput.unwanted || false;
@@ -131,20 +173,26 @@ export default class JobOpportunityController {
       delete where.unwanted;
     }
 
-    if (args?.platformFilter) where.platform = ILike<JobPlatform>(args?.platformFilter);
+    if (args?.platformFilter)
+      where.platform = ILike<JobPlatform>(args?.platformFilter);
     if (args?.typeFilter) where.type = ILike<JobType>(args?.typeFilter);
-    if (args?.hiringRegimeFilter) where.hiringRegime = ILike<JobHiringRegime>(args?.hiringRegimeFilter);
+    if (args?.hiringRegimeFilter)
+      where.hiringRegime = ILike<JobHiringRegime>(args?.hiringRegimeFilter);
     if (args?.skillFilter) where.skills = ILike(`%${args?.skillFilter}%`);
     if (args?.benefitFilter) where.benefits = ILike(`%${args?.benefitFilter}%`);
     if (args?.titleFilter) where.title = ILike(`%${args?.titleFilter}%`);
     if (args?.companyFilter) where.company = ILike(`%${args?.companyFilter}%`);
-    if (args?.seniorityFilter) where.seniority = ILike<JobSeniority>(args?.seniorityFilter);
+    if (args?.seniorityFilter)
+      where.seniority = ILike<JobSeniority>(args?.seniorityFilter);
     const minYears = args?.minYearsOfExperienceFilter;
     const maxYears = args?.maxYearsOfExperienceFilter;
     // jobs without years of experience are left out when any of these filters is set
-    if (minYears !== undefined && maxYears !== undefined) where.yearsOfExperience = Between(minYears, maxYears);
-    else if (minYears !== undefined) where.yearsOfExperience = MoreThanOrEqual(minYears);
-    else if (maxYears !== undefined) where.yearsOfExperience = LessThanOrEqual(maxYears);
+    if (minYears !== undefined && maxYears !== undefined)
+      where.yearsOfExperience = Between(minYears, maxYears);
+    else if (minYears !== undefined)
+      where.yearsOfExperience = MoreThanOrEqual(minYears);
+    else if (maxYears !== undefined)
+      where.yearsOfExperience = LessThanOrEqual(maxYears);
     if (args?.lastDaysFilter) {
       const date = new Date();
       date.setDate(date.getDate() - args?.lastDaysFilter);
@@ -155,7 +203,10 @@ export default class JobOpportunityController {
       skip: (args?.page || 0) * (args?.limit || 10),
       take: args?.limit,
       where,
-      order: getOrderBy(args?.orderByField || 'createdAt', args?.orderByOrder || 'descend'),
+      order: getOrderBy(
+        args?.orderByField || 'createdAt',
+        args?.orderByOrder || 'descend',
+      ),
     });
 
     const jobsWithRegex = jobs?.map((job) => ({
@@ -183,8 +234,12 @@ export default class JobOpportunityController {
       data: jobsWithRegex,
       minRating,
       maxRating,
-      allSkills: Object.keys(JobSkill)?.sort((a, b) => (a || '')?.localeCompare(b || '')),
-      allBenefits: Object.keys(JobBenefit)?.sort((a, b) => (a || '')?.localeCompare(b || '')),
+      allSkills: Object.keys(JobSkill)?.sort((a, b) =>
+        (a || '')?.localeCompare(b || ''),
+      ),
+      allBenefits: Object.keys(JobBenefit)?.sort((a, b) =>
+        (a || '')?.localeCompare(b || ''),
+      ),
     };
   }
 
@@ -284,7 +339,10 @@ export default class JobOpportunityController {
     return response?.affected && response?.affected > 0;
   }
 
-  public static async updateHiringRegime(uuid: string, hiringRegime: JobHiringRegime) {
+  public static async updateHiringRegime(
+    uuid: string,
+    hiringRegime: JobHiringRegime,
+  ) {
     const response = await AppDataSource.manager.update(JobOpportunity, uuid, {
       hiringRegime,
     });
@@ -298,7 +356,10 @@ export default class JobOpportunityController {
     return response?.affected && response?.affected > 0;
   }
 
-  public static async updateYearsOfExperience(uuid: string, yearsOfExperience: number | null) {
+  public static async updateYearsOfExperience(
+    uuid: string,
+    yearsOfExperience: number | null,
+  ) {
     const response = await AppDataSource.manager.update(JobOpportunity, uuid, {
       yearsOfExperience,
     });
@@ -319,7 +380,10 @@ export default class JobOpportunityController {
     return response?.affected && response?.affected > 0;
   }
 
-  public static async updateUnwantedByRules(uuid: string, { unwanted, reason }: UnwantedJobResponse) {
+  public static async updateUnwantedByRules(
+    uuid: string,
+    { unwanted, reason }: UnwantedJobResponse,
+  ) {
     const response = await AppDataSource.manager.update(JobOpportunity, uuid, {
       unwanted,
       // null clears the reason of a job that is no longer unwanted, undefined would keep it
@@ -387,20 +451,16 @@ export default class JobOpportunityController {
         select: { uuid: true },
         where: { recused: true, numberOfInterviews: 0 },
       });
-    const sumOfNumberOfInterviews = await AppDataSource.manager.sum(
-      JobOpportunity,
-      'numberOfInterviews',
-      { applied: true },
-    ) || 0;
-    const sumOfNumberOfTests = await AppDataSource.manager.sum(
-      JobOpportunity,
-      'numberOfTests',
-      { applied: true },
-    ) || 0;
-    const sumOfTotalRatings = await AppDataSource.manager.sum(
-      JobOpportunity,
-      'totalRating',
-    ) || 0;
+    const sumOfNumberOfInterviews =
+      (await AppDataSource.manager.sum(JobOpportunity, 'numberOfInterviews', {
+        applied: true,
+      })) || 0;
+    const sumOfNumberOfTests =
+      (await AppDataSource.manager.sum(JobOpportunity, 'numberOfTests', {
+        applied: true,
+      })) || 0;
+    const sumOfTotalRatings =
+      (await AppDataSource.manager.sum(JobOpportunity, 'totalRating')) || 0;
 
     return {
       jobsPerPlatform: jobsPerPlatform
