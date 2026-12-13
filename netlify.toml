@@ -1,0 +1,12 @@
+# The build runs from the root because that is where the workspaces' lockfile is.
+# These values override the ones set in the Netlify UI.
+[build]
+  base = "/"
+  command = "npm run build:app"
+  publish = "job-hunter-app/build"
+  # exit code 0 skips the build: only the app and the shared files matter here
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- job-hunter-app package.json package-lock.json netlify.toml"
+
+[build.environment]
+  # the install covers the API too, but Chrome is only used by the scrapers
+  PUPPETEER_SKIP_DOWNLOAD = "true"

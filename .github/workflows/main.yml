@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+env:
+  # no job opens a browser
+  PUPPETEER_SKIP_DOWNLOAD: true
+
 jobs:
   format:
     runs-on: ubuntu-latest
@@ -14,27 +18,22 @@ jobs:
       - uses: actions/setup-node@v3
         with:
           node-version: 24.x
-      - run: npm install
+      - run: npm ci
       - run: npm run format:check
 
   lint-app:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./job-hunter-app
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
           node-version: 24.x
-      - run: npm install
-      - run: npm run lint
+      - run: npm ci
+      - run: npm run lint -w job-hunter-app
+      - run: npm run build:app
 
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./job-hunter-api
     strategy:
       matrix:
         node-version: [24.x]
@@ -45,7 +44,7 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: ${{ matrix.node-version }}
-      - run: npm install
-      - run: npm run lint
-      - run: npm run build
+      - run: npm ci
+      - run: npm run lint -w job-hunter-api
+      - run: npm run build:api
       - run: npm test

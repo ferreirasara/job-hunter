@@ -4,39 +4,34 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Job Hunter is a personal job-search dashboard: scrapers collect listings from many job boards, a regex analyzer tags and scores them, they are stored in PostgreSQL, and a React UI is used to review and track them. There are two independent npm projects, `job-hunter-api` and `job-hunter-app`; the root `package.json` only holds Prettier and the pre-commit hook, and is not a workspace. Run commands from inside the corresponding folder; the API loads `.env` from its working directory.
+Job Hunter is a personal job-search dashboard: scrapers collect listings from many job boards, a regex analyzer tags and scores them, they are stored in PostgreSQL, and a React UI is used to review and track them. It is an npm workspaces monorepo with two projects, `job-hunter-api` and `job-hunter-app`; the root also holds Prettier and the pre-commit hook. There is a single `package-lock.json`, in the root: add dependencies with `npm install <package> -w <project>`, from the root.
 
 ## Commands
 
-### API (`job-hunter-api`)
+Run from the root. Each root script delegates to the project's own script, with the project's folder as the working directory (the API loads `.env` from there).
 
 ```bash
+npm install                            # both projects
 npm run start:api                      # Express on http://localhost:8080 (ts-node, no watch)
 npm run start:scrapers                 # all scrapers
 npm run start:scrapers -- GREENHOUSE   # one platform (JobPlatform value)
 npm run start:analyzer -- update-jobs  # a maintenance task is required (see index.analyzer.ts)
-npm run build                          # tsc
-npm test                               # Jest
-npx jest src/analyzer/regex.test.ts    # single file
-npx jest -t "isUnwantedJob"            # tests matching a name
-```
-
-### App (`job-hunter-app`)
-
-```bash
-npm start        # Vite on http://localhost:3000
-npm run build    # tsc && vite build
+npm run start:app                      # Vite on http://localhost:3000
+npm run build                          # both; build:api (tsc) and build:app (tsc && vite build) for one
+npm test                               # Jest (API)
+npm test -- src/analyzer/regex.test.ts # single file
+npm test -- -t "isUnwantedJob"         # tests matching a name
 ```
 
 The app has no test script, and Vitest is not installed despite the `test` block in `vite.config.ts`.
 
-CI (`.github/workflows/main.yml`) runs the format check, lint for both projects, and `npm run build` and `npm test` for the API, on Node 24. The API needs Node 22.12 or newer, since `puppeteer` is ESM-only.
+CI (`.github/workflows/main.yml`) runs the format check, lint and build for both projects, and the API tests, on Node 24. The API needs Node 22.12 or newer, since `puppeteer` is ESM-only.
 
 ### Lint and formatting
 
 ```bash
-npm run format    # from the root: Prettier on the whole repository (format:check only verifies)
-npm run lint      # from the API or the app: ESLint, where warnings also fail (lint:fix to fix)
+npm run format    # Prettier on the whole repository (format:check only verifies)
+npm run lint      # ESLint on both projects, where warnings also fail (lint:fix to fix)
 ```
 
 Prettier has a single version and config (`.prettierrc.json`), both in the root. ESLint has one flat config per project. `--fix` (and so the hook) removes unused imports; other unused code only fails the lint. The Husky pre-commit hook runs lint-staged, which uses the `.lintstagedrc.json` closest to each staged file.
@@ -45,6 +40,10 @@ Prettier has a single version and config (`.prettierrc.json`), both in the root.
 
 - `job-hunter-api/.env`: `DB_HOST`, `DB_PORT`, `DB_USERNAME`, `DB_PASSWORD`, `DB_DATABASE`, `SECRET_TOKEN`, optional `TELEGRAM_BOT_TOKEN`, and `DB_SYNCHRONIZE`. There are no migrations: the schema only follows entity changes when `DB_SYNCHRONIZE=true`.
 - `job-hunter-app/.env`: `VITE_APP_API_BASE_URL`.
+
+## Deploy
+
+Both deploy from `main` and build from the root. The API is on Render, configured in its dashboard (the values are in the README; there is no `render.yaml`). The app is on Netlify, configured in `netlify.toml`. Renaming a root script or a project folder means updating both.
 
 ## Architecture
 
