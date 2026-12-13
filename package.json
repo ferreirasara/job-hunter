@@ -2,8 +2,24 @@
   "name": "job-hunter",
   "private": true,
   "license": "MIT",
+  "workspaces": [
+    "job-hunter-api",
+    "job-hunter-app"
+  ],
   "scripts": {
     "prepare": "husky",
+    "start:api": "npm run start:api -w job-hunter-api --",
+    "start:api:prod": "npm run start:api:prod -w job-hunter-api --",
+    "start:scrapers": "npm run start:scrapers -w job-hunter-api --",
+    "start:analyzer": "npm run start:analyzer -w job-hunter-api --",
+    "start:app": "npm start -w job-hunter-app --",
+    "build": "npm run build --workspaces",
+    "build:api": "npm run build -w job-hunter-api --",
+    "build:app": "npm run build -w job-hunter-app --",
+    "preview:app": "npm run preview -w job-hunter-app --",
+    "test": "npm test -w job-hunter-api --",
+    "lint": "npm run lint --workspaces",
+    "lint:fix": "npm run lint:fix --workspaces",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },

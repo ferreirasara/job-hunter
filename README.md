@@ -2,7 +2,7 @@
 
 Job Hunter is a personal job-search dashboard that collects job listings from multiple platforms, analyzes them for skills and benefits, stores them in PostgreSQL, and provides a React UI for reviewing, filtering, applying, discarding, and tracking opportunities.
 
-The repository is split into two TypeScript projects:
+The repository is an npm workspaces monorepo with two TypeScript projects:
 
 - `job-hunter-api`: Express API, PostgreSQL persistence with TypeORM, job scrapers, and job analysis.
 - `job-hunter-app`: Vite + React frontend for browsing jobs and viewing application statistics.
@@ -40,7 +40,8 @@ The repository is split into two TypeScript projects:
 .
 |-- job-hunter-api/     # Backend API, scrapers, analyzer, database entities
 |-- job-hunter-app/     # Frontend React application
-|-- package.json       # Prettier and the pre-commit hook
+|-- netlify.toml        # Frontend deploy
+|-- package.json        # npm workspaces, commands, Prettier and the pre-commit hook
 |-- LICENSE
 `-- README.md
 ```
@@ -51,24 +52,25 @@ The repository is split into two TypeScript projects:
 - PostgreSQL
 - A PostgreSQL database created for the app
 
-## Commit Hook Setup
+## Installation
 
-From the repository root, once per clone:
+From the repository root:
 
 ```bash
 npm install
 ```
 
-This installs Prettier and a pre-commit hook that runs ESLint (with `--fix`) and Prettier on the staged files. The commit is blocked if a lint error remains. The hook uses each project's own ESLint, so install the dependencies of both projects too.
+The two projects are npm workspaces, so this single command installs the dependencies of both, with one `package-lock.json` in the root. It also sets up a pre-commit hook that runs ESLint (with `--fix`) and Prettier on the staged files. The commit is blocked if a lint error remains.
+
+To add a dependency to one of the projects, also from the root:
+
+```bash
+npm install <package> -w job-hunter-api
+```
+
+All the commands below run from the root.
 
 ## Backend Setup
-
-From the API directory:
-
-```bash
-cd job-hunter-api
-npm install
-```
 
 Create `job-hunter-api/.env`:
 
@@ -104,13 +106,6 @@ http://localhost:8080
 
 ## Frontend Setup
 
-From the app directory:
-
-```bash
-cd job-hunter-app
-npm install
-```
-
 Create `job-hunter-app/.env`:
 
 ```env
@@ -120,7 +115,7 @@ VITE_APP_API_BASE_URL=http://localhost:8080
 Start the frontend:
 
 ```bash
-npm start
+npm run start:app
 ```
 
 Vite will print the local URL, usually:
@@ -133,39 +128,53 @@ When you open the app, sign in with the same value configured as `SECRET_TOKEN` 
 
 ## Common Commands
 
-### API
+From the repository root:
 
 ```bash
-cd job-hunter-api
-
+# API
 npm run start:api        # Start the API in development mode
+npm run start:api:prod   # Start the compiled API (after build:api)
 npm run start:scrapers   # Run all job scrapers
 npm run start:scrapers -- GREENHOUSE   # Run a single platform
 npm run start:analyzer -- update-jobs  # Re-run job analysis on stored jobs
-npm run build            # Compile TypeScript
+npm run build:api        # Compile TypeScript
 npm test                 # Run Jest tests
+
+# App
+npm run start:app        # Start Vite dev server
+npm run build:app        # Type-check and build for production
+npm run preview:app      # Preview the production build locally
+
+# Both projects
+npm run build            # Build the API and the app
 npm run lint             # Check linting
 npm run lint:fix         # Fix linting issues
+npm run format           # Format the whole repository with Prettier
+npm run format:check     # Check formatting without changing files
 ```
 
-### App
+Any script of a single project can be run with `-w`, for example `npm run lint -w job-hunter-app`. The commands also work from inside each project's folder, using that project's own script names.
 
-```bash
-cd job-hunter-app
+## Deployment
 
-npm start        # Start Vite dev server
-npm run build    # Type-check and build for production
-npm run preview  # Preview the production build locally
-npm run lint     # Check linting
-npm run lint:fix # Fix linting issues
-```
+Both services build from the repository root, where the lockfile is, and deploy from `main`.
 
-### Formatting (repository root)
+### API (Render)
 
-```bash
-npm run format        # Format the whole repository with Prettier
-npm run format:check  # Check formatting without changing files
-```
+Configured in the Render dashboard (Settings):
+
+| Setting                        | Value                                                                    |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| Root Directory                 | (empty)                                                                  |
+| Build Command                  | `npm ci -w job-hunter-api --include-workspace-root && npm run build:api` |
+| Start Command                  | `npx puppeteer browsers install chrome && npm run start:api:prod`        |
+| Build Filters > Included Paths | `job-hunter-api/**`, `package.json`, `package-lock.json`                 |
+
+The variables from `job-hunter-api/.env` are set in the Environment tab.
+
+### App (Netlify)
+
+Configured in `netlify.toml`, which overrides the build settings in the Netlify UI. Only `VITE_APP_API_BASE_URL` is set in the UI.
 
 ## API Routes
 
