@@ -163,14 +163,14 @@ Both services build from the repository root, where the lockfile is, and deploy 
 
 Configured in the Render dashboard (Settings):
 
-| Setting                        | Value                                                                    |
-| ------------------------------ | ------------------------------------------------------------------------ |
-| Root Directory                 | (empty)                                                                  |
-| Build Command                  | `npm ci -w job-hunter-api --include-workspace-root && npm run build:api` |
-| Start Command                  | `npx puppeteer browsers install chrome && npm run start:api:prod`        |
-| Build Filters > Included Paths | `job-hunter-api/**`, `package.json`, `package-lock.json`                 |
+| Setting                        | Value                                                                                                             |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| Root Directory                 | (empty)                                                                                                           |
+| Build Command                  | `npm ci -w job-hunter-api --include-workspace-root && npx puppeteer browsers install chrome && npm run build:api` |
+| Start Command                  | `npm run start:api:prod`                                                                                          |
+| Build Filters > Included Paths | `job-hunter-api/**`, `package.json`, `package-lock.json`                                                          |
 
-The variables from `job-hunter-api/.env` are set in the Environment tab.
+The variables from `job-hunter-api/.env` are set in the Environment tab. It also needs `PUPPETEER_CACHE_DIR=/opt/render/project/src/.cache/puppeteer`: Chrome is installed during the build, and Render only keeps files inside the project folder at runtime. Installing it in the start command would download it again every time the service wakes up.
 
 ### App (Netlify)
 
