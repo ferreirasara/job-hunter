@@ -389,6 +389,17 @@ export default class JobOpportunityController {
     return jobs;
   }
 
+  public static async getExistingIdsFromPlatform(
+    platform: JobPlatform,
+  ): Promise<Set<string>> {
+    // only the id, since loading the descriptions of every job is expensive
+    const jobs = await AppDataSource.manager.find(JobOpportunity, {
+      select: { idInPlatform: true },
+      where: { platform },
+    });
+    return new Set(jobs.map((job) => job.idInPlatform || ''));
+  }
+
   public static async getStats(): Promise<StatsResponse> {
     const jobsPerPlatform: { platform: string; count: string }[] =
       await AppDataSource.manager.query(

@@ -158,6 +158,8 @@ npm run format:check     # Check formatting without changing files
 
 The API uses the compiled `job-hunter-shared`, and its scripts compile it before running, so `build:shared` is rarely needed by hand. With the API already running, restart it to pick up a change. The app reads the TypeScript source directly.
 
+Each `start:scrapers` run also saves its output to a new file in `job-hunter-api/logs` (ignored by git), named with the date and time it started. Runs triggered through the API are not saved there.
+
 Any script of a single project can be run with `-w`, for example `npm run lint -w job-hunter-app`. The commands also work from inside each project's folder, using that project's own script names.
 
 ## Deployment

@@ -15,13 +15,12 @@ import { uniqBy, uniqWith } from 'lodash';
 puppeteer.use(StealthPlugin());
 
 type LogOptions = {
-  color?: string;
   error?: boolean;
   url?: string;
 };
 
 export default abstract class ScraperInterface {
-  protected platform: JobPlatform;
+  public readonly platform: JobPlatform;
   protected initialUrl?: string;
   private browser?: Browser;
 
@@ -94,17 +93,13 @@ export default abstract class ScraperInterface {
     }
   }
 
-  protected log(message: unknown, options: LogOptions = {}) {
+  public log(message: unknown, options: LogOptions = {}) {
     const timestamp = formatDateHour(new Date().toISOString());
     const logMessage = options.error
       ? `${String(message)}. ${options.url || ''}`
       : String(message);
-    const plainLog = `[${this.platform}] [${timestamp}] ${logMessage}`;
-    const consoleLog = options.color
-      ? `${options.color}${plainLog}\x1b[0m`
-      : plainLog;
 
-    console.log(consoleLog);
+    console.log(`[${this.platform}] [${timestamp}] ${logMessage}`);
   }
 
   public async saveJobs(): Promise<SaveJobsResponse> {
@@ -151,9 +146,6 @@ export default abstract class ScraperInterface {
         unwantedJobsCount++;
         this.log(
           `Unwanted job: ${job.title} (${job.company}). Reason: ${unwantedResponse?.reason || 'N/A'}`,
-          {
-            color: '\x1b[34m',
-          },
         );
       }
     }
@@ -172,13 +164,11 @@ export default abstract class ScraperInterface {
   protected async filterJobs(
     jobs: JobInitialData[],
   ): Promise<JobInitialData[]> {
-    const existentJobs = await JobOpportunityController.getAllJobsFromPlatform(
-      this.platform,
-    );
-    const existentJobsIds = existentJobs?.map((cur) => cur?.idInPlatform);
+    const existingIds =
+      await JobOpportunityController.getExistingIdsFromPlatform(this.platform);
 
     return uniqBy(jobs, 'idInPlatform')?.filter(
-      (cur) => !existentJobsIds?.includes(cur?.idInPlatform),
+      (cur) => !existingIds.has(cur?.idInPlatform),
     );
   }
 }
