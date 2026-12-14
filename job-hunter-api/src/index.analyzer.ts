@@ -1,4 +1,4 @@
-import { JobPlatform } from './@types/types';
+import { JobPlatform } from 'job-hunter-shared';
 import { getProgramathorNormalizedSkill } from './analyzer/analyzer';
 import { reanalyzeJob } from './analyzer/reanalyze';
 import JobOpportunityController from './controllers/JobOpportunity.controller';

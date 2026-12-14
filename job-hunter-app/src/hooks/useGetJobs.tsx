@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { JobsResponse } from '../@types/types';
+import { JobsResponse } from 'job-hunter-shared';
 import { API_URL, LOCAL_STORAGE_SECRET_TOKEN_KEY } from '../utils/utils';
 import { useFilters } from '../store/filters.store';
 
@@ -12,7 +12,6 @@ export const useGetJobs = () => {
     hiringRegimeFilter,
     skillFilter,
     benefitFilter,
-    skillsFilter,
     titleFilter,
     companyFilter,
     seniorityFilter,
@@ -38,7 +37,6 @@ export const useGetJobs = () => {
       hiringRegimeFilter,
       skillFilter,
       benefitFilter,
-      skillsFilter,
       titleFilter,
       companyFilter,
       seniorityFilter,
@@ -59,7 +57,6 @@ export const useGetJobs = () => {
       if (limit) searchParams.limit = limit?.toString();
       if (page || page === 0) searchParams.page = page?.toString();
       if (platformFilter) searchParams.platformFilter = platformFilter;
-      if (skillsFilter) searchParams.skillsFilter = skillsFilter;
       if (typeFilter) searchParams.typeFilter = typeFilter;
       if (hiringRegimeFilter)
         searchParams.hiringRegimeFilter = hiringRegimeFilter;

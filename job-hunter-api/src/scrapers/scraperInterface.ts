@@ -1,15 +1,10 @@
 import puppeteer from 'puppeteer-extra';
 import type { Browser } from 'puppeteer';
-import {
-  JobInitialData,
-  JobInput,
-  JobPlatform,
-  SaveJobsResponse,
-} from '../@types/types';
+import { JobPlatform, formatDateHour } from 'job-hunter-shared';
+import { JobInitialData, JobInput, SaveJobsResponse } from '../@types/types';
 import JobOpportunityController from '../controllers/JobOpportunity.controller';
 import {
   capitalize,
-  formatDateHour,
   interceptRequest,
   isUnwantedJob,
   sleep,

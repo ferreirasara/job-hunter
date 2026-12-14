@@ -12,7 +12,6 @@ export const useFilters = create<FiltersState>()(
       hiringRegimeFilter: INITIAL_FILTERS_STATE.hiringRegimeFilter,
       platformFilter: INITIAL_FILTERS_STATE.platformFilter,
       skillFilter: INITIAL_FILTERS_STATE.skillFilter,
-      skillsFilter: INITIAL_FILTERS_STATE.skillsFilter,
       titleFilter: INITIAL_FILTERS_STATE.titleFilter,
       typeFilter: INITIAL_FILTERS_STATE.typeFilter,
       seniorityFilter: INITIAL_FILTERS_STATE.seniorityFilter,

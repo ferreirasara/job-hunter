@@ -1,10 +1,6 @@
 import { Page } from 'puppeteer';
-import {
-  JobInitialData,
-  JobInput,
-  JobPlatform,
-  RecruteiResponse,
-} from '../@types/types';
+import { JobPlatform } from 'job-hunter-shared';
+import { JobInitialData, JobInput, RecruteiResponse } from '../@types/types';
 import { analyzeDescription } from '../analyzer/analyzer';
 import ScraperInterface from './scraperInterface';
 import { RECRUTEI_COMPANIES } from '../urls/urls';

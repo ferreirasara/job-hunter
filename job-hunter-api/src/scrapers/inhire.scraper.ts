@@ -1,12 +1,11 @@
 import { deburr, kebabCase } from 'lodash';
+import { JobPlatform, JobType } from 'job-hunter-shared';
 import {
   InhireJobDetails,
   InhireJobsResponse,
   InhireTenantResponse,
   JobInitialData,
   JobInput,
-  JobPlatform,
-  JobType,
 } from '../@types/types';
 import { analyzeDescription } from '../analyzer/analyzer';
 import ScraperInterface from './scraperInterface';

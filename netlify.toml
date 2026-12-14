@@ -5,7 +5,7 @@
   command = "npm run build:app"
   publish = "job-hunter-app/build"
   # exit code 0 skips the build: only the app and the shared files matter here
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- job-hunter-app package.json package-lock.json netlify.toml"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- job-hunter-app job-hunter-shared package.json package-lock.json netlify.toml"
 
 [build.environment]
   # the install covers the API too, but Chrome is only used by the scrapers

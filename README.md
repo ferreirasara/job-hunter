@@ -2,10 +2,11 @@
 
 Job Hunter is a personal job-search dashboard that collects job listings from multiple platforms, analyzes them for skills and benefits, stores them in PostgreSQL, and provides a React UI for reviewing, filtering, applying, discarding, and tracking opportunities.
 
-The repository is an npm workspaces monorepo with two TypeScript projects:
+The repository is an npm workspaces monorepo with two TypeScript projects and the code they share:
 
 - `job-hunter-api`: Express API, PostgreSQL persistence with TypeORM, job scrapers, and job analysis.
 - `job-hunter-app`: Vite + React frontend for browsing jobs and viewing application statistics.
+- `job-hunter-shared`: enums, skill and benefit ratings, and the types of the API requests and responses.
 
 ## Features
 
@@ -40,6 +41,7 @@ The repository is an npm workspaces monorepo with two TypeScript projects:
 .
 |-- job-hunter-api/     # Backend API, scrapers, analyzer, database entities
 |-- job-hunter-app/     # Frontend React application
+|-- job-hunter-shared/  # Enums, ratings and API types used by both
 |-- netlify.toml        # Frontend deploy
 |-- package.json        # npm workspaces, commands, Prettier and the pre-commit hook
 |-- LICENSE
@@ -60,7 +62,7 @@ From the repository root:
 npm install
 ```
 
-The two projects are npm workspaces, so this single command installs the dependencies of both, with one `package-lock.json` in the root. It also sets up a pre-commit hook that runs ESLint (with `--fix`) and Prettier on the staged files. The commit is blocked if a lint error remains.
+The projects are npm workspaces, so this single command installs the dependencies of all of them, with one `package-lock.json` in the root. It also sets up a pre-commit hook that runs ESLint (with `--fix`) and Prettier on the staged files. The commit is blocked if a lint error remains.
 
 To add a dependency to one of the projects, also from the root:
 
@@ -145,13 +147,16 @@ npm run start:app        # Start Vite dev server
 npm run build:app        # Type-check and build for production
 npm run preview:app      # Preview the production build locally
 
-# Both projects
-npm run build            # Build the API and the app
+# All projects
+npm run build            # Build everything
+npm run build:shared     # Compile job-hunter-shared
 npm run lint             # Check linting
 npm run lint:fix         # Fix linting issues
 npm run format           # Format the whole repository with Prettier
 npm run format:check     # Check formatting without changing files
 ```
+
+The API uses the compiled `job-hunter-shared`, and its scripts compile it before running, so `build:shared` is rarely needed by hand. With the API already running, restart it to pick up a change. The app reads the TypeScript source directly.
 
 Each `start:scrapers` run also saves its output to a new file in `job-hunter-api/logs` (ignored by git), named with the date and time it started. Runs triggered through the API are not saved there.
 
@@ -170,7 +175,7 @@ Configured in the Render dashboard (Settings):
 | Root Directory                 | (empty)                                                                                                           |
 | Build Command                  | `npm ci -w job-hunter-api --include-workspace-root && npx puppeteer browsers install chrome && npm run build:api` |
 | Start Command                  | `npm run start:api:prod`                                                                                          |
-| Build Filters > Included Paths | `job-hunter-api/**`, `package.json`, `package-lock.json`                                                          |
+| Build Filters > Included Paths | `job-hunter-api/**`, `job-hunter-shared/**`, `package.json`, `package-lock.json`                                  |
 
 The variables from `job-hunter-api/.env` are set in the Environment tab. It also needs `PUPPETEER_CACHE_DIR=/opt/render/project/src/.cache/puppeteer`: Chrome is installed during the build, and Render only keeps files inside the project folder at runtime. Installing it in the start command would download it again every time the service wakes up.
 
@@ -227,11 +232,11 @@ Search keywords, and the title filter for the platforms that list every job of a
 job-hunter-api/src/constants/keywords.ts
 ```
 
-Analyzer regex rules and ratings live in:
+Analyzer regex rules, and the ratings of skills and benefits, live in:
 
 ```text
 job-hunter-api/src/analyzer/regex.ts
-job-hunter-api/src/analyzer/ratings.ts
+job-hunter-shared/src/ratings.ts
 ```
 
 Update those files to add job platforms, change search targets, or tune how skills and benefits are detected and scored.

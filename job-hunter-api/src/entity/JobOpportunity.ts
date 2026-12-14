@@ -10,10 +10,11 @@ import {
   JobSeniority,
   UnwantedReason,
   JobPlatform,
-} from '../@types/types';
+  Job,
+} from 'job-hunter-shared';
 
 @Entity()
-export class JobOpportunity {
+export class JobOpportunity implements Omit<Job<Date>, 'regex'> {
   @PrimaryGeneratedColumn('uuid')
   uuid!: string;
 

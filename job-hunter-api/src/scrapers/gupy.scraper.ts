@@ -1,11 +1,10 @@
 import { uniqBy } from 'lodash';
+import { JobPlatform, JobType } from 'job-hunter-shared';
 import {
   GupyData,
   GupyResponse,
   JobInitialData,
   JobInput,
-  JobPlatform,
-  JobType,
 } from '../@types/types';
 import { analyzeDescription } from '../analyzer/analyzer';
 import JobOpportunityController from '../controllers/JobOpportunity.controller';

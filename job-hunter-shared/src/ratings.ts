@@ -1,4 +1,6 @@
-export const SKILL_RATING = {
+import { JobBenefit, JobSkill } from './enums';
+
+export const SKILL_RATING: Record<JobSkill, number> = {
   ACCESSIBILITY: 3,
   AG_GRID: 4,
   AGILE: 4,
@@ -143,7 +145,7 @@ export const SKILL_RATING = {
   WORDPRESS: -5,
 };
 
-export const BENEFITS_RATING = {
+export const BENEFITS_RATING: Record<JobBenefit, number> = {
   ANUAL_BONUS: 1,
   BIRTHDAY_DAYOFF: 1,
   COURSE_HELP: 1,

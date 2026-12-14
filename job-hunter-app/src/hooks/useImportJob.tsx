@@ -1,7 +1,7 @@
 import { message } from 'antd';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { API_URL, LOCAL_STORAGE_SECRET_TOKEN_KEY } from '../utils/utils';
-import { JobPlatform } from '../@types/types';
+import { JobPlatform } from 'job-hunter-shared';
 
 export const useImportJob = () => {
   const queryClient = useQueryClient();

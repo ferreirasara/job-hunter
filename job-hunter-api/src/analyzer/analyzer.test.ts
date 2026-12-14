@@ -10,7 +10,7 @@ import {
   SKILLS_REGEX,
   TYPES_REGEX,
 } from './regex';
-import { JobSeniority, JobSkill, JobType } from '../@types/types';
+import { JobSeniority, JobSkill, JobType } from 'job-hunter-shared';
 
 describe('test getRatingsBasedOnSkillsAndBenefits function', () => {
   it('should ignore skills without a rating instead of zeroing the total', () => {

@@ -1,9 +1,9 @@
+import { JobPlatform } from 'job-hunter-shared';
 import {
   GreenhouseJob,
   GreenhouseResponse,
   JobInitialData,
   JobInput,
-  JobPlatform,
 } from '../@types/types';
 import { decode } from 'html-entities';
 import { analyzeDescription } from '../analyzer/analyzer';

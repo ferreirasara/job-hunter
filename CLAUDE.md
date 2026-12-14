@@ -4,20 +4,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Job Hunter is a personal job-search dashboard: scrapers collect listings from many job boards, a regex analyzer tags and scores them, they are stored in PostgreSQL, and a React UI is used to review and track them. It is an npm workspaces monorepo with two projects, `job-hunter-api` and `job-hunter-app`; the root also holds Prettier and the pre-commit hook. There is a single `package-lock.json`, in the root: add dependencies with `npm install <package> -w <project>`, from the root.
+Job Hunter is a personal job-search dashboard: scrapers collect listings from many job boards, a regex analyzer tags and scores them, they are stored in PostgreSQL, and a React UI is used to review and track them. It is an npm workspaces monorepo with two projects, `job-hunter-api` and `job-hunter-app`, and the code they share, `job-hunter-shared`; the root also holds Prettier and the pre-commit hook. There is a single `package-lock.json`, in the root: add dependencies with `npm install <package> -w <project>`, from the root.
 
 ## Commands
 
 Run from the root. Each root script delegates to the project's own script, with the project's folder as the working directory (the API loads `.env` from there).
 
 ```bash
-npm install                            # both projects
+npm install                            # all projects
 npm run start:api                      # Express on http://localhost:8080 (ts-node, no watch)
 npm run start:scrapers                 # all scrapers
 npm run start:scrapers -- GREENHOUSE   # one platform (JobPlatform value)
 npm run start:analyzer -- update-jobs  # a maintenance task is required (see index.analyzer.ts)
 npm run start:app                      # Vite on http://localhost:3000
-npm run build                          # both; build:api (tsc) and build:app (tsc && vite build) for one
+npm run build                          # all; build:api (tsc), build:app (tsc && vite build) and build:shared for one
 npm test                               # Jest (API)
 npm test -- src/analyzer/regex.test.ts # single file
 npm test -- -t "isUnwantedJob"         # tests matching a name
@@ -25,13 +25,13 @@ npm test -- -t "isUnwantedJob"         # tests matching a name
 
 The app has no test script, and Vitest is not installed despite the `test` block in `vite.config.ts`.
 
-CI (`.github/workflows/main.yml`) runs the format check, lint and build for both projects, and the API tests, on Node 24. The API needs Node 22.12 or newer, since `puppeteer` is ESM-only.
+CI (`.github/workflows/main.yml`) runs the format check, lint and build, and the API tests, on Node 24. The API needs Node 22.12 or newer, since `puppeteer` is ESM-only.
 
 ### Lint and formatting
 
 ```bash
 npm run format    # Prettier on the whole repository (format:check only verifies)
-npm run lint      # ESLint on both projects, where warnings also fail (lint:fix to fix)
+npm run lint      # ESLint on all projects, where warnings also fail (lint:fix to fix)
 ```
 
 Prettier has a single version and config (`.prettierrc.json`), both in the root. ESLint has one flat config per project. `--fix` (and so the hook) removes unused imports; other unused code only fails the lint. The Husky pre-commit hook runs lint-staged, which uses the `.lintstagedrc.json` closest to each staged file.
@@ -43,7 +43,7 @@ Prettier has a single version and config (`.prettierrc.json`), both in the root.
 
 ## Deploy
 
-Both deploy from `main` and build from the root. The API is on Render, configured in its dashboard (the values are in the README; there is no `render.yaml`). The app is on Netlify, configured in `netlify.toml`. Renaming a root script or a project folder means updating both.
+Both deploy from `main` and build from the root. The API is on Render, configured in its dashboard (the values are in the README; there is no `render.yaml`). The app is on Netlify, configured in `netlify.toml`. Renaming a root script or a project folder means updating both. Each one only deploys when a path in its filter changes (Included Paths on Render, `ignore` in `netlify.toml`), and both filters need `job-hunter-shared`.
 
 ## Architecture
 
@@ -61,7 +61,7 @@ Both deploy from `main` and build from the root. The API is on Render, configure
 
 ### Analyzer
 
-- `analyzer/regex.ts` maps each `JobSkill`, `JobBenefit`, type, hiring regime and seniority to a list of regexes; `analyzer/ratings.ts` gives each skill and benefit its score.
+- `analyzer/regex.ts` maps each `JobSkill`, `JobBenefit`, type, hiring regime and seniority to a list of regexes; `ratings.ts`, in `job-hunter-shared`, gives each skill and benefit its score.
 - Text is passed through `removeAccent` before matching, and descriptions are also lowercased (titles are not). Write regexes without accents and with the `i` flag.
 - Defaults when nothing matches: `REMOTE`, `PJ`, `SENIOR`.
 - The unwanted rules are personal preferences hardcoded in `isUnwantedJob` (`utils/utils.ts`), including requiring the `REACT` skill. Applied or discarded jobs are never flagged. The maintenance tasks keep flags toggled by hand: the app's button stores `unwantedReason` as `MANUAL`, and a flag without a reason (or the opposite) counts as manual too (`isUnwantedSetByHand`).
@@ -77,16 +77,17 @@ All routes are defined inline in `index.api.ts`, each comparing the `Authorizati
 
 React Router pages (`/`, `/stats`, `/login`), one TanStack Query hook per API call in `hooks/`, and filters in a Zustand store persisted to localStorage (`filters-storage`). The secret token is kept in localStorage as `secret_token`. UI text is in Portuguese; Ant Design provides the components.
 
-A new filter touches: `FiltersState`/`INITIAL_FILTERS_STATE`, the store, `useGetJobs` (query key and query string), `FiltersDrawer`, the param parsing in `index.api.ts`, and `getAllJobsWithFilter`.
+A new filter touches: `JobsFilters` (shared), `INITIAL_FILTERS_STATE`, the store, `useGetJobs` (query key and query string), `FiltersDrawer`, the param parsing in `index.api.ts`, and `getAllJobsWithFilter`.
 
-### Duplicated definitions to keep in sync
+### Shared code
 
-The two projects share no code:
+`job-hunter-shared` holds what both projects need: the enums (`enums.ts`), the skill and benefit ratings (`ratings.ts`), the types of `GET /jobs` and `GET /stats` (`api.ts`) and `formatDateHour`. Import from `job-hunter-shared`, without redefining or re-exporting. It can't use Node or DOM APIs. Types used by a single project stay in its own `src/@types/types.ts`.
 
-- Enums (`JobPlatform`, `JobType`, etc.) exist in both `src/@types/types.ts` files. The app builds its filter options from its own copy.
-- Skill and benefit ratings in the API's `analyzer/ratings.ts` are copied in the app's `components/MultipleTags.tsx` for tag colors and ordering.
+- Its `exports` serve two formats: the app (`import`) gets the TypeScript source, compiled by Vite, and the API (`require`) gets the CommonJS in `build/`, since production runs on plain `node`. The API's `pre*` scripts compile it; running `jest` or `ts-node` directly does not.
+- `Job` and `JobsResponse` take the type of the dates: `Date` in the API, `string` (default) in the app, after the JSON.
+- The `JobOpportunity` entity implements `Job`, and the ratings are a `Record` of the enums, so a missing column or rating fails the build.
 
-Adding a platform means: both enums, a scraper class, its block in `run.scrapers.ts`, and its URLs in `urls/urls.ts`.
+Adding a platform means: the `JobPlatform` enum, a scraper class, its block in `run.scrapers.ts`, and its URLs in `urls/urls.ts`.
 
 ## Docs
 

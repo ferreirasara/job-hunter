@@ -16,6 +16,7 @@
     "@testing-library/user-event": "^14.6.1",
     "@vitejs/plugin-react": "^6.0.4",
     "antd": "^6.5.2",
+    "job-hunter-shared": "*",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-highlight-words": "^0.21.0",

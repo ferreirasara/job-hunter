@@ -1,5 +1,5 @@
 import './utils/logToFile';
-import { JobPlatform } from './@types/types';
+import { JobPlatform } from 'job-hunter-shared';
 import { AppDataSource } from './data-source';
 import { runScrapers } from './scrapers/run.scrapers';
 

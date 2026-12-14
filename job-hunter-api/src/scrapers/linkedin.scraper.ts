@@ -1,5 +1,6 @@
 import { Page } from 'puppeteer';
-import { JobInitialData, JobInput, JobPlatform } from '../@types/types';
+import { JobPlatform } from 'job-hunter-shared';
+import { JobInitialData, JobInput } from '../@types/types';
 import { analyzeDescription } from '../analyzer/analyzer';
 import { LINKEDIN_URLS } from '../urls/urls';
 import { sleep } from '../utils/utils';
