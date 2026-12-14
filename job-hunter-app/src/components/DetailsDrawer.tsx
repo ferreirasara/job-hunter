@@ -48,7 +48,7 @@ const DetailsDrawer = ({
   const allRegex = useMemo(
     () =>
       selectedJob?.regex?.map(
-        (cur) => new RegExp(cur?.replace('/', '')?.replace('/i', '')),
+        (cur) => new RegExp(cur?.replace('/', '')?.replace('/i', ''), 'i'),
       ),
     [selectedJob?.regex],
   );
