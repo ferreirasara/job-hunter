@@ -3,6 +3,7 @@
   "private": true,
   "license": "MIT",
   "workspaces": [
+    "job-hunter-shared",
     "job-hunter-api",
     "job-hunter-app"
   ],
@@ -14,6 +15,7 @@
     "start:analyzer": "npm run start:analyzer -w job-hunter-api --",
     "start:app": "npm start -w job-hunter-app --",
     "build": "npm run build --workspaces",
+    "build:shared": "npm run build -w job-hunter-shared --",
     "build:api": "npm run build -w job-hunter-api --",
     "build:app": "npm run build -w job-hunter-app --",
     "preview:app": "npm run preview -w job-hunter-app --",

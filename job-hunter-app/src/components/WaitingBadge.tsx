@@ -1,12 +1,9 @@
 import { yellow, orange, red } from '@ant-design/colors';
 import { ExclamationCircleOutlined } from '@ant-design/icons';
 import { Tooltip } from 'antd';
+import { formatDateHour } from 'job-hunter-shared';
 import { memo } from 'react';
-import {
-  formatDateHour,
-  calcDaysSince,
-  getWaitingAlertType,
-} from '../utils/utils';
+import { calcDaysSince, getWaitingAlertType } from '../utils/utils';
 
 interface WaitingBadgeProps {
   createdAt: string | Date;
@@ -47,7 +44,7 @@ const WaitingBadge = ({ createdAt }: WaitingBadgeProps) => {
       title={
         <div>
           <div>Aguardando {daysSince} dias</div>
-          <div>Aplicada em: {formatDateHour(createdAt as string)}</div>
+          <div>Aplicada em: {formatDateHour(createdAt)}</div>
         </div>
       }
     >

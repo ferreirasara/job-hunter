@@ -9,14 +9,16 @@ import {
 import {
   JobBenefit,
   JobHiringRegime,
-  JobInput,
   JobPlatform,
   JobSeniority,
   JobSkill,
   JobType,
-  UnwantedJobResponse,
   UnwantedReason,
-} from '../@types/types';
+  JobsFilters,
+  JobsResponse,
+  StatsResponse,
+} from 'job-hunter-shared';
+import { JobInput, UnwantedJobResponse } from '../@types/types';
 import { AppDataSource } from '../data-source';
 import { JobOpportunity } from '../entity/JobOpportunity';
 import { getJobRegex } from '../utils/utils';
@@ -138,35 +140,16 @@ export default class JobOpportunityController {
     }
   }
 
-  public static async getAllJobsWithFilter(args: {
-    limit?: number;
-    page?: number;
-    platformFilter?: JobPlatform;
-    typeFilter?: JobType;
-    hiringRegimeFilter?: JobHiringRegime;
-    skillFilter?: string;
-    benefitFilter?: string;
-    titleFilter?: string;
-    companyFilter?: string;
-    seniorityFilter?: JobSeniority;
-    minYearsOfExperienceFilter?: number;
-    maxYearsOfExperienceFilter?: number;
-    orderByField?: string;
-    orderByOrder?: string;
-    showOnlyDiscarded?: string;
-    showOnlyRecused?: string;
-    showOnlyApplied?: string;
-    showOnlyUnwanted?: string;
-    showAllJobs?: string;
-    lastDaysFilter?: number;
-  }) {
+  public static async getAllJobsWithFilter(
+    args: JobsFilters,
+  ): Promise<JobsResponse<Date>> {
     const where: FindOptionsWhere<JobOpportunity> = {};
 
-    where.discarded = args?.showOnlyDiscarded === 'true' || false;
-    where.recused = args?.showOnlyRecused === 'true' || false;
-    where.applied = args?.showOnlyApplied === 'true' || false;
-    where.unwanted = args?.showOnlyUnwanted === 'true' || false;
-    if (args?.showAllJobs === 'true') {
+    where.discarded = !!args?.showOnlyDiscarded;
+    where.recused = !!args?.showOnlyRecused;
+    where.applied = !!args?.showOnlyApplied;
+    where.unwanted = !!args?.showOnlyUnwanted;
+    if (args?.showAllJobs) {
       delete where.discarded;
       delete where.recused;
       delete where.applied;
@@ -406,7 +389,7 @@ export default class JobOpportunityController {
     return jobs;
   }
 
-  public static async getStats() {
+  public static async getStats(): Promise<StatsResponse> {
     const jobsPerPlatform: { platform: string; count: string }[] =
       await AppDataSource.manager.query(
         'SELECT platform, COUNT(uuid) FROM job_opportunity WHERE unwanted = false GROUP BY platform',

@@ -1,7 +1,7 @@
 import { describe, it, expect } from '@jest/globals';
 import { reanalyzeJob } from './reanalyze';
 import { isUnwantedSetByHand } from '../utils/utils';
-import { JobPlatform, JobType, UnwantedReason } from '../@types/types';
+import { JobPlatform, JobType, UnwantedReason } from 'job-hunter-shared';
 import { JobOpportunity } from '../entity/JobOpportunity';
 
 const BASE_JOB = {

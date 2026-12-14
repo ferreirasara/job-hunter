@@ -2,11 +2,11 @@ import { CloseCircleOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 import { memo, useCallback } from 'react';
 import { useUpdateRecused } from '../hooks/useUpdateRecused';
-import { JobsTableData } from '../@types/types';
+import { Job } from 'job-hunter-shared';
 
 interface RecusedButtonProps {
   uuid?: string;
-  job?: JobsTableData;
+  job?: Job;
   onFinish: () => void;
 }
 

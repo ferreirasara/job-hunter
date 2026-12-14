@@ -2,11 +2,11 @@ import { CloseCircleOutlined } from '@ant-design/icons';
 import { Button } from 'antd';
 import { memo, useCallback } from 'react';
 import { useUpdateUnwanted } from '../hooks/useUpdateUnwanted';
-import { JobsTableData } from '../@types/types';
+import { Job } from 'job-hunter-shared';
 
 interface UnwantedButtonProps {
   uuid?: string;
-  job?: JobsTableData;
+  job?: Job;
   onFinish: () => void;
 }
 

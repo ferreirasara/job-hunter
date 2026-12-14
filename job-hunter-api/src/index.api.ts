@@ -9,7 +9,8 @@ import {
   JobPlatform,
   JobSeniority,
   JobType,
-} from './@types/types';
+  JobsFilters,
+} from 'job-hunter-shared';
 import { isValidToken } from './utils/utils';
 
 AppDataSource.initialize()
@@ -87,13 +88,14 @@ AppDataSource.initialize()
         maxYearsOfExperienceFilter: maxYearsOfExperienceFilter
           ? parseInt(maxYearsOfExperienceFilter)
           : undefined,
-        showOnlyDiscarded: showOnlyDiscarded || undefined,
-        showOnlyRecused: showOnlyRecused || undefined,
-        showOnlyApplied: showOnlyApplied || undefined,
-        showOnlyUnwanted: showOnlyUnwanted || undefined,
+        showOnlyDiscarded: showOnlyDiscarded === 'true',
+        showOnlyRecused: showOnlyRecused === 'true',
+        showOnlyApplied: showOnlyApplied === 'true',
+        showOnlyUnwanted: showOnlyUnwanted === 'true',
         orderByField: orderByField || undefined,
-        orderByOrder: orderByOrder || undefined,
-        showAllJobs: showAllJobs || undefined,
+        orderByOrder: (orderByOrder ||
+          undefined) as JobsFilters['orderByOrder'],
+        showAllJobs: showAllJobs === 'true',
         lastDaysFilter: lastDaysFilter ? parseInt(lastDaysFilter) : undefined,
       });
       res.send(result);

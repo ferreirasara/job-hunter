@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { JobsResponse } from '../@types/types';
+import { JobsResponse } from 'job-hunter-shared';
 import { API_URL, LOCAL_STORAGE_SECRET_TOKEN_KEY } from '../utils/utils';
 import { useFilters } from '../store/filters.store';
 

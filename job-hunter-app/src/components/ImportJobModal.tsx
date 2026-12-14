@@ -1,7 +1,7 @@
 import { Form, Input, Select } from 'antd';
 import { PLATFORM_OPTIONS } from '../utils/constants';
 import Modal from 'antd/es/modal/Modal';
-import { JobPlatform } from '../@types/types';
+import { JobPlatform } from 'job-hunter-shared';
 import { useImportJob } from '../hooks/useImportJob';
 import { useCallback, useState } from 'react';
 

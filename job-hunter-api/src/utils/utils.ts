@@ -1,12 +1,8 @@
 import { decode } from 'html-entities';
 import { flatten, uniq } from 'lodash';
 import { HTTPRequest } from 'puppeteer';
-import {
-  JobInput,
-  JobSkill,
-  UnwantedJobResponse,
-  UnwantedReason,
-} from '../@types/types';
+import { JobSkill, UnwantedReason } from 'job-hunter-shared';
+import { JobInput, UnwantedJobResponse } from '../@types/types';
 import {
   BENEFITS_REGEX,
   EXPERIENCE_REGEX,
@@ -963,17 +959,6 @@ export const getJobRegex = (job: JobOpportunity): string[] => {
     ...(job?.yearsOfExperience ? EXPERIENCE_REGEX : []),
   ]);
   return allRegex?.map((cur) => String(cur));
-};
-
-export const formatDateHour = (date: string): string => {
-  const dateObj = new Date(date);
-  return dateObj?.toLocaleString('pt-br', {
-    day: '2-digit',
-    month: '2-digit',
-    year: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
 };
 
 // removing these without a line break would glue the surrounding words together

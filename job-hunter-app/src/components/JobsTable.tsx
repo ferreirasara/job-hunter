@@ -2,11 +2,11 @@ import { ZoomInOutlined } from '@ant-design/icons';
 import { Button, Grid, Table, Typography } from 'antd';
 import { ColumnsType } from 'antd/es/table';
 import { memo, useMemo } from 'react';
-import { formatDateHour, formatYearsOfExperience } from '../utils/utils';
+import { formatYearsOfExperience } from '../utils/utils';
 import MultipleTags from './MultipleTags';
 import Rating from './Rating';
 import WaitingBadge from './WaitingBadge';
-import { JobsTableData } from '../@types/types';
+import { formatDateHour, Job } from 'job-hunter-shared';
 import { useFilters } from '../store/filters.store';
 import { useGetJobs } from '../hooks/useGetJobs';
 import DiscardedButton from './DiscardedButton';
@@ -23,7 +23,7 @@ const JobsTable = ({ handleSelectJob }: JobsTableProps) => {
   );
   const { data, isLoading, isFetching } = useGetJobs();
 
-  const columns: ColumnsType<JobsTableData> = useMemo(
+  const columns: ColumnsType<Job> = useMemo(
     () => [
       {
         title: 'Criada em',

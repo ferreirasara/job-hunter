@@ -1,4 +1,5 @@
-import { JobPlatform, SaveJobsResponse } from '../@types/types';
+import { JobPlatform } from 'job-hunter-shared';
+import { SaveJobsResponse } from '../@types/types';
 import { sendMessageToTelegram } from '../utils/utils';
 import CoodeshScraper from './coodesh.scraper';
 import DivulgaVagasScraper from './divulgaVagas.scraper';

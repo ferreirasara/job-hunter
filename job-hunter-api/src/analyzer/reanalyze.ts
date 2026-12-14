@@ -1,4 +1,4 @@
-import { JobPlatform, JobType } from '../@types/types';
+import { JobPlatform, JobType } from 'job-hunter-shared';
 import { JobOpportunity } from '../entity/JobOpportunity';
 import {
   convertStrToArray,

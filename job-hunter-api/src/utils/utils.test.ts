@@ -14,7 +14,8 @@ import {
   stringContainsAny,
 } from './utils';
 import { DEV_TITLE_REGEX } from '../constants/keywords';
-import { JobInput, UnwantedReason } from '../@types/types';
+import { UnwantedReason } from 'job-hunter-shared';
+import { JobInput } from '../@types/types';
 
 const BASE_JOB: JobInput = {
   title: 'developer',

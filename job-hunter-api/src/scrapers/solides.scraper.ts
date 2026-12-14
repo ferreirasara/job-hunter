@@ -1,7 +1,7 @@
+import { JobPlatform } from 'job-hunter-shared';
 import {
   JobInitialData,
   JobInput,
-  JobPlatform,
   SolidesJob,
   SolidesResponse,
 } from '../@types/types';

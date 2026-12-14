@@ -1,5 +1,6 @@
 import { Page } from 'puppeteer';
-import { JobInitialData, JobInput, JobPlatform } from '../@types/types';
+import { JobPlatform } from 'job-hunter-shared';
+import { JobInitialData, JobInput } from '../@types/types';
 import { analyzeDescription } from '../analyzer/analyzer';
 import ScraperInterface from './scraperInterface';
 import { BUSCO_JOBS_URLS } from '../urls/urls';

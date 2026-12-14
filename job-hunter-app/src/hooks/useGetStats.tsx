@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { API_URL, LOCAL_STORAGE_SECRET_TOKEN_KEY } from '../utils/utils';
-import { StatsResponse } from '../@types/types';
+import { StatsResponse } from 'job-hunter-shared';
 
 export const useGetStats = () => {
   return useQuery({

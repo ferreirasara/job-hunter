@@ -45,6 +45,7 @@ jobs:
         with:
           node-version: ${{ matrix.node-version }}
       - run: npm ci
+      - run: npm run lint -w job-hunter-shared
       - run: npm run lint -w job-hunter-api
       - run: npm run build:api
       - run: npm test

@@ -1,18 +1,19 @@
 import { uniq } from 'lodash';
 import {
+  BENEFITS_RATING,
   JobBenefit,
   JobHiringRegime,
   JobSeniority,
   JobSkill,
   JobType,
-} from '../@types/types';
+  SKILL_RATING,
+} from 'job-hunter-shared';
 import {
   getNumberFromString,
   normalizeDescription,
   removeAccent,
   stringContainsAny,
 } from '../utils/utils';
-import { BENEFITS_RATING, SKILL_RATING } from './ratings';
 import {
   BENEFITS_REGEX,
   EXPERIENCE_REGEX,
