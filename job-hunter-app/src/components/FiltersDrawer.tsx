@@ -149,19 +149,21 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
               label: cur,
               value: cur,
             }))}
+            autoComplete="off"
           />
         </Form.Item>
         <Form.Item label="Empresa" name="companyFilter" style={formItemStyle}>
-          <Input allowClear />
+          <Input allowClear autoComplete="off" />
         </Form.Item>
         <Form.Item label="Título" name="titleFilter" style={formItemStyle}>
-          <Input allowClear />
+          <Input allowClear autoComplete="off" />
         </Form.Item>
         <Form.Item label="Tipo" name="typeFilter" style={formItemStyle}>
           <Select
             allowClear
             showSearch
             options={TYPE_OPTIONS?.map((cur) => ({ label: cur, value: cur }))}
+            autoComplete="off"
           />
         </Form.Item>
         <Form.Item
@@ -176,6 +178,7 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
               label: cur,
               value: cur,
             }))}
+            autoComplete="off"
           />
         </Form.Item>
         <Form.Item
@@ -190,6 +193,7 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
               label: cur,
               value: cur,
             }))}
+            autoComplete="off"
           />
         </Form.Item>
         <Form.Item
@@ -197,14 +201,14 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
           name="minYearsOfExperienceFilter"
           style={formItemStyle}
         >
-          <Input type="number" min={0} allowClear />
+          <Input type="number" min={0} allowClear autoComplete="off" />
         </Form.Item>
         <Form.Item
           label="Experiência máx. (anos)"
           name="maxYearsOfExperienceFilter"
           style={formItemStyle}
         >
-          <Input type="number" min={0} allowClear />
+          <Input type="number" min={0} allowClear autoComplete="off" />
         </Form.Item>
         <Form.Item label="Skill" name="skillFilter" style={formItemStyle}>
           <Select
@@ -214,6 +218,7 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
               label: cur,
               value: cur,
             }))}
+            autoComplete="off"
           />
         </Form.Item>
         <Form.Item label="Benefício" name="benefitFilter" style={formItemStyle}>
@@ -224,6 +229,7 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
               label: cur,
               value: cur,
             }))}
+            autoComplete="off"
           />
         </Form.Item>
         <Form.Item
@@ -231,7 +237,7 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
           style={formItemStyle}
           label="Últimos dias"
         >
-          <Input type="number" min={0} />
+          <Input type="number" min={0} autoComplete="off" />
         </Form.Item>
         <Form.Item
           label="Ordenação (campo)"
@@ -252,6 +258,7 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
               { label: 'Experiência', value: 'yearsOfExperience' },
               { label: 'Rating', value: 'totalRating' },
             ]}
+            autoComplete="off"
           />
         </Form.Item>
         <Form.Item
@@ -266,6 +273,7 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
               { label: 'Ascendente', value: 'ascend' },
               { label: 'Descendente', value: 'descend' },
             ]}
+            autoComplete="off"
           />
         </Form.Item>
         <Form.Item name="showAllJobs" style={formItemStyle} label="Todas">
