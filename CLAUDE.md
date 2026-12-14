@@ -56,6 +56,7 @@ Both deploy from `main` and build from the root. The API is on Render, configure
 - Unwanted jobs are still saved, flagged with `unwanted` and `unwantedReason`.
 - Search targets are in `urls/urls.ts` and `constants/keywords.ts`. Inhire, Greenhouse and Recrutei list every job of a company, so only titles matching `DEV_TITLE_REGEX` are kept.
 - Scrapers run sequentially, wired by hand as one `if` block each in `run.scrapers.ts`. `QUICKIN`, `BUSCO_JOBS`, `VAGAS` and `REMOTEROCKETSHIP` are commented out (the last two are blocked by Cloudflare).
+- `index.scrapers.ts` imports `utils/logToFile.ts` first, which copies the process output to a new file in `job-hunter-api/logs` per run.
 - `initialUrl` is how `/import-job` scrapes a single listing. `GupyScraper` and `SolidesScraper` intentionally ignore it and run their normal full scrape; this is expected behavior, not a bug.
 
 ### Analyzer
