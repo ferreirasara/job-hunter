@@ -32,7 +32,10 @@ export const runScrapers = async (
     unwantedJobsCount += result.unwantedJobsCount;
   };
 
+  const durations: { platform: JobPlatform; seconds: number }[] = [];
+
   const runScraper = async (scraper: ScraperInterface) => {
+    const scraperStart = Date.now();
     try {
       updateCounts(await scraper.saveJobs());
     } catch (e) {
@@ -42,6 +45,10 @@ export const runScrapers = async (
         `[${scraper.constructor.name}] failed, skipping to the next scraper`,
         e,
       );
+    } finally {
+      const seconds = (Date.now() - scraperStart) / 1000;
+      durations.push({ platform: scraper.platform, seconds });
+      scraper.log(`Duration: ${seconds.toFixed(1)}s`);
     }
   };
 
@@ -174,6 +181,15 @@ export const runScrapers = async (
   const durationInMinutes = ((end.getTime() - start.getTime()) / 60000).toFixed(
     2,
   );
+
+  if (runAll) {
+    console.log('\nDuration by platform:');
+    durations
+      .sort((a, b) => b.seconds - a.seconds)
+      .forEach(({ platform, seconds }) =>
+        console.log(`  ${platform}: ${seconds.toFixed(1)}s`),
+      );
+  }
 
   if (totalJobs > 0) {
     console.log(`\n\n\x1b[43m Total jobs: ${totalJobs} \x1b[0m`);

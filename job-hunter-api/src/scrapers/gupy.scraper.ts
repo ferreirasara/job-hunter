@@ -39,14 +39,10 @@ export default class GupyScraper extends ScraperInterface {
 
     const uniqJobs = uniqBy(allJobs, 'id');
     this.log(`Scraped jobs: ${uniqJobs?.length}`);
-    const existentJobs = await JobOpportunityController.getAllJobsFromPlatform(
-      this.platform,
-    );
-    const existentJobIds = existentJobs?.map((cur) =>
-      parseInt(cur?.idInPlatform || ''),
-    );
+    const existingIds =
+      await JobOpportunityController.getExistingIdsFromPlatform(this.platform);
     const filteredJobs = uniqJobs?.filter(
-      (cur) => !existentJobIds?.includes(cur?.id),
+      (cur) => !existingIds.has(String(cur?.id)),
     );
     this.log(`Filtered jobs: ${filteredJobs?.length}`);
 

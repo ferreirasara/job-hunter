@@ -21,15 +21,13 @@ export default class SolidesScraper extends ScraperInterface {
   public async getJobs(): Promise<JobInput[]> {
     this.log('Start');
 
-    const existentJobs = await JobOpportunityController.getAllJobsFromPlatform(
-      this.platform,
-    );
-    const existentJobsIds = existentJobs?.map((cur) => cur?.idInPlatform);
+    const existingIds =
+      await JobOpportunityController.getExistingIdsFromPlatform(this.platform);
 
     const allJobs = await this.getDetails();
     this.log(`Scraped jobs: ${allJobs?.length}`);
     const jobs = allJobs.filter(
-      (cur) => !existentJobsIds?.includes(cur.idInPlatform),
+      (cur) => !existingIds.has(cur.idInPlatform || ''),
     );
     this.log(`Filtered jobs: ${jobs?.length}`);
 
