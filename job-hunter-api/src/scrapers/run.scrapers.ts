@@ -11,13 +11,11 @@ import ProgramathorScraper from './programathor.scraper';
 import RecruteiScraper from './recrutei.scraper';
 import RemotarScraper from './remotar.scraper';
 import RemoteOkScraper from './remoteok.scraper';
-import RemoteRocketshipScraper from './remoterocketship.scraper';
 import RemotifyEuropeScraper from './remotifyeurope.scraper';
 import ScraperInterface from './scraperInterface';
 import SolidesScraper from './solides.scraper';
 import StartupScraper from './startup.scraper';
 import TramposScraper from './trampos.scraper';
-import VagasScraper from './vagas.scraper';
 import WeWorkRemotelyScraper from './weworkremotely.scraper';
 
 export const runScrapers = async (
@@ -86,11 +84,11 @@ export const runScrapers = async (
     );
   }
 
-  if (scrapersToRun === JobPlatform.VAGAS || runAll) {
-    await runScraper(
-      new VagasScraper({ initialUrl: !runAll ? initialUrl : undefined }),
-    );
-  }
+  // blocked by Cloudflare
+  // if (scrapersToRun === JobPlatform.VAGAS || runAll) {
+  //   const vagasScraper = new VagasScraper({ initialUrl: !runAll ? initialUrl : undefined });
+  //   await runScraper(vagasScraper);
+  // }
 
   if (scrapersToRun === JobPlatform.DIVULGA_VAGAS || runAll) {
     await runScraper(
@@ -144,13 +142,11 @@ export const runScrapers = async (
     );
   }
 
-  if (scrapersToRun === JobPlatform.REMOTEROCKETSHIP || runAll) {
-    await runScraper(
-      new RemoteRocketshipScraper({
-        initialUrl: !runAll ? initialUrl : undefined,
-      }),
-    );
-  }
+  // blocked by Cloudflare
+  // if (scrapersToRun === JobPlatform.REMOTEROCKETSHIP || runAll) {
+  //   const remoteRocketshipScraper = new RemoteRocketshipScraper({ initialUrl: !runAll ? initialUrl : undefined });
+  //   await runScraper(remoteRocketshipScraper);
+  // }
 
   // if (scrapersToRun === JobPlatform.QUICKIN || runAll) {
   //   const quickinScraper = new QuickinScraper({ initialUrl: !runAll ? initialUrl : undefined });

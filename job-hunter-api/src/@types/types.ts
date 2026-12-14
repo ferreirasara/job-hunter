@@ -281,11 +281,46 @@ export type SaveJobsResponse = {
 };
 
 export type SolidesResponse = {
-  data: {
-    totalPages?: number;
-    currentPage?: number;
-    count?: number;
-    data?: SolidesJob[];
+  totalPages?: number;
+  currentPage?: number;
+  count?: number;
+  data?: SolidesJob[];
+};
+
+export type InhireTenantResponse = {
+  tenant?: { status?: string };
+};
+
+export type InhireJob = {
+  jobId: string;
+  displayName: string;
+  workplaceType?: string;
+};
+
+export type InhireJobsResponse = {
+  jobsPage?: InhireJob[];
+};
+
+export type InhireJobDetails = InhireJob & {
+  description: string;
+};
+
+export type GreenhouseJob = {
+  id: number;
+  title: string;
+  absolute_url: string;
+  content: string;
+};
+
+export type GreenhouseResponse = {
+  jobs?: GreenhouseJob[];
+};
+
+export type RecruteiResponse = {
+  data?: {
+    vacancies?: {
+      items?: { id: number; title: string; public_link: string }[];
+    }[];
   };
 };
 

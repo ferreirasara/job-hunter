@@ -5,6 +5,8 @@ import ScraperInterface from './scraperInterface';
 import { COODESH_URLS } from '../urls/urls';
 
 const platform: JobPlatform = JobPlatform.COODESH;
+const JOB_LINK_SELECTOR = 'div.chakra-stack > a.chakra-link';
+const NO_RESULTS_TEXT = 'Tente buscar novamente';
 
 export default class CoodeshScraper extends ScraperInterface {
   constructor({ initialUrl }: { initialUrl?: string }) {
@@ -40,9 +42,12 @@ export default class CoodeshScraper extends ScraperInterface {
     for (const url of COODESH_URLS) {
       try {
         await page.goto(url);
-        await page.waitForSelector('div.chakra-stack > a.chakra-link');
+        // a search without results never renders a job link
+        await page.waitForSelector(
+          `${JOB_LINK_SELECTOR}, ::-p-text(${NO_RESULTS_TEXT})`,
+        );
         const localUrls: string[] = await page?.$$eval(
-          'div.chakra-stack > a.chakra-link',
+          JOB_LINK_SELECTOR,
           (el) => el?.map((cur) => cur?.href),
         );
         allUrls.push(...localUrls);

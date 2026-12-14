@@ -196,7 +196,7 @@ POST /import-job                     Import a job from a platform and URL
 
 `GET /jobs` requires `limit` and `page` query parameters.
 
-`POST /import-job` expects `platform` and `url` in the body. For Gupy and Sólides the URL is not used: by design, the import runs that platform's full scrape.
+`POST /import-job` expects `platform` and `url` in the body. For Gupy and Sólides the URL is not used: by design, the import runs that platform's full scrape. Vagas.com and Remote Rocketship are disabled (blocked by Cloudflare), so importing from them does nothing.
 
 Example:
 
@@ -217,6 +217,12 @@ Search URLs live in:
 
 ```text
 job-hunter-api/src/urls/urls.ts
+```
+
+Search keywords, and the title filter for the platforms that list every job of a company, live in:
+
+```text
+job-hunter-api/src/constants/keywords.ts
 ```
 
 Analyzer regex rules and ratings live in:

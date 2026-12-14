@@ -1,3 +1,4 @@
+import { decode } from 'html-entities';
 import { flatten, uniq } from 'lodash';
 import { HTTPRequest } from 'puppeteer';
 import {
@@ -872,7 +873,11 @@ export const isUnwantedJob = (job: JobInput): UnwantedJobResponse => {
     /(product|technical|engineering|tech) (lead|owner)/,
     /\bqa\b/,
   ];
-  const unwantedCompanyKeywords = ['bairesdev', 'jobgether'];
+  const unwantedCompanyKeywords = [
+    'bairesdev',
+    'jobgether',
+    'buscar vagas consultoria',
+  ];
   const unwantedDescriptionKeywords = [
     'telemarketing',
     'us-based',
@@ -977,6 +982,40 @@ const BLOCK_TAGS_REGEX =
 
 export const removeHtmlTags = (html: string): string => {
   return html.replace(BLOCK_TAGS_REGEX, '\n').replace(/<[^>]*>/g, '');
+};
+
+export const htmlToText = (html: string): string =>
+  decode(removeHtmlTags(html || ''));
+
+export const fetchJson = async <T>(
+  url: string,
+  init?: RequestInit,
+): Promise<T> => {
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(30000),
+    ...init,
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return (await response.json()) as T;
+};
+
+export const mapWithConcurrency = async <T, R>(
+  items: T[],
+  concurrency: number,
+  callback: (item: T) => Promise<R>,
+): Promise<R[]> => {
+  const results: R[] = new Array(items.length);
+  let nextIndex = 0;
+
+  const worker = async () => {
+    while (nextIndex < items.length) {
+      const index = nextIndex++;
+      results[index] = await callback(items[index]);
+    }
+  };
+
+  await Promise.all(Array.from({ length: concurrency }, worker));
+  return results;
 };
 
 export const formSolidesUrl = (id: number | string, title: string) => {

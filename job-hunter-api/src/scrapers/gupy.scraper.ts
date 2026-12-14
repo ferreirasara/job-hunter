@@ -11,6 +11,7 @@ import { analyzeDescription } from '../analyzer/analyzer';
 import JobOpportunityController from '../controllers/JobOpportunity.controller';
 import ScraperInterface from './scraperInterface';
 import { GUPY_URLS } from '../urls/urls';
+import { fetchJson } from '../utils/utils';
 
 const platform: JobPlatform = JobPlatform.GUPY;
 export default class GupyScraper extends ScraperInterface {
@@ -25,9 +26,7 @@ export default class GupyScraper extends ScraperInterface {
 
     for (const url of GUPY_URLS) {
       try {
-        const response = await fetch(url);
-        const responseJson: GupyResponse =
-          (await response?.json()) as GupyResponse;
+        const responseJson = await fetchJson<GupyResponse>(url);
         allJobs.push(
           ...responseJson.data.filter(
             (cur) => !cur.jobUrl.includes('inactive'),

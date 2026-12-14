@@ -33,7 +33,7 @@ export default class TramposScraper extends ScraperInterface {
 
     try {
       await page.goto(
-        'https://trampos.co/oportunidades/?ct[]=programacao&tp[]=emprego&tp[]=freela',
+        'https://trampos.co/oportunidades/?ct[]=ti&tp[]=emprego&tp[]=freela',
         { waitUntil: 'domcontentloaded' },
       );
 

@@ -1,64 +1,75 @@
 import { Page } from 'puppeteer';
-import { JobInitialData, JobInput, JobPlatform } from '../@types/types';
+import {
+  JobInitialData,
+  JobInput,
+  JobPlatform,
+  RecruteiResponse,
+} from '../@types/types';
 import { analyzeDescription } from '../analyzer/analyzer';
 import ScraperInterface from './scraperInterface';
-import { RECRUTEI_URLS } from '../urls/urls';
-import { sleep } from '../utils/utils';
-import { KEYWORDS } from '../constants/keywords';
+import { RECRUTEI_COMPANIES } from '../urls/urls';
+import { fetchJson, mapWithConcurrency } from '../utils/utils';
+import { DEV_TITLE_REGEX } from '../constants/keywords';
 
 const platform: JobPlatform = JobPlatform.RECRUTEI;
+const API_URL = 'https://api.recrutei.com.br/api/v2/vacancies/per-departments';
+const CONCURRENCY = 4;
+
 export default class RecruteiScraper extends ScraperInterface {
   constructor({ initialUrl }: { initialUrl?: string }) {
     super({ platform, initialUrl });
   }
 
   public async getJobs(): Promise<JobInput[]> {
-    const { browser, page } = await this.getBrowser({
-      abortScript: false,
-      abortStyle: true,
-    });
     this.log('Start');
 
-    const urls = await this.getUrls(page);
+    const urls = await this.getUrls();
     this.log(`Scraped jobs: ${urls?.length}`);
     const filteredUrls = await this.filterJobs(urls);
     this.log(`Filtered jobs: ${filteredUrls?.length}`);
 
-    const jobs: JobInput[] = await this.getDetails(page, filteredUrls);
-
-    await browser.close();
+    const jobs: JobInput[] = [];
+    // only the description still needs the browser
+    if (filteredUrls.length > 0) {
+      const { browser, page } = await this.getBrowser({
+        abortScript: false,
+        abortStyle: true,
+      });
+      jobs.push(...(await this.getDetails(page, filteredUrls)));
+      await browser.close();
+    }
 
     this.log('End');
     return jobs;
   }
 
-  private async getUrls(page: Page): Promise<JobInitialData[]> {
+  private async getUrls(): Promise<JobInitialData[]> {
     if (this.initialUrl) {
       return [this.convertUrlToJobInitialData(this.initialUrl)];
     }
 
-    const result: JobInitialData[] = [];
-    for (const url of RECRUTEI_URLS) {
-      for (const keyword of KEYWORDS) {
+    const result = await mapWithConcurrency(
+      RECRUTEI_COMPANIES,
+      CONCURRENCY,
+      async (company) => {
+        const url = `${API_URL}/${company}`;
         try {
-          await page.goto(url + keyword);
-          await sleep(500);
-
-          const urls = await page?.$$eval(
-            '#vacancies > div > div > div > div > a',
-            (el) => el?.map((cur) => cur?.href),
-          );
-
-          result?.push(
-            ...urls.map((url) => this.convertUrlToJobInitialData(url)),
-          );
+          const response = await fetchJson<RecruteiResponse>(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ search: '', model: 'remote' }),
+          });
+          return (response.data?.vacancies || [])
+            .flatMap((department) => department.items || [])
+            .filter((job) => DEV_TITLE_REGEX.test(job.title))
+            .map((job) => this.convertUrlToJobInitialData(job.public_link));
         } catch (e) {
           this.log(e, { error: true, url });
-          continue;
+          return [];
         }
-      }
-    }
-    return result;
+      },
+    );
+    return result.flat();
   }
 
   private async getDetails(

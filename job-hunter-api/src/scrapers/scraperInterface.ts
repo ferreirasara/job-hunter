@@ -12,6 +12,7 @@ import {
   formatDateHour,
   interceptRequest,
   isUnwantedJob,
+  sleep,
 } from '../utils/utils';
 import StealthPlugin from 'puppeteer-extra-plugin-stealth';
 import { uniqBy, uniqWith } from 'lodash';
@@ -65,7 +66,37 @@ export default abstract class ScraperInterface {
       interceptRequest({ request, abortScript, abortStyle }),
     );
 
+    page.on('response', (response) => {
+      const isPageLoad =
+        response.request().isNavigationRequest() &&
+        response.frame() === page.mainFrame();
+      // without this, a blocked page looks like a search without results
+      if (isPageLoad && response.status() >= 400)
+        this.log(`HTTP ${response.status()}`, {
+          error: true,
+          url: response.url(),
+        });
+    });
+
     return { browser, page };
+  }
+
+  // a redirect made by the page itself can destroy the context being read
+  protected async retryOnNavigation<T>(
+    callback: () => Promise<T>,
+    attempts = 3,
+  ): Promise<T> {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return await callback();
+      } catch (e) {
+        const isNavigationError = String(e).includes(
+          'Execution context was destroyed',
+        );
+        if (!isNavigationError || attempt >= attempts) throw e;
+        await sleep(1000);
+      }
+    }
   }
 
   protected log(message: unknown, options: LogOptions = {}) {
