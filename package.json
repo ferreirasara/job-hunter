@@ -9,6 +9,7 @@
   ],
   "scripts": {
     "prepare": "husky",
+    "start": "concurrently --kill-others --names api,app --prefix-colors blue,green npm:start:api npm:start:app",
     "start:api": "npm run start:api -w job-hunter-api --",
     "start:api:prod": "npm run start:api:prod -w job-hunter-api --",
     "start:scrapers": "npm run start:scrapers -w job-hunter-api --",
@@ -26,6 +27,7 @@
     "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "concurrently": "^10.1.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
     "prettier": "^3.10.2"

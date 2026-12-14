@@ -12,6 +12,7 @@ Run from the root. Each root script delegates to the project's own script, with 
 
 ```bash
 npm install                            # all projects
+npm start                              # API and app together; if one stops, so does the other
 npm run start:api                      # Express on http://localhost:8080 (ts-node, no watch)
 npm run start:scrapers                 # all scrapers
 npm run start:scrapers -- GREENHOUSE   # one platform (JobPlatform value)

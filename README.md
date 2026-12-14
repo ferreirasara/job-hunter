@@ -126,6 +126,12 @@ Vite will print the local URL, usually:
 http://localhost:3000
 ```
 
+To start the API and the frontend together, in a single terminal (Ctrl+C stops both):
+
+```bash
+npm start
+```
+
 When you open the app, sign in with the same value configured as `SECRET_TOKEN` in the API `.env` file.
 
 ## Common Commands
@@ -133,6 +139,9 @@ When you open the app, sign in with the same value configured as `SECRET_TOKEN` 
 From the repository root:
 
 ```bash
+# API and app
+npm start                # Start both in development mode
+
 # API
 npm run start:api        # Start the API in development mode
 npm run start:api:prod   # Start the compiled API (after build:api)
