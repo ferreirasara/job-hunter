@@ -6,7 +6,7 @@ import {
   SENIORITY_OPTIONS,
 } from '../utils/constants';
 import { memo } from 'react';
-import { GetJobsFromAPIArgs } from '../@types/types';
+import { JobsFilters } from 'job-hunter-shared';
 import { useFilters } from '../store/filters.store';
 import { useGetJobs } from '../hooks/useGetJobs';
 import { ClearOutlined, FilterOutlined } from '@ant-design/icons';
@@ -35,12 +35,12 @@ const formItemStyle: React.CSSProperties = { marginBottom: 8 };
 const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
   const { useBreakpoint } = Grid;
   const screens = useBreakpoint();
-  const [form] = Form.useForm<GetJobsFromAPIArgs>();
+  const [form] = Form.useForm<JobsFilters>();
   const state = useFilters((state) => state);
   const { data, isLoading } = useGetJobs();
   const showAllJobs = Form.useWatch('showAllJobs', form);
 
-  const initialValues: GetJobsFromAPIArgs = {
+  const initialValues: JobsFilters = {
     benefitFilter: state.benefitFilter,
     companyFilter: state.companyFilter,
     hiringRegimeFilter: state.hiringRegimeFilter,
@@ -59,7 +59,6 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
     limit: state.limit,
     orderByOrder: state.orderByOrder,
     orderByField: state.orderByField,
-    skillsFilter: state.skillsFilter,
     showAllJobs: state.showAllJobs,
     lastDaysFilter: state.lastDaysFilter,
   };
@@ -119,7 +118,6 @@ const FiltersDrawer = ({ onClose, open }: FiltersDrawerProps) => {
       showOnlyUnwanted: INITIAL_FILTERS_STATE.showOnlyUnwanted,
       orderByOrder: INITIAL_FILTERS_STATE.orderByOrder,
       orderByField: INITIAL_FILTERS_STATE.orderByField,
-      skillsFilter: INITIAL_FILTERS_STATE.skillsFilter,
       showAllJobs: INITIAL_FILTERS_STATE.showAllJobs,
       lastDaysFilter: INITIAL_FILTERS_STATE.lastDaysFilter,
     });
