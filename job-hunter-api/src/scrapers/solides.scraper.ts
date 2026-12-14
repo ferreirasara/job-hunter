@@ -8,7 +8,7 @@ import {
 import { analyzeDescription } from '../analyzer/analyzer';
 import JobOpportunityController from '../controllers/JobOpportunity.controller';
 import { SOLIDES_URLS } from '../urls/urls';
-import { formSolidesUrl, removeHtmlTags } from '../utils/utils';
+import { fetchJson, formSolidesUrl, htmlToText } from '../utils/utils';
 import ScraperInterface from './scraperInterface';
 
 const platform: JobPlatform = JobPlatform.SOLIDES;
@@ -38,7 +38,7 @@ export default class SolidesScraper extends ScraperInterface {
   }
 
   private convertJob(solidesJob: SolidesJob): JobInput {
-    const description = `Área de ocupação: ${solidesJob?.occupationAreas?.map((cur) => cur.name).join(', ')}\n\nSkills: ${solidesJob?.hardSkills?.map((cur) => cur.name).join(', ')}\n\nEducação: ${solidesJob?.education?.map((cur) => cur.name).join(', ')}\n\nIdiomas: ${solidesJob?.language?.map((cur) => cur.name).join(', ')}\n\nSenioridade: ${solidesJob?.seniority?.map((cur) => cur.name).join(', ')}\n\nTipo de recrutamento: ${solidesJob?.recruitmentContractType?.map((cur) => cur.name).join(', ')}\n\nBenefícios: ${solidesJob?.benefits?.map((cur) => cur.name).join(', ')}\n\nDescrição: ${removeHtmlTags(solidesJob?.description)}`;
+    const description = `Área de ocupação: ${solidesJob?.occupationAreas?.map((cur) => cur.name).join(', ')}\n\nSkills: ${solidesJob?.hardSkills?.map((cur) => cur.name).join(', ')}\n\nEducação: ${solidesJob?.education?.map((cur) => cur.name).join(', ')}\n\nIdiomas: ${solidesJob?.language?.map((cur) => cur.name).join(', ')}\n\nSenioridade: ${solidesJob?.seniority?.map((cur) => cur.name).join(', ')}\n\nTipo de recrutamento: ${solidesJob?.recruitmentContractType?.map((cur) => cur.name).join(', ')}\n\nBenefícios: ${solidesJob?.benefits?.map((cur) => cur.name).join(', ')}\n\nDescrição: ${htmlToText(solidesJob?.description)}`;
     const analyzerResponse = analyzeDescription({
       title: solidesJob?.title,
       description,
@@ -68,22 +68,20 @@ export default class SolidesScraper extends ScraperInterface {
     const jobs: JobInput[] = [];
 
     for (const url of SOLIDES_URLS) {
-      let totalPages = 100;
+      let totalPages = 1;
 
       for (let pageNumber = 1; pageNumber <= totalPages; pageNumber++) {
         try {
-          const response = await fetch(url(pageNumber));
-          const responseJson: SolidesResponse =
-            (await response?.json()) as SolidesResponse;
-          totalPages = responseJson?.data?.totalPages || 1;
+          const response = await fetchJson<SolidesResponse>(url(pageNumber));
+          totalPages = response?.totalPages || totalPages;
 
-          responseJson?.data?.data?.forEach((data) => {
+          response?.data?.forEach((data) => {
             if (!jobs.some((cur) => cur.idInPlatform === String(data.id))) {
               jobs?.push(this.convertJob(data));
             }
           });
         } catch (e) {
-          this.log(e, { error: true });
+          this.log(e, { error: true, url: url(pageNumber) });
           continue;
         }
       }

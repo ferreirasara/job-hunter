@@ -51,11 +51,11 @@ Both deploy from `main` and build from the root. The API is on Render, configure
 
 `index.scrapers.ts` / `POST /run-scrapers` / `POST /import-job` → `scrapers/run.scrapers.ts` → one subclass of `ScraperInterface` per platform → `analyzeDescription` → `JobOpportunityController.insert`.
 
-- Each subclass implements `getJobs()` (Puppeteer with stealth, or `fetch` for platforms with a JSON API), calling the analyzer itself. The base class `saveJobs()` handles in-batch dedupe by title+company, `isUnwantedJob`, and insertion.
+- Each subclass implements `getJobs()` (Puppeteer with stealth, or `fetchJson` for platforms with a JSON API: Inhire, Greenhouse, Sólides, and the listings of Gupy and Recrutei), calling the analyzer itself. The base class `saveJobs()` handles in-batch dedupe by title+company, `isUnwantedJob`, and insertion.
 - `insert` treats a job as duplicate when company, title and `idInPlatform` match one created in the last 30 days.
 - Unwanted jobs are still saved, flagged with `unwanted` and `unwantedReason`.
-- Search targets are in `urls/urls.ts` and `constants/keywords.ts`.
-- Scrapers run sequentially, wired by hand as one `if` block each in `run.scrapers.ts`. `QUICKIN` and `BUSCO_JOBS` are commented out.
+- Search targets are in `urls/urls.ts` and `constants/keywords.ts`. Inhire, Greenhouse and Recrutei list every job of a company, so only titles matching `DEV_TITLE_REGEX` are kept.
+- Scrapers run sequentially, wired by hand as one `if` block each in `run.scrapers.ts`. `QUICKIN`, `BUSCO_JOBS`, `VAGAS` and `REMOTEROCKETSHIP` are commented out (the last two are blocked by Cloudflare).
 - `initialUrl` is how `/import-job` scrapes a single listing. `GupyScraper` and `SolidesScraper` intentionally ignore it and run their normal full scrape; this is expected behavior, not a bug.
 
 ### Analyzer

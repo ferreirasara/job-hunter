@@ -3,14 +3,17 @@ import {
   addMarkdown,
   convertStrToArray,
   getNumberFromString,
+  htmlToText,
   isUnwantedJob,
   isValidToken,
+  mapWithConcurrency,
   normalizeDescription,
   orderObjectsByField,
   removeAccent,
   sleep,
   stringContainsAny,
 } from './utils';
+import { DEV_TITLE_REGEX } from '../constants/keywords';
 import { JobInput, UnwantedReason } from '../@types/types';
 
 const BASE_JOB: JobInput = {
@@ -241,5 +244,54 @@ describe('test removeAccent with decomposed text and plain letters', () => {
 
   it('should not change the case of plain letters', () => {
     expect(removeAccent('SR HIJ NPS TWY')).toBe('SR HIJ NPS TWY');
+  });
+});
+
+describe('test htmlToText function', () => {
+  it('should remove tags and decode entities', () => {
+    expect(htmlToText('<p>Benef&iacute;cios</p><p>R&amp;D</p>').trim()).toBe(
+      'Benefícios\n\nR&D',
+    );
+  });
+
+  it('should return an empty string when there is no html', () => {
+    expect(htmlToText(undefined as unknown as string)).toBe('');
+  });
+});
+
+describe('test mapWithConcurrency function', () => {
+  it('should keep the order and respect the limit', async () => {
+    let running = 0;
+    let maxRunning = 0;
+    const result = await mapWithConcurrency([30, 10, 20, 1], 2, async (ms) => {
+      running++;
+      maxRunning = Math.max(maxRunning, running);
+      await sleep(ms);
+      running--;
+      return ms * 2;
+    });
+
+    expect(result).toEqual([60, 20, 40, 2]);
+    expect(maxRunning).toBe(2);
+  });
+});
+
+describe('test DEV_TITLE_REGEX', () => {
+  it.each([
+    'Pessoa Desenvolvedora Front-end',
+    'Software Engineer',
+    'Dev React Pleno',
+    'Fullstack NodeJS',
+    'PL Desenvolvimento Back-end (Java)',
+  ])('should match %s', (title) => {
+    expect(DEV_TITLE_REGEX.test(title)).toBe(true);
+  });
+
+  it.each([
+    'Analista de Pré-Vendas',
+    'Desenvolvimento de Negócios',
+    'DevOps Engineer',
+  ])('should not match %s', (title) => {
+    expect(DEV_TITLE_REGEX.test(title)).toBe(false);
   });
 });

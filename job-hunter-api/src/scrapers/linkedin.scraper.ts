@@ -35,17 +35,21 @@ export default class LinkedinScraper extends ScraperInterface {
     const result: JobInitialData[] = [];
     for (const url of LINKEDIN_URLS) {
       try {
-        await page.goto(url);
-
-        const urls: string[] = await page?.$$eval(
-          'a.base-card__full-link',
-          (el) => el?.map((cur) => cur?.href),
-        );
+        const urls: string[] = await this.retryOnNavigation(async () => {
+          await page.goto(url);
+          // when rate limited (429), the page reloads itself with the content
+          await page.waitForSelector('a.base-card__full-link', {
+            timeout: 10000,
+          });
+          return page.$$eval('a.base-card__full-link', (el) =>
+            el?.map((cur) => cur?.href),
+          );
+        });
         result?.push(
           ...urls.map((url) => this.convertUrlToJobInitialData(url)),
         );
       } catch (e) {
-        this.log(e, { error: true });
+        this.log(e, { error: true, url });
         continue;
       }
     }
@@ -62,34 +66,13 @@ export default class LinkedinScraper extends ScraperInterface {
       try {
         const obj = urls[i];
         await sleep(500);
-        await page.goto(obj?.url, { waitUntil: 'networkidle0', timeout: 2000 });
-        const title: string = await page?.$eval(
-          'h1.top-card-layout__title',
-          (el) => el?.innerText,
-        );
-        const company: string = await page?.$eval(
-          'span.topcard__flavor',
-          (el) => el?.innerText,
-        );
+        const { title, company, descriptionOriginal, jobCriteria } =
+          await this.retryOnNavigation(() => this.readJob(page, obj?.url));
         if (
           company?.toLowerCase() === 'programathor' ||
           company?.toLowerCase() === 'geekuunter'
         )
           continue;
-        const descriptionOriginal: string = await page?.$$eval(
-          'div.description__text',
-          (el) => el?.map((cur) => cur?.innerText)?.join('\n\n'),
-        );
-
-        let jobCriteria: string;
-        try {
-          jobCriteria = await page?.$eval(
-            'div.description__job-criteria-list',
-            (el) => el?.innerText,
-          );
-        } catch {
-          jobCriteria = '';
-        }
 
         const description = `${descriptionOriginal}\n\n${jobCriteria}`;
         const analyzerResponse = analyzeDescription({
@@ -124,6 +107,30 @@ export default class LinkedinScraper extends ScraperInterface {
     }
 
     return jobs;
+  }
+
+  private async readJob(page: Page, url: string) {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForSelector('h1.top-card-layout__title', { timeout: 5000 });
+    const title: string = await page.$eval(
+      'h1.top-card-layout__title',
+      (el) => el?.innerText,
+    );
+    const company: string = await page.$eval(
+      'span.topcard__flavor',
+      (el) => el?.innerText,
+    );
+    const descriptionOriginal: string = await page.$$eval(
+      'div.description__text',
+      (el) => el?.map((cur) => cur?.innerText)?.join('\n\n'),
+    );
+    // not every job has this section
+    const jobCriteria: string = await page.$$eval(
+      'div.description__job-criteria-list',
+      (el) => el?.[0]?.innerText || '',
+    );
+
+    return { title, company, descriptionOriginal, jobCriteria };
   }
 
   protected convertUrlToJobInitialData(url: string): JobInitialData {
