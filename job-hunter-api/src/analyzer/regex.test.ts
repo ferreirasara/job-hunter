@@ -1963,6 +1963,7 @@ describe('test EXPERIENCE_REGEX cases', () => {
     ['experience: \n6-9 years', 6],
     ['2+ years public sector (sled) experience', 2],
     ['7+ years in engineering', 7],
+    ['5++ anos de experiencia', 5],
   ])('should get years of experience from "%s"', (description, expected) => {
     expect(getYears(description)).toBe(expected);
   });

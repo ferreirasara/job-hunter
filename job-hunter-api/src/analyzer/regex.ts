@@ -677,7 +677,7 @@ const NUMBER = String.raw`(?:\d{1,2}|\b(?:um|dois|tres|quatro|cinco|seis|sete|oi
 // "5 (cinco)" or "three (3)"
 const NUMBER_DETAIL = String.raw`(?: ?\([^()\n]{1,10}\))?`;
 // captures the minimum of ranges such as "3 a 5", "3-5+" or "3 to 5"
-const AMOUNT = String.raw`(?<![\d.,])(?<years>${NUMBER})(?:[.,]\d)?\b${NUMBER_DETAIL}(?: ?\+)?(?: ?(?:-|–|—|a|ate|e|ou|to|or) ?${NUMBER}\b${NUMBER_DETAIL}(?: ?\+)?)?`;
+const AMOUNT = String.raw`(?<![\d.,])(?<years>${NUMBER})(?:[.,]\d)?\b${NUMBER_DETAIL}(?: ?\+)*(?: ?(?:-|–|—|a|ate|e|ou|to|or) ?${NUMBER}\b${NUMBER_DETAIL}(?: ?\+)*)?`;
 const YEARS = String.raw`\b(?:anos?|years?|yrs?)\b(?:['’])?(?: ou mais| or more| ?\+)?`;
 // company history, such as "ha mais de 10 anos" or "for over 25 years".
 // Only applied to two-digit numbers, so "a developer with over 5 years" still counts
